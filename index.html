@@ -112,10 +112,6 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
    <div id="vSlots" class="view"><h2 id="slotHead">Choose a save</h2><div id="slots" class="slots"></div><p class="note" id="slotNote">Saves stay in this browser on this device.</p></div>
    <div id="vLevels" class="view" hidden><h2 id="lvTitle">Choose a stage</h2><p class="note" id="lvStars"></p><div id="levels" class="levels"></div><div class="row"><button id="lvBack">Back to saves</button><button id="lvDiff">Difficulty: Normal</button><button id="lvCar">Garage</button><button id="lvMusic">Music</button></div></div>
    <div id="vCar" class="view" hidden><h2 id="carHead">Garage: choose your car</h2><div id="cars" class="cars"></div><div class="row"><button id="cBack" hidden>Back to stages</button><button id="cDone">Done</button></div></div>
-   <div id="vUnlock" class="view" hidden><h2>Unlock the full game</h2>
-    <p class="note" id="ulText">Stages 1 to 3 are free.</p>
-    <div class="col"><button id="uBuy">Unlock all 20 stages</button><button id="uRestore">Restore purchase</button><button id="uBack">Not now</button></div>
-    <p class="note" id="ulMsg"></p></div>
    <div id="vPause" class="view" hidden><h2>Paused</h2><div class="col"><button id="pResume">Resume</button><button id="pRestart">Restart stage</button><button id="pLevels">Stage select</button><button id="pAuto">Auto accelerate: on</button><button id="pMusic">Music</button></div></div>
    <div id="vOver" class="view" hidden><h2 id="overHead">Suspect escaped</h2><div class="col"><button id="oRetry">Retry stage</button><button id="oLevels">Stage select</button></div></div>
    <div id="vMusic" class="view" hidden><h2>Music</h2>
@@ -137,7 +133,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
  <div><b>On iPhone</b><span>Hold the phone sideways. The car accelerates by itself (you can switch this off in the pause menu). Put your thumb anywhere on the left half and slide it left or right to steer (slide down to brake). There is no stick drawn on screen. Brake, Turbo and Shoot are on the right; hold Shoot and your partner leans out of the window and opens fire. Tap the screen to go on to the next screen.</span></div>
  <div><b>On a keyboard</b><span><kbd>←</kbd><kbd>→</kbd> steer, <kbd>↓</kbd> brake (the car accelerates by itself; switch it off in the pause menu and use <kbd>↑</kbd>), <kbd>Space</kbd> turbo, hold <kbd>X</kbd> to shoot, <kbd>P</kbd> pause, <kbd>M</kbd> sound.</span></div>
  <div><b>The chase</b><span>Close the distance before the timer hits zero. Catching up adds 35 seconds. Then ram them and let your partner shoot until their damage bar is full: it takes a lot of hits. A magazine holds 30 rounds.</span></div>
- <div><b>Saves and stages</b><span>Three save slots keep which of the 25 stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. Stages 1 to 3 are free; the full game unlocks the other 22. Pick Rookie, Normal or Pursuit difficulty in stage select, and earn up to three stars per stage: catch the suspect, finish with 30 seconds left, and drive a clean run with no crashes. Every crash damages your car; 20 crashes and it is wrecked. Music settings live in the pause menu.</span></div>
+ <div><b>Saves and stages</b><span>Three save slots keep which of the 25 stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. All 25 stages are free. Pick Rookie, Normal or Pursuit difficulty in stage select, and earn up to three stars per stage: catch the suspect, finish with 30 seconds left, and drive a clean run with no crashes. Every crash damages your car; 20 crashes and it is wrecked. Music settings live in the pause menu.</span></div>
  <div><b>Watch out</b><span>Suspects drop spike strips and weave through traffic. Leaving the road slows you down, poles stop you dead, and tunnel walls and bridge rails scrape your speed away.</span></div>
 </section>
 
@@ -370,7 +366,7 @@ function advance(){
  if(state==='title'){if(menu.hidden)openMenu('slots')}
  else if(state==='brief'){setState('count');sfx('beep')}
  else if(state==='busted'&&stateT>1)setState('clear');
- else if(state==='clear'&&stateT>1){if(stage%STAGES.length===0){setState('title');openMenu('levels')}else if(!owns(stage+1)){setState('title');openMenu('unlock')}else{setState('title');pickCar(stage+1)}}
+ else if(state==='clear'&&stateT>1){if(stage%STAGES.length===0){setState('title');openMenu('levels')}else{setState('title');pickCar(stage+1)}}
  else if(state==='over'&&stateT>1){score=stageScore;setupStage(stage)}
 }
 function addCrash(){crashes++;
@@ -1366,15 +1362,15 @@ joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)moveJoy(e)});
 for(const t of['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(t,endJoy);
 
 /* ---------- menus: saves, stage select, pause, music ---------- */
-const menu=$('menu'),views={slots:$('vSlots'),levels:$('vLevels'),pause:$('vPause'),over:$('vOver'),music:$('vMusic'),unlock:$('vUnlock'),car:$('vCar')};let menuView=null,musicBack='slots';
+const menu=$('menu'),views={slots:$('vSlots'),levels:$('vLevels'),pause:$('vPause'),over:$('vOver'),music:$('vMusic'),car:$('vCar')};let menuView=null,musicBack='slots';
 menu.addEventListener('pointerdown',e=>{audioInit();if(e.pointerType==='touch')enableTouch()});
 let menuAt=0;
 menu.addEventListener('click',e=>{if(performance.now()-menuAt<450){e.stopPropagation();e.preventDefault()}},true);
 function openMenu(v){if(menu.hidden)menuAt=performance.now();screenEl.classList.add('menuopen');if(v==='music')musicBack=menuView&&menuView!=='music'?menuView:'slots';menu.hidden=false;for(const k in views)views[k].hidden=k!==v;menuView=v;
- if(v==='slots')renderSlots();if(v==='levels')renderLevels();if(v==='music')syncMusicUI();if(v==='car'){renderCars();syncCarView()}if(v==='unlock'){$('ulMsg').textContent='';syncUnlock()}if(v==='over'){$('oRetry').textContent=`Retry stage ${stage}`;$('overHead').textContent=wrecked?`Car wrecked after ${WRECK} crashes`:'Suspect escaped'}
+ if(v==='slots')renderSlots();if(v==='levels')renderLevels();if(v==='music')syncMusicUI();if(v==='car'){renderCars();syncCarView()}if(v==='over'){$('oRetry').textContent=`Retry stage ${stage}`;$('overHead').textContent=wrecked?`Car wrecked after ${WRECK} crashes`:'Suspect escaped'}
  const f=views[v].querySelector('button:not([disabled])');if(f&&!touchMode)f.focus({preventScroll:true})}
 function closeMenu(){menu.hidden=true;menuView=null;screenEl.classList.remove('menuopen')}
-function menuBack(){if(menuView==='pause')resume();else if(menuView==='music')openMenu(musicBack);else if(menuView==='levels')openMenu('slots');else if(menuView==='unlock')unlockBack();else if(menuView==='car'){carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')}else if(menuView==='slots')closeMenu()}
+function menuBack(){if(menuView==='pause')resume();else if(menuView==='music')openMenu(musicBack);else if(menuView==='levels')openMenu('slots');else if(menuView==='car'){carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')}else if(menuView==='slots')closeMenu()}
 const NS=STAGES.length;let slots=[null,null,null];
 try{const v=JSON.parse(localStorage.getItem('ni-slots')||'null');if(Array.isArray(v))slots=[0,1,2].map(i=>v[i]&&Array.isArray(v[i].cleared)?v[i]:null);slots.forEach(sl=>{if(sl)while(sl.cleared.length<NS)sl.cleared.push(false)})}catch(e){}
 function saveSlots(){try{localStorage.setItem('ni-slots',JSON.stringify(slots))}catch(e){}}
@@ -1384,38 +1380,13 @@ $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.s!==undefined){const i=+b.dataset.s;curSlot=i;if(!slots[i]){slots[i]={cleared:Array(NS).fill(false),best:{},hi:0};saveSlots()}openMenu('levels')}
  else if(b.dataset.e!==undefined){if(b.dataset.armed){slots[+b.dataset.e]=null;if(curSlot===+b.dataset.e)curSlot=-1;saveSlots();renderSlots()}else{b.dataset.armed=1;b.textContent='Tap again to erase'}}});
 function renderLevels(){const sl=slots[curSlot];$('lvTitle').textContent=`Save ${curSlot+1}: choose a stage`;
- $('levels').innerHTML=STAGES.map((g,i)=>{const done=!!sl.cleared[i],open=i===0||!!sl.cleared[i-1]||done,b=Math.floor(Number(sl.best[i+1])||0),pay=!owns(i+1);
+ $('levels').innerHTML=STAGES.map((g,i)=>{const done=!!sl.cleared[i],open=i===0||!!sl.cleared[i-1]||done,b=Math.floor(Number(sl.best[i+1])||0),pay=false;
   return `<button class="lv${pay?' pay':''}" data-l="${i+1}" ${open||pay?'':'disabled'} style="--c:${g.edge};--b:${g.sky[1]}"><b>${i+1}</b><span>${g.name}</span><small>${pay?'Full game':done?`<i class="stars">${'★'.repeat(Number(sl.stars?.[i+1])||0)}<u>${'★'.repeat(3-(Number(sl.stars?.[i+1])||0))}</u></i>${sl.diff?.[i+1]!=null?` <em class="dtag d${sl.diff[i+1]}">${DIFFS[sl.diff[i+1]].name[0]}</em>`:''}`:open?'Ready':'Locked'}</small></button>`}).join('');
  $('lvDiff').innerHTML=`Difficulty: <b style="color:${dif().col}">${dif().name}</b>`;$('lvStars').textContent=`${totalStars(sl)} of ${NS*3} stars`}
 const totalStars=sl=>Object.values(sl?.stars||{}).reduce((a,v)=>a+(Number(v)||0),0);
-$('levels').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;if(!owns(+b.dataset.l)){openMenu('unlock');return}const sl=slots[curSlot],i=+b.dataset.l-1;if(!(i===0||sl.cleared[i-1]||sl.cleared[i]))return;score=0;pickCar(+b.dataset.l)});
-/* ---------- full game unlock (in-app purchase) ----------
- Stages 1-3 are free. The App Store build wraps this page in a native shell that handles StoreKit:
-   page -> native: window.webkit.messageHandlers.iap.postMessage({cmd:'price'|'buy'|'restore', product:IAP_ID})
-   native -> page: window.niIAP({owned:true|false, price:'£3.99', error:'text'})
- On the web there is no store, so a clearly marked preview unlock is offered instead. */
-const FREE=3,IAP_ID='night_intercept_full_game';
-const iapNative=!!(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.iap);
-let fullGame=false,iapPrice='';try{fullGame=!!localStorage.getItem('ni-full')}catch(e){}
-const owns=n=>fullGame||((n-1)%NS)<FREE;
-function iapSend(cmd){if(iapNative)try{webkit.messageHandlers.iap.postMessage({cmd,product:IAP_ID})}catch(e){}}
-window.niIAP=d=>{d=d||{};if(d.price)iapPrice=String(d.price).slice(0,16);
- if(d.owned){fullGame=true;try{localStorage.setItem('ni-full','store')}catch(e){}$('ulMsg').textContent='Full game unlocked. Thank you!'}
- else if(d.error)$('ulMsg').textContent=String(d.error).slice(0,120);
- else if(d.restored===false)$('ulMsg').textContent='No earlier purchase was found for this Apple ID.';
- syncUnlock();if(menuView==='levels')renderLevels()};
-function syncUnlock(){$('uBuy').textContent=fullGame?'Full game unlocked':iapNative?`Unlock all 20 stages${iapPrice?' · '+iapPrice:''}`:'Unlock all 20 stages';
- $('uBuy').disabled=fullGame;$('uRestore').hidden=fullGame;$('ulText').textContent=`Stages 1 to ${FREE} are free. Unlock all ${NS} stages, with ${NS-FREE} more suspects, cities and road layouts.`}
-function unlockBack(){if(curSlot>=0&&slots[curSlot])openMenu('levels');else openMenu('slots')}
-$('uBuy').onclick=()=>{if(iapNative){$('ulMsg').textContent='Contacting the App Store…';iapSend('buy')}else $('ulMsg').textContent='Purchases arrive with the App Store version of the game.'};
-$('uRestore').onclick=()=>{if(iapNative){$('ulMsg').textContent='Checking your purchases…';iapSend('restore')}else $('ulMsg').textContent='Restoring purchases works in the App Store version of the game.'};
-/* Developer unlock: open the page with ?dev=1 once, or tap the "Choose a save" heading 5 times quickly. ?dev=0 or 5 more taps turns it off. */
-function setDev(on){try{if(on){localStorage.setItem('ni-full','dev');localStorage.setItem('ni-dev','1')}else{localStorage.removeItem('ni-dev');if(localStorage.getItem('ni-full')==='dev'||localStorage.getItem('ni-full')==='preview')localStorage.removeItem('ni-full')}}catch(e){}
- fullGame=on||(()=>{try{return localStorage.getItem('ni-full')==='store'}catch(e){return false}})();devNote()}
-function devNote(){let d=false;try{d=localStorage.getItem('ni-dev')==='1'}catch(e){}$('slotNote').textContent=d?'Developer mode: full game unlocked on this device. Tap the heading 5 times to turn it off.':'Saves stay in this browser on this device.'}
-try{const q=new URLSearchParams(location.search).get('dev');if(q==='1')setDev(true);else if(q==='0')setDev(false);else devNote()}catch(e){}
-{let taps=[];$('slotHead').addEventListener('click',()=>{const n=performance.now();taps=taps.filter(t=>n-t<3000);taps.push(n);if(taps.length>=5){taps=[];let d=false;try{d=localStorage.getItem('ni-dev')==='1'}catch(e){}setDev(!d);renderSlots()}})}
-$('uBack').onclick=unlockBack;
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;const sl=slots[curSlot],i=+b.dataset.l-1;if(!(i===0||sl.cleared[i-1]||sl.cleared[i]))return;score=0;pickCar(+b.dataset.l)});
+// every stage is free: clear a stage to open the next one
+try{localStorage.removeItem('ni-full');localStorage.removeItem('ni-dev')}catch(e){}
 function carPreview(i,cw,ch){const c=document.createElement('canvas');c.width=cw;c.height=ch;const old=ctx,ci=carIdx;ctx=c.getContext('2d');carIdx=i;
  const g=ctx.createLinearGradient(0,0,0,ch);g.addColorStop(0,'#1a0636');g.addColorStop(1,'#05010c');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
  ctx.strokeStyle='#ff2e8866';ctx.lineWidth=1;for(let k=1;k<6;k++){ctx.beginPath();ctx.moveTo(0,ch*.62+k*k*3);ctx.lineTo(cw,ch*.62+k*k*3);ctx.stroke()}
@@ -1430,7 +1401,6 @@ function syncCarView(){const n=carNext;$('carHead').textContent=n?`Stage ${n} ·
 $('cDone').onclick=()=>{if(carNext){const n=carNext;carNext=0;closeMenu();setupStage(n)}else openMenu('levels')};
 $('cBack').onclick=()=>{carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')};
 $('lvCar').onclick=()=>{carNext=0;openMenu('car')};
-iapSend('price');
 $('lvBack').onclick=()=>openMenu('slots');
 $('lvDiff').onclick=()=>{diffIdx=(diffIdx+1)%DIFFS.length;try{localStorage.setItem('ni-diff',dif().id)}catch(e){}renderLevels();$('lvStars').textContent=dif().tip};$('lvMusic').onclick=()=>openMenu('music');
 $('pResume').onclick=resume;
