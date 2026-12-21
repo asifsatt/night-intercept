@@ -792,8 +792,12 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  body();k.edge(col,o);
  // hatch shut line and lip spoiler with a black upper edge
  ctx.strokeStyle='#00000055';ctx.lineWidth=lw;k.pth([[-.43,.57],[.43,.57]],false);ctx.stroke();
- k.rr(-.34,.6,.34,.665,.025);ctx.fillStyle=k.vg(.6,.665,[B[3],B[1],B[0]]);ctx.fill();
- ctx.fillStyle='#14161c';ctx.fillRect(X(-.32)+S(.66),Y(.668),w*.64,Math.max(1,h*.012));
+ k.rr(-.34,.6,.34,.64,.02);ctx.fillStyle=k.vg(.6,.64,[B[3],B[1],B[0]]);ctx.fill();
+ // small rear wing across the lower hatch glass: short black stanchions, body-colour blade with a dark trailing edge
+ ctx.fillStyle='#0a0b0e';for(const u of[-.27,.24])ctx.fillRect(X(u)+S(.66),Y(.69),w*.03,h*.055);
+ k.pth([[-.4,.665],[.4,.665],[.41,.69],[.39,.715],[-.39,.715],[-.41,.69]]);ctx.fillStyle=k.vg(.665,.715,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#00000066';ctx.lineWidth=lw;ctx.stroke();
+ ctx.fillStyle='#ffffff55';ctx.fillRect(X(-.38)+S(.7),Y(.713),w*.76,Math.max(1,h*.006));
+ ctx.fillStyle='#08090c';ctx.fillRect(X(-.39)+S(.67),Y(.67),w*.78,Math.max(1,h*.012));
  // tail lights: two separate rounded lenses at the outer corners, amber top band with a clear reverse block, red below; body colour between
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
  for(const sg of[-1,1]){const a=sg<0?-.48:.21,bb=sg<0?-.21:.48,v0=.38,v1=.515,shape=()=>{k.rr(a,v0,bb,v1,.06)};
