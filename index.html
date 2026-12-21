@@ -70,6 +70,9 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
 .erase{font-size:.85em!important;min-height:36px!important;border-color:#ff335588!important;background:transparent!important}
 .levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1cqw;max-height:62cqh;overflow-y:auto;padding:.2em}
 .lv.pay{opacity:.75;border-style:dashed!important}
+.stars{font-style:normal;color:#ffd23d;letter-spacing:.05em;text-shadow:0 0 6px #ffd23d88}.stars u{text-decoration:none;color:#ffffff30;text-shadow:none}
+.dtag{font-style:normal;font-weight:700;font-size:.85em;padding:0 .3em;border-radius:.3em;border:1px solid}.dtag.d0{color:#3dffb0}.dtag.d1{color:#29e6ff}.dtag.d2{color:#ff2e88}
+#lvStars{margin:-.4em 0 .5em}
 .cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw;max-height:66cqh;overflow-y:auto}
 .carc{display:grid;gap:.3em;align-content:start;text-align:left!important;padding:.6em!important}
 .carc img{width:100%;border-radius:6px;display:block}.carc b{font:400 1.15em/1.1 Audiowide,sans-serif;color:#fff}.carc small{color:#cdb8f5;font-weight:500;line-height:1.25}
@@ -107,7 +110,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
   </div>
   <div id="menu" class="menu" hidden>
    <div id="vSlots" class="view"><h2>Choose a save</h2><div id="slots" class="slots"></div><p class="note">Saves stay in this browser on this device.</p></div>
-   <div id="vLevels" class="view" hidden><h2 id="lvTitle">Choose a stage</h2><div id="levels" class="levels"></div><div class="row"><button id="lvBack">Back to saves</button><button id="lvCar">Garage</button><button id="lvMusic">Music</button></div></div>
+   <div id="vLevels" class="view" hidden><h2 id="lvTitle">Choose a stage</h2><p class="note" id="lvStars"></p><div id="levels" class="levels"></div><div class="row"><button id="lvBack">Back to saves</button><button id="lvDiff">Difficulty: Normal</button><button id="lvCar">Garage</button><button id="lvMusic">Music</button></div></div>
    <div id="vCar" class="view" hidden><h2>Garage: choose your car</h2><div id="cars" class="cars"></div><div class="row"><button id="cDone">Done</button></div></div>
    <div id="vUnlock" class="view" hidden><h2>Unlock the full game</h2>
     <p class="note" id="ulText">Stages 1 to 3 are free. Unlock all 20 stages, with 17 more suspects, cities and road layouts.</p>
@@ -134,7 +137,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
  <div><b>On iPhone</b><span>Hold the phone sideways. The car accelerates by itself (you can switch this off in the pause menu). Put your thumb anywhere on the left half and slide it left or right to steer (slide down to brake). There is no stick drawn on screen. Brake, Turbo and Shoot are on the right; hold Shoot and your partner leans out of the window and opens fire. Tap the screen to go on to the next screen.</span></div>
  <div><b>On a keyboard</b><span><kbd>←</kbd><kbd>→</kbd> steer, <kbd>↓</kbd> brake (the car accelerates by itself; switch it off in the pause menu and use <kbd>↑</kbd>), <kbd>Space</kbd> turbo, hold <kbd>X</kbd> to shoot, <kbd>P</kbd> pause, <kbd>M</kbd> sound.</span></div>
  <div><b>The chase</b><span>Close the distance before the timer hits zero. Catching up adds 35 seconds. Then ram them and let your partner shoot until their damage bar is full: it takes a lot of hits. A magazine holds 30 rounds.</span></div>
- <div><b>Saves and stages</b><span>Three save slots keep which of the twenty stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. Stages 1 to 3 are free; the full game unlocks the other 17. Music settings live in the pause menu.</span></div>
+ <div><b>Saves and stages</b><span>Three save slots keep which of the twenty stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. Stages 1 to 3 are free; the full game unlocks the other 17. Pick Rookie, Normal or Pursuit difficulty in stage select, and earn up to three stars per stage: catch the suspect, finish with 30 seconds left, and drive a clean run with no crashes. Music settings live in the pause menu.</span></div>
  <div><b>Watch out</b><span>Suspects drop spike strips and weave through traffic. Leaving the road slows you down, poles stop you dead, and tunnel walls and bridge rails scrape your speed away.</span></div>
 </section>
 
@@ -207,6 +210,13 @@ let segs=[],trackLen=0,cars=[],sus=null,hazards=[],shots=[],parts=[],banners=[];
 let st=STAGES[0],stage=1,score=0,stageScore=0,best=0;
 let pos=0,speed=0,px=0,time=60,turbos=3,turboT=0,ammo=30,reloadT=0,fireCD=0,gunUp=0,gunHold=0,muzzle=0,axis=0,tracers=[],gunTip={x:W/2,y:H*.6},hitCD=0,wallCD=0,spawnCD=0,lastAim={x:W/2,y:H*.47},ramCD=0,shake=0,flash=0,stateT=0,d0=1,totalT=0,tally=0;
 let wx=[],ltT=5,menuBlock=false,curSlot=-1,bgO=[0,0],skyC,farC,nearC,susScreen=null,steerVis=0;
+const DIFFS=[
+ {id:'rookie',name:'Rookie',time:20,gap:.7,spd:-.03,hp:.7,traffic:3,bonus:40,mult:.75,col:'#3dffb0',tip:'More time, closer suspects, weaker cars, lighter traffic'},
+ {id:'normal',name:'Normal',time:0,gap:1,spd:0,hp:1,traffic:4,bonus:35,mult:1,col:'#29e6ff',tip:'The standard chase'},
+ {id:'pursuit',name:'Pursuit',time:-10,gap:1.15,spd:.025,hp:1.3,traffic:5,bonus:30,mult:1.5,col:'#ff2e88',tip:'Less time, faster and tougher suspects, heavy traffic. Score x1.5'}];
+let diffIdx=1;try{const d=DIFFS.findIndex(x=>x.id===localStorage.getItem('ni-diff'));if(d>=0)diffIdx=d}catch(e){}
+const dif=()=>DIFFS[diffIdx];
+const STAR_TIME=30;let crashes=0,starsNow=[false,false,false];
 const keys={};let autoGas=true;try{autoGas=localStorage.getItem('ni-autogas')!=='off'}catch(e){}
 try{best=+localStorage.getItem('ni-best')||0}catch(e){}
 
@@ -309,10 +319,11 @@ function setupStage(n){
  buildTrack(1009+n*7919);buildBg();
  pos=0;speed=0;px=0;turbos=3;turboT=0;ammo=30;reloadT=0;fireCD=0;gunUp=0;gunHold=0;tracers=[];ramCD=0;hazards=[];shots=[];parts=[];banners=[];
  const lap=Math.floor((n-1)/STAGES.length);
- time=85-Math.min(10,lap*4);
- const start=(440+idx*20)*SEG;
- sus={z:PZ+start,o:0,speed:0,target:0,wt:1,dmg:0,caught:false,arrest:false,side:1,dropT:3,type:st.type,hp:st.hp||1,cw:CW*DIMS[st.type].w,
-  base:MAXS*Math.min(.92,.84+idx*.008+lap*.03),ram:MAXS*Math.min(.96,.88+idx*.008+lap*.03)};
+ const D=dif();crashes=0;starsNow=[false,false,false];
+ time=85+D.time-Math.min(10,lap*4);
+ const start=Math.round((440+idx*20)*D.gap)*SEG;
+ sus={z:PZ+start,o:0,speed:0,target:0,wt:1,dmg:0,caught:false,arrest:false,side:1,dropT:3,type:st.type,hp:(st.hp||1)*D.hp,cw:CW*DIMS[st.type].w,
+  base:MAXS*Math.min(.92+Math.max(0,D.spd),.84+idx*.008+lap*.03+D.spd),ram:MAXS*Math.min(.96+Math.max(0,D.spd),.88+idx*.008+lap*.03+D.spd)};
  d0=start;
  cars=[];addCar(PZ+14000,0);addCar(PZ+26000,Math.random()<.5?-1:1);addCar(PZ+38000,0);spawnCD=2;
  wx=Array.from({length:st.weather==='snow'?160:st.weather==='storm'?190:0},(_,i)=>({x:Math.random()*W*1.2,y:Math.random()*H,v:st.weather==='snow'?60+Math.random()*80:900+Math.random()*500,i}));
@@ -373,8 +384,8 @@ function update(dt){
  const off=px<-1||px>1;
  if(off&&speed>OFFLIM)speed+=OFFDEC*dt;
  hitCD-=dt;wallCD-=dt;
- if(off&&hitCD<=0){for(const s of ps.sprites){if(overlap(px,CW*.8,s.o,s.w/ROADW*.8)){speed=Math.min(speed,MAXS*.3);px=Math.sign(px)*.85;hitCD=1;shake=.6;flash=.25;sfx('crash');spark(W/2+Math.sign(s.o)*140,H-90,14,['#ffffff','#ffd23d']);break}}}
- if(hitCD<=0)for(const c of ps.cars){if(speed>c.speed&&overlap(px,CW,c.o,c.cw,.8)){const dir=px>=c.o?1:-1;speed=c.speed*.85;pos=wrap(c.z-PZ-80,trackLen);px+=dir*.14;c.o=clamp(c.o-dir*.12,-1,1);hitCD=.45;shake=.4;sfx('crash');spark(W/2,H-160,10,['#ffffff','#ffd23d']);break}}
+ if(off&&hitCD<=0){for(const s of ps.sprites){if(overlap(px,CW*.8,s.o,s.w/ROADW*.8)){speed=Math.min(speed,MAXS*.3);px=Math.sign(px)*.85;hitCD=1;shake=.6;flash=.25;sfx('crash');if(state==='chase'){crashes++;if(crashes===1)banner('CLEAN RUN LOST','#ff9a3d')}spark(W/2+Math.sign(s.o)*140,H-90,14,['#ffffff','#ffd23d']);break}}}
+ if(hitCD<=0)for(const c of ps.cars){if(speed>c.speed&&overlap(px,CW,c.o,c.cw,.8)){const dir=px>=c.o?1:-1;speed=c.speed*.85;pos=wrap(c.z-PZ-80,trackLen);px+=dir*.14;c.o=clamp(c.o-dir*.12,-1,1);hitCD=.45;shake=.4;sfx('crash');if(state==='chase'){crashes++;if(crashes===1)banner('CLEAN RUN LOST','#ff9a3d')}spark(W/2,H-160,10,['#ffffff','#ffd23d']);break}}
  speed=speed>mx?Math.max(mx,speed-MAXS*.5*dt):Math.max(0,speed);
  px=clamp(px,-2.6,2.6);
  if((ps.tunnel||ps.bridge)&&Math.abs(px)>1.05){const sg=Math.sign(px);px=sg*.97;if(wallCD<=0&&speed>MAXS*.2){speed*=.93;wallCD=.6;shake=.25;spark(W/2+sg*140,H-70,8,['#ffffff','#ffd23d']);sfx('scrape')}}
@@ -399,7 +410,7 @@ function update(dt){
  }
  for(const c of [...cars]){let d=wrap(c.z-front,trackLen);if(d>trackLen/2)d-=trackLen;if(d<-3000||d>60000)removeCar(c)}
  spawnCD-=dt;
- if(cars.length<4&&spawnCD<=0){spawnCD=.4;
+ if(cars.length<dif().traffic&&spawnCD<=0){spawnCD=.4;
   const z=wrap(front+42000+Math.random()*5000,trackLen),sg=findSeg(z);
   if(Math.abs(sg.curve)<2&&!sg.tunnel&&cars.every(c=>gapTo(c.z,z)>8500)&&gapTo(sus.z,z)>4000){
    const last=cars[cars.length-1],ln=last?Math.round(last.o/.66):9,lanes=[-1,0,1].filter(l=>l!==ln);addCar(z,lanes[Math.floor(Math.random()*lanes.length)]);spawnCD=1.6+Math.random()*1.4}}
@@ -411,7 +422,7 @@ function update(dt){
   else{
    let tg=sus.caught?sus.ram:sus.base;if(!sus.caught&&d>d0*.9)tg=Math.min(tg,Math.max(MAXS*.3,speed*.97));if(sus.caught&&d>4500)tg=Math.min(tg,Math.max(MAXS*.45,speed*.9));if(sus.caught&&d<-150)tg=Math.max(tg,speed*1.12+MAXS*.08);sus.speed+=(tg-sus.speed)*dt*1.2;
    sus.wt-=dt;if(sus.wt<=0){sus.wt=1+Math.random()*2;sus.target=(sus.caught&&Math.random()<.35)?clamp(px,-.8,.8):[-.66,0,.66][Math.floor(Math.random()*3)]}
-   if(!sus.caught&&d<3600&&d>-400){sus.caught=true;time+=35;banner('SUSPECT IN SIGHT  +35s','#ff2e88');sfx('beep')}
+   if(!sus.caught&&d<3600&&d>-400){sus.caught=true;time+=dif().bonus;banner(`SUSPECT IN SIGHT  +${dif().bonus}s`,'#ff2e88');sfx('beep')}
    if(sus.caught){sus.dropT-=dt;if(sus.dropT<=0&&d>1500){sus.dropT=Math.max(2.5,6-((stage-1)%5)*.5)+Math.random()*3;hazards.push({z:wrap(sus.z-80,trackLen),o:sus.o,w:.5,hit:false})}}
   }
   let tgt=sus.target;const si=findSeg(sus.z).i;
@@ -431,7 +442,7 @@ function update(dt){
    if(sus.dmg>=100)arrest();
   }
  }
- if(state==='arrest'&&sus.speed<=0&&stateT>2.6){tally=Math.ceil(time)*500;score+=tally;recordClear();if(score>best){best=score;try{localStorage.setItem('ni-best',best)}catch(e){}}setState('clear');sfx('win')}
+ if(state==='arrest'&&sus.speed<=0&&stateT>2.6){tally=Math.round(Math.ceil(time)*500*dif().mult);starsNow=[true,time>=STAR_TIME,crashes===0];score+=tally;recordClear();if(score>best){best=score;try{localStorage.setItem('ni-best',best)}catch(e){}}setState('clear');sfx('win')}
  if(state==='chase'){time-=dt;if(time<=0){time=0;endGame()}}
  if(state==='over'&&stateT>1.3&&menu.hidden&&!menuBlock){menuBlock=true;openMenu('over')}
 
@@ -809,6 +820,7 @@ function render(){
  overlays();
 }
 
+function drawStar(x,y,r,col,glow){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();ctx.fillStyle=col;if(glow){ctx.shadowColor=col;ctx.shadowBlur=glow}ctx.fill();ctx.shadowBlur=0}
 function txt(s,x,y,size,col,align='center',font='Chakra Petch',glow=0,weight=700){ctx.font=`${weight} ${size}px "${font}",sans-serif`;ctx.textAlign=align;ctx.fillStyle=col;if(glow){ctx.shadowColor=col;ctx.shadowBlur=glow}ctx.fillText(s,x,y);ctx.shadowBlur=0}
 function panel(x,y,w,h,c){ctx.fillStyle='rgba(8,2,20,.86)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=c||st.edge;ctx.lineWidth=2;ctx.shadowColor=c||st.edge;ctx.shadowBlur=14;ctx.strokeRect(x+1,y+1,w-2,h-2);ctx.shadowBlur=0}
 function wrapText(s,x,y,maxW,lh,size,col){ctx.font=`500 ${size}px "Chakra Petch",sans-serif`;ctx.textAlign='left';ctx.fillStyle=col;let line='';for(const w of s.split(' ')){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w}else line=t}ctx.fillText(line,x,y);return y+lh}
@@ -817,7 +829,7 @@ function hud(){
  const L=34+(touchMode?10:0);
  txt('TIME',L,38,14,st.lane,'left');
  const low=time<10&&state==='chase';txt(String(Math.ceil(time)),L,84,48,low&&totalT%.5<.25?'#ff3355':'#ffffff','left','Audiowide',14,400);
- txt(`Stage ${stage} · ${st.name}`,L,108,14,'#e6dcff','left',undefined,0,500);
+ txt(`Stage ${stage} · ${st.name}`,L,108,14,'#e6dcff','left',undefined,0,500);if(state==='chase'){txt(dif().name,L,128,12,dif().col,'left',undefined,0,600);txt(crashes?'Clean run lost':'Clean run',L+70,128,12,crashes?'#8a7fb0':'#ffd23d','left',undefined,0,500)}
  txt('SCORE',W-34,38,14,st.lane,'right');txt(String(Math.floor(score)).padStart(7,'0'),W-34,70,28,'#ffffff','right','Audiowide',10,400);
  txt('HI '+String(Math.floor(Math.max(best,score))).padStart(7,'0'),W-34,92,13,'#cdb8f5','right');
  const bw=300,bx=W/2-bw/2,by=44,bh=12;
@@ -851,20 +863,25 @@ function overlays(){
   txt(`Stage ${stage}: ${st.name}`,W/2-300,H/2-72,30,'#fff','left','Audiowide',0,400);
   let y=H/2-34;
   [['Suspect',st.who],['Vehicle',st.car],['Wanted for',st.crime]].forEach(([k,v])=>{txt(k,W/2-300,y,14,'#cdb8f5','left',undefined,0,500);y=wrapText(v,W/2-190,y,280,20,16,'#fff')+4});
-  wrapText('Close the gap before the clock runs out, then ram the vehicle and have your partner open fire until it pulls over.',W/2-300,H/2+92,600,20,15,'#e6dcff');
+  txt(dif().name.toUpperCase(),W/2+300,H/2-108,15,dif().col,'right');
+  txt(`★ Catch them   ★ ${STAR_TIME}s left on the clock   ★ No crashes`,W/2-300,H/2+100,15,'#ffd23d','left',undefined,0,600);
   drawCar(W/2+200,H/2+40,.17*(st.type==='truck'?.75:1),st.col,{glow:14,type:st.type});
   txt(st.tip,W/2-300,H/2+130,14,st.edge,'left',undefined,0,500);
   if(blink)txt(`${tap} to roll`,W/2,H/2+190,20,'#fff');
  }else if(state==='count'){
   const n=3-Math.floor(stateT);if(n>0)txt(String(n),W/2,H*.42,110,'#fff','center','Audiowide',30,400);
  }else if(state==='clear'){
-  panel(W/2-300,H/2-120,600,240,'#3dffb0');
-  txt('SUSPECT APPREHENDED',W/2,H/2-64,34,'#3dffb0','center','Audiowide',16,400);
-  txt(`${st.who} is in custody`,W/2,H/2-26,18,'#fff');
-  txt(`Time bonus  +${tally}`,W/2,H/2+14,20,'#ffd23d');
-  txt(`Score  ${Math.floor(score)}`,W/2,H/2+44,20,'#fff');
-  txt(stage%STAGES.length===0?'All twenty suspects are in custody. Shift complete.':`Progress saved${curSlot>=0?' to Save '+(curSlot+1):''}`,W/2,H/2+74,15,'#ff9ccf');
-  if(blink&&stateT>1)txt(`${tap} for the next call`,W/2,H/2+104,17,'#fff');
+  panel(W/2-320,H/2-168,640,336,'#3dffb0');
+  txt('SUSPECT APPREHENDED',W/2,H/2-122,34,'#3dffb0','center','Audiowide',16,400);
+  txt(`${st.who} is in custody · ${dif().name}`,W/2,H/2-88,18,'#fff');
+  const lab=['Caught',`${STAR_TIME}s left`,'No crashes'];
+  for(let i=0;i<3;i++){const sx=W/2+(i-1)*150,sy=H/2-38,on=starsNow[i],t=clamp((stateT-.3-i*.35)*4,0,1),sc=on?(t<1?.5+t*.7-Math.max(0,t-.7)*.67:1):1;
+   if(on&&t<=0)drawStar(sx,sy,26,'#ffffff22');else drawStar(sx,sy,26*sc,on?'#ffd23d':'#ffffff22',on?18:0);
+   txt(lab[i],sx,sy+46,14,on&&t>0?'#ffe9a0':'#8a7fb0')}
+  txt(`Time bonus  +${tally}${dif().mult!==1?`  (x${dif().mult})`:''}`,W/2,H/2+56,20,'#ffd23d');
+  txt(`Score  ${Math.floor(score)}`,W/2,H/2+86,20,'#fff');
+  txt(stage%STAGES.length===0?'All twenty suspects are in custody. Shift complete.':`Progress saved${curSlot>=0?' to Save '+(curSlot+1):''}`,W/2,H/2+116,15,'#ff9ccf');
+  if(blink&&stateT>1)txt(`${tap} for the next call`,W/2,H/2+146,17,'#fff');
  }else if(state==='over'){
   panel(W/2-300,H/2-110,600,220,'#ff3355');
   txt('SUSPECT ESCAPED',W/2,H/2-50,40,'#ff3355','center','Audiowide',18,400);
@@ -1050,13 +1067,15 @@ const NS=STAGES.length;let slots=[null,null,null];
 try{const v=JSON.parse(localStorage.getItem('ni-slots')||'null');if(Array.isArray(v))slots=[0,1,2].map(i=>v[i]&&Array.isArray(v[i].cleared)?v[i]:null);slots.forEach(sl=>{if(sl)while(sl.cleared.length<NS)sl.cleared.push(false)})}catch(e){}
 function saveSlots(){try{localStorage.setItem('ni-slots',JSON.stringify(slots))}catch(e){}}
 function renderSlots(){$('slots').innerHTML=slots.map((sl,i)=>{const done=sl?sl.cleared.filter(Boolean).length:0;
- return `<div class="slot"><button class="sbtn" data-s="${i}"><b>Save ${i+1}</b><span>${sl?`${done} of ${NS} stages cleared`:'Empty: start a new shift'}</span><small>${sl?`High score ${Math.floor(Number(sl.hi)||0)}`:'Stage 1 ready'}</small></button>${sl?`<button class="erase" data-e="${i}">Erase</button>`:''}</div>`}).join('')}
+ return `<div class="slot"><button class="sbtn" data-s="${i}"><b>Save ${i+1}</b><span>${sl?`${done} of ${NS} stages cleared`:'Empty: start a new shift'}</span><small>${sl?`${totalStars(sl)} of ${NS*3} stars · high score ${Math.floor(Number(sl.hi)||0)}`:'Stage 1 ready'}</small></button>${sl?`<button class="erase" data-e="${i}">Erase</button>`:''}</div>`}).join('')}
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.s!==undefined){const i=+b.dataset.s;curSlot=i;if(!slots[i]){slots[i]={cleared:Array(NS).fill(false),best:{},hi:0};saveSlots()}openMenu('levels')}
  else if(b.dataset.e!==undefined){if(b.dataset.armed){slots[+b.dataset.e]=null;if(curSlot===+b.dataset.e)curSlot=-1;saveSlots();renderSlots()}else{b.dataset.armed=1;b.textContent='Tap again to erase'}}});
 function renderLevels(){const sl=slots[curSlot];$('lvTitle').textContent=`Save ${curSlot+1}: choose a stage`;
  $('levels').innerHTML=STAGES.map((g,i)=>{const done=!!sl.cleared[i],open=i===0||!!sl.cleared[i-1]||done,b=Math.floor(Number(sl.best[i+1])||0),pay=!owns(i+1);
-  return `<button class="lv${pay?' pay':''}" data-l="${i+1}" ${open||pay?'':'disabled'} style="--c:${g.edge};--b:${g.sky[1]}"><b>${i+1}</b><span>${g.name}</span><small>${pay?'Full game':done?`Cleared · best ${b}`:open?'Ready':'Locked'}</small></button>`}).join('')}
+  return `<button class="lv${pay?' pay':''}" data-l="${i+1}" ${open||pay?'':'disabled'} style="--c:${g.edge};--b:${g.sky[1]}"><b>${i+1}</b><span>${g.name}</span><small>${pay?'Full game':done?`<i class="stars">${'★'.repeat(Number(sl.stars?.[i+1])||0)}<u>${'★'.repeat(3-(Number(sl.stars?.[i+1])||0))}</u></i>${sl.diff?.[i+1]!=null?` <em class="dtag d${sl.diff[i+1]}">${DIFFS[sl.diff[i+1]].name[0]}</em>`:''}`:open?'Ready':'Locked'}</small></button>`}).join('');
+ $('lvDiff').innerHTML=`Difficulty: <b style="color:${dif().col}">${dif().name}</b>`;$('lvStars').textContent=`${totalStars(sl)} of ${NS*3} stars`}
+const totalStars=sl=>Object.values(sl?.stars||{}).reduce((a,v)=>a+(Number(v)||0),0);
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;if(!owns(+b.dataset.l)){openMenu('unlock');return}const sl=slots[curSlot],i=+b.dataset.l-1;if(!(i===0||sl.cleared[i-1]||sl.cleared[i]))return;closeMenu();score=0;setupStage(+b.dataset.l)});
 /* ---------- full game unlock (in-app purchase) ----------
  Stages 1-3 are free. The App Store build wraps this page in a native shell that handles StoreKit:
@@ -1089,7 +1108,8 @@ function renderCars(){$('cars').innerHTML=PCARS.map((c,i)=>`<button class="carc$
 $('cars').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;carIdx=+b.dataset.c;try{localStorage.setItem('ni-car',pcar().id)}catch(e){}renderCars()});
 $('cDone').onclick=()=>openMenu('levels');$('lvCar').onclick=()=>openMenu('car');
 iapSend('price');
-$('lvBack').onclick=()=>openMenu('slots');$('lvMusic').onclick=()=>openMenu('music');
+$('lvBack').onclick=()=>openMenu('slots');
+$('lvDiff').onclick=()=>{diffIdx=(diffIdx+1)%DIFFS.length;try{localStorage.setItem('ni-diff',dif().id)}catch(e){}renderLevels();$('lvStars').textContent=dif().tip};$('lvMusic').onclick=()=>openMenu('music');
 $('pResume').onclick=resume;
 $('pRestart').onclick=()=>{paused=false;closeMenu();score=stageScore;setupStage(stage);syncMusic()};
 $('pLevels').onclick=()=>{paused=false;setState('title');openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots');syncMusic()};
@@ -1098,7 +1118,7 @@ const autoLabel=()=>$('pAuto').textContent='Auto accelerate: '+(autoGas?'on':'of
 $('pAuto').onclick=()=>{autoGas=!autoGas;try{localStorage.setItem('ni-autogas',autoGas?'on':'off')}catch(e){}autoLabel()};
 $('oRetry').onclick=()=>{closeMenu();score=stageScore;setupStage(stage)};
 $('oLevels').onclick=()=>{setState('title');openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')};
-function recordClear(){if(curSlot<0||!slots[curSlot])return;const sl=slots[curSlot],i=(stage-1)%NS;sl.cleared[i]=true;sl.best[i+1]=Math.max(Number(sl.best[i+1])||0,Math.floor(score-stageScore));sl.hi=Math.max(Number(sl.hi)||0,Math.floor(score));saveSlots()}
+function recordClear(){if(curSlot<0||!slots[curSlot])return;const sl=slots[curSlot],i=(stage-1)%NS;sl.cleared[i]=true;sl.stars=sl.stars||{};sl.diff=sl.diff||{};const nS=starsNow.filter(Boolean).length;sl.stars[i+1]=Math.max(Number(sl.stars[i+1])||0,nS);sl.diff[i+1]=Math.max(Number(sl.diff[i+1]??-1),diffIdx);sl.best[i+1]=Math.max(Number(sl.best[i+1])||0,Math.floor(score-stageScore));sl.hi=Math.max(Number(sl.hi)||0,Math.floor(score));saveSlots()}
 function syncMusicUI(){for(const r of document.querySelectorAll('input[name=mm]'))r.checked=r.value===music.mode;$('mvol').value=music.vol;updNow()}
 function updNow(){$('mnow').textContent=playlist.length?`${playlist.length} file${playlist.length>1?'s':''} loaded. Playing: ${playlist[plIdx].name}`:'No files chosen yet'}
 function saveMusic(){try{localStorage.setItem('ni-music',JSON.stringify({mode:music.mode,vol:music.vol}))}catch(e){}}
