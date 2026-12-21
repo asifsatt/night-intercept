@@ -859,12 +859,14 @@ function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  k.rr(-.27,.27,.27,.46,.01);ctx.fillStyle='#07070a';ctx.fill();ctx.strokeStyle='#ffffff30';ctx.lineWidth=lw;ctx.stroke();
  for(let i=1;i<6;i++){const v=.27+i*.032;k.rr(-.26,v-.01,.26,v,.003);ctx.fillStyle='#24262e';ctx.fill()}
  const red=o.brake?['#ff8090','#ff3a5a','#c8102c']:['#e83850','#b0142c','#6a0818'];
- for(const sg of[-1,1]){const a=sg<0?-.48:.29,bb=sg<0?-.29:.48;k.rr(a,.29,bb,.45,.012);ctx.fillStyle='#0c0508';ctx.fill();
-  const ro=sg<0?[-.47,-.37]:[.37,.47],am=sg<0?[-.365,-.33]:[.33,.365],wh=sg<0?[-.325,-.3]:[.3,.325];
-  k.rr(ro[0],.3,ro[1],.44,.008);ctx.fillStyle=k.vg(.3,.44,[red[2],red[1],red[0]]);ctx.fill();
-  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((ro[0]+ro[1])/2),Y(.37),w*(o.brake?.2:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}
-  k.lamp(am[0],.3,am[1],.44,'#e8962c');k.lamp(wh[0],.3,wh[1],.44,'#e8e8f0');
-  ctx.fillStyle='#00000055';for(let i=1;i<4;i++)ctx.fillRect(X(a),Y(.3+i*.035),(bb-a)*w,Math.max(.6,h*.005))}
+ // angular corner clusters: slanted housings split into red, amber and white sections by raked dividers
+ for(const sg of[-1,1]){const q=(u,v)=>[sg*u,v],poly=pts=>k.pth(pts.map(p=>q(p[0],p[1])));
+  poly([[.5,.285],[.475,.46],[.285,.46],[.3,.285]]);ctx.fillStyle='#0c0508';ctx.fill();ctx.strokeStyle='#ffffff30';ctx.lineWidth=lw;ctx.stroke();
+  poly([[.485,.3],[.465,.445],[.385,.445],[.405,.3]]);ctx.fillStyle=k.vg(.3,.445,[red[2],red[1],red[0]]);ctx.fill();
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.435),Y(.37),w*(o.brake?.2:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}
+  poly([[.395,.3],[.375,.445],[.34,.445],[.36,.3]]);ctx.fillStyle='#e8962c';ctx.fill();
+  poly([[.35,.3],[.33,.445],[.3,.445],[.315,.3]]);ctx.fillStyle='#e8e8f0';ctx.fill();
+  ctx.fillStyle='#00000055';for(let i=1;i<4;i++){const v=.3+i*.036;poly([[.49-(v-.3)*.14,v],[.49-(v-.3)*.14,v+.006],[.31,v+.006],[.31,v]]);ctx.fill()}}
  // bumper band, plate recess with lamp, black valance, four central pipes
  ctx.fillStyle='#14151b';ctx.fillRect(X(-.5),Y(.255),w*1,h*.02);
  k.rr(-.12,.12,.12,.24,.01);ctx.fillStyle=B[3];ctx.fill();k.plate(0,.135,.225);
@@ -873,11 +875,11 @@ function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  const ps=[-.2,-.14,.14,.2];for(const u of ps){ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.ellipse(X(u),Y(.083),w*.027,h*.04,0,0,7);ctx.fill();ctx.fillStyle='#050507';ctx.beginPath();ctx.ellipse(X(u),Y(.083),w*.018,h*.026,0,0,7);ctx.fill()}
  k.flames(ps,.083,o);
  // V wing on two struts
- ctx.fillStyle='#16171d';for(const u of[-.27,.24])ctx.fillRect(X(u)+S(.72),Y(.94),w*.03,h*.42);
- const wing=()=>{const P=(u,v)=>[X(u)+S(.96),Y(v)];ctx.beginPath();ctx.moveTo(...P(-.49,1.0));ctx.lineTo(...P(0,.955));ctx.lineTo(...P(.49,1.0));ctx.lineTo(...P(.49,.95));ctx.lineTo(...P(0,.905));ctx.lineTo(...P(-.49,.95));ctx.closePath()};
- wing();ctx.fillStyle=k.vg(.905,1,[B[3],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=lw;ctx.stroke();
- ctx.fillStyle='#ffffffaa';{const P=(u,v)=>[X(u)+S(.96),Y(v)];ctx.beginPath();ctx.moveTo(...P(-.48,.995));ctx.lineTo(...P(0,.95));ctx.lineTo(...P(.48,.995));ctx.lineTo(...P(.48,.985));ctx.lineTo(...P(0,.94));ctx.lineTo(...P(-.48,.985));ctx.closePath();ctx.fill()}
- k.siren(.16,1.0,o);
+ ctx.fillStyle='#16171d';for(const u of[-.27,.24])ctx.fillRect(X(u)+S(.66),Y(.8),w*.03,h*.28);
+ const wing=()=>{const P=(u,v)=>[X(u)+S(.82),Y(v)];ctx.beginPath();ctx.moveTo(...P(-.49,.86));ctx.lineTo(...P(0,.825));ctx.lineTo(...P(.49,.86));ctx.lineTo(...P(.49,.815));ctx.lineTo(...P(0,.78));ctx.lineTo(...P(-.49,.815));ctx.closePath()};
+ wing();ctx.fillStyle=k.vg(.78,.86,[B[3],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=lw;ctx.stroke();
+ ctx.fillStyle='#ffffffaa';{const P=(u,v)=>[X(u)+S(.82),Y(v)];ctx.beginPath();ctx.moveTo(...P(-.48,.856));ctx.lineTo(...P(0,.82));ctx.lineTo(...P(.48,.856));ctx.lineTo(...P(.48,.846));ctx.lineTo(...P(0,.81));ctx.lineTo(...P(-.48,.846));ctx.closePath();ctx.fill()}
+ k.siren(.12,.88,o);
  return{gx:X(-.28)+S(.76),gy:Y(.76)};
 }
 // 60s American fastback muscle car: sloping fastback glass, ducktail, twin racing stripes, three-bar tail lamps, chrome bumper, round fuel cap
