@@ -710,7 +710,7 @@ function drawRail(s){
 }
 /* ---------- player cars (rear views). Shapes are drawn in units of car width (u: -.5..+.5) and height (v: 0 ground .. 1 roof). ---------- */
 const PCARS=[
- {id:'v8',name:'Interceptor V8',desc:'Dark blue 80s front-engined V8 grand tourer. Planted and balanced, and hits hardest when ramming.',body:['#4f72d8','#1c3592','#0f1f5c','#050a22'],wm:1.13,hm:.55,top:1,acc:1,grip:1,ram:1.15,ord:4,lope:.2,bright:1,draw:draw928},
+ {id:'v8',name:'Interceptor V8',desc:'Dark grey 80s front-engined V8 grand tourer. Planted and balanced, and hits hardest when ramming.',body:['#6e727e','#33363d','#1c1e23','#08090b'],wm:1.13,hm:.55,top:1,acc:1,grip:1,ram:1.15,ord:4,lope:.2,bright:1,draw:draw928},
  {id:'f12',name:'Redline 12',desc:'Mid-engined flat-12 with strakes across the tail. Fastest flat out, a little loose in corners.',body:['#ff6a6a','#d0202c','#9a1018','#560810'],wm:1.22,hm:.46,top:1.04,acc:1.05,grip:.94,ram:1,ord:6,lope:.07,bright:.85,draw:drawF12},
  {id:'fb8',name:'Fastback 500',desc:'Black 60s big-block V8 fastback with gold racing stripes. Brutal acceleration and a lumpy idle; heavy steering.',body:['#6a6e80','#2c2e38','#17181e','#08080b'],wm:1.12,hm:.52,top:1.01,acc:1.1,grip:.95,ram:1.08,ord:4,lope:.34,bright:1.15,draw:drawMus},
  {id:'w12',name:'Wedge V12',desc:'White mid-engined V12 wedge with shoulder vents and a big rear wing. Screaming engine, sharp handling.',body:['#ffffff','#e6e8f0','#b4b8c8','#585c70'],wm:1.18,hm:.55,top:1.03,acc:1.07,grip:1.04,ram:.95,ord:6,lope:.06,bright:1.3,draw:drawW12}
@@ -794,14 +794,21 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  ctx.strokeStyle='#00000055';ctx.lineWidth=lw;k.pth([[-.43,.57],[.43,.57]],false);ctx.stroke();
  k.rr(-.34,.6,.34,.665,.025);ctx.fillStyle=k.vg(.6,.665,[B[3],B[1],B[0]]);ctx.fill();
  ctx.fillStyle='#14161c';ctx.fillRect(X(-.32)+S(.66),Y(.668),w*.64,Math.max(1,h*.012));
- // tail band: dark surround, ribbed red lamps, ribbed reflector in the middle, amber and white inserts
- k.rr(-.475,.365,.475,.535,.035);ctx.fillStyle='#14060a';ctx.fill();ctx.strokeStyle='#ffffff40';ctx.lineWidth=lw;ctx.stroke();
- const red=o.brake?['#ff8090','#ff3a5a','#c8102c']:['#e83850','#b0142c','#6a0818'];
- for(const sg of[-1,1]){const a=sg<0?-.455:.135,bb=sg<0?-.135:.455;k.rr(a,.385,bb,.515,.012);ctx.fillStyle=k.vg(.385,.515,[red[2],red[1],red[0]]);ctx.fill();
-  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((a+bb)/2),Y(.45),w*(o.brake?.22:.1),'#ff2050');ctx.globalCompositeOperation='source-over'}
-  k.lamp(sg<0?-.2:.15,.395,sg<0?-.15:.2,.43,'#f2f2f8');k.lamp(sg<0?-.455:.405,.395,sg<0?-.405:.455,.5,'#e8962c')}
- k.rr(-.13,.385,.13,.515,.006);ctx.fillStyle=k.vg(.385,.515,['#3a0610','#6a0c1c','#4a0814']);ctx.fill();
- ctx.fillStyle='#00000066';for(let i=1;i<6;i++)ctx.fillRect(X(-.455),Y(.385+i*.022),w*.91,Math.max(.6,h*.005));
+ // tail lights: two separate rounded lenses at the outer corners, amber top band with a clear reverse block, red below; body colour between
+ const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
+ for(const sg of[-1,1]){const a=sg<0?-.47:.2,bb=sg<0?-.2:.47,v0=.375,v1=.515,shape=()=>{k.rr(a,v0,bb,v1,.06)};
+  shape();ctx.fillStyle='#0c0306';ctx.fill();
+  ctx.save();shape();ctx.clip();
+  ctx.fillStyle=k.vg(v0,v1,[red[2],red[1],red[0]]);ctx.fillRect(X(a),Y(v1),(bb-a)*w,h*(v1-v0));
+  ctx.fillStyle=k.vg(.465,v1,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(a),Y(v1),(bb-a)*w,h*(v1-.465));
+  const ci=sg<0?-.32:.23,co=sg<0?-.23:.32;ctx.fillStyle=k.vg(.47,.505,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.505),(co-ci)*w,h*.035);
+  ctx.fillStyle='#00000040';for(let n=1;n<5;n++)ctx.fillRect(X(a),Y(v0+n*.028),(bb-a)*w,Math.max(.6,h*.004));
+  ctx.fillStyle='#ffffff55';ctx.fillRect(X(a),Y(v1-.006),(bb-a)*w,Math.max(1,h*.006));
+  ctx.restore();shape();ctx.strokeStyle='#ffffff50';ctx.lineWidth=lw;ctx.stroke();
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((a+bb)/2),Y(.43),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}}
+ // centre panel: plain body colour with a faint lettering strip and a hatch lock
+ ctx.fillStyle='#00000045';ctx.fillRect(X(-.13),Y(.46),w*.26,Math.max(1,h*.012));ctx.fillRect(X(.02),Y(.425),w*.1,Math.max(1,h*.01));
+ ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.arc(X(0),Y(.555),Math.max(1.2,w*.012),0,7);ctx.fill();
  // bumper: rubbing strip, plate recess with lamp, rear fog light, black valance, twin oval tips
  k.rr(-.49,.245,.49,.275,.01);ctx.fillStyle=k.vg(.245,.275,['#08080b','#2a2c36','#101116']);ctx.fill();
  k.rr(-.135,.115,.135,.34,.02);ctx.fillStyle=k.vg(.115,.34,[B[3],B[2],B[2]]);ctx.fill();k.plate(0,.14,.29);
