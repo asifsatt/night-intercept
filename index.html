@@ -720,12 +720,14 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  // mirrors: body colour shell, dark glass
  for(const sg of[-1,1]){k.rr(sg<0?-.56:.47,.6,sg<0?-.47:.56,.69,.012);ctx.fillStyle=k.vg(.6,.69,[B[2],B[0]]);ctx.fill();ctx.fillStyle='#0a0c12';k.rr(sg<0?-.55:.48,.61,sg<0?-.49:.54,.63,.004);ctx.fill()}
  // roof and C-pillars with a soft roof highlight
- const gh=[[-.45,.56],[-.41,.79],[-.34,.94],[-.18,1],[.18,1],[.34,.94],[.41,.79],[.45,.56]];
- k.pth(gh);ctx.fillStyle=k.vg(.56,1,[B[1],B[0],'#ffffff']);ctx.fill();{const g=ctx.createLinearGradient(X(-.46),0,X(.46),0);g.addColorStop(0,'#00000055');g.addColorStop(.18,'#00000000');g.addColorStop(.82,'#00000000');g.addColorStop(1,'#00000066');ctx.fillStyle=g;k.pth(gh);ctx.fill()}
+ const dome=(u0,v0,top,cu,cv)=>{const P=(u,v)=>[X(u)+S(v),Y(v)];ctx.beginPath();ctx.moveTo(...P(-u0,v0));
+  ctx.bezierCurveTo(...P(-u0,v0+(top-v0)*cv),...P(-cu,top),...P(0,top));ctx.bezierCurveTo(...P(cu,top),...P(u0,v0+(top-v0)*cv),...P(u0,v0));ctx.closePath()};
+ const gh={draw:()=>dome(.465,.55,1.01,.36,.78)};
+ gh.draw();ctx.fillStyle=k.vg(.56,1,[B[1],B[0],'#ffffff']);ctx.fill();{const g=ctx.createLinearGradient(X(-.46),0,X(.46),0);g.addColorStop(0,'#00000055');g.addColorStop(.18,'#00000000');g.addColorStop(.82,'#00000000');g.addColorStop(1,'#00000066');ctx.fillStyle=g;gh.draw();ctx.fill()}
  // big wraparound hatch glass: sky reflection, demister lines, headrests and a high brake light
- const gl=[[-.37,.585],[-.33,.79],[-.27,.915],[-.14,.952],[.14,.952],[.27,.915],[.33,.79],[.37,.585]];
- k.pth(gl);ctx.fillStyle=k.vg(.585,.952,['#07080d','#121725','#2a3350','#3a4466']);ctx.fill();
- ctx.save();k.pth(gl);ctx.clip();
+ const gl={draw:()=>dome(.375,.585,.955,.27,.74)};
+ gl.draw();ctx.fillStyle=k.vg(.585,.952,['#07080d','#121725','#2a3350','#3a4466']);ctx.fill();
+ ctx.save();gl.draw();ctx.clip();
  ctx.globalAlpha=.16;ctx.fillStyle='#ff2e88';ctx.fillRect(X(-.4),Y(.7),w*.8,h*.07);ctx.fillStyle='#29e6ff';ctx.fillRect(X(-.4),Y(.86),w*.8,h*.025);
  ctx.globalAlpha=.22;ctx.strokeStyle='#9aa2bc';ctx.lineWidth=Math.max(.6,w*.0018);ctx.beginPath();for(let i=0;i<7;i++){const v=.62+i*.045;ctx.moveTo(X(-.31)+S(v),Y(v));ctx.quadraticCurveTo(X(0)+S(v),Y(v+.012),X(.31)+S(v),Y(v))}ctx.stroke();
  ctx.globalAlpha=1;ctx.fillStyle='#05060a';for(const u of[-.15,.15]){ctx.beginPath();ctx.ellipse(X(u)+S(.75),Y(.75),w*.058,h*.075,0,0,7);ctx.fill();ctx.fillRect(X(u)-w*.012+S(.68),Y(.69),w*.024,h*.04)}
