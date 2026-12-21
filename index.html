@@ -796,7 +796,8 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  ctx.fillStyle='#14161c';ctx.fillRect(X(-.32)+S(.66),Y(.668),w*.64,Math.max(1,h*.012));
  // tail lights: two separate rounded lenses at the outer corners, amber top band with a clear reverse block, red below; body colour between
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
- for(const sg of[-1,1]){const a=sg<0?-.47:.2,bb=sg<0?-.2:.47,v0=.375,v1=.515,shape=()=>{k.rr(a,v0,bb,v1,.06)};
+ for(const sg of[-1,1]){const a=sg<0?-.48:.21,bb=sg<0?-.21:.48,v0=.38,v1=.515,shape=()=>{k.rr(a,v0,bb,v1,.06)};
+  ctx.save();{const cx=X((a+bb)/2),cy=Y((v0+v1)/2);ctx.translate(cx,cy);ctx.rotate(-sg*.085);ctx.translate(-cx,-cy+h*.012)}
   shape();ctx.fillStyle='#0c0306';ctx.fill();
   ctx.save();shape();ctx.clip();
   ctx.fillStyle=k.vg(v0,v1,[red[2],red[1],red[0]]);ctx.fillRect(X(a),Y(v1),(bb-a)*w,h*(v1-v0));
@@ -805,7 +806,8 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
   ctx.fillStyle='#00000040';for(let n=1;n<5;n++)ctx.fillRect(X(a),Y(v0+n*.028),(bb-a)*w,Math.max(.6,h*.004));
   ctx.fillStyle='#ffffff55';ctx.fillRect(X(a),Y(v1-.006),(bb-a)*w,Math.max(1,h*.006));
   ctx.restore();shape();ctx.strokeStyle='#ffffff50';ctx.lineWidth=lw;ctx.stroke();
-  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((a+bb)/2),Y(.43),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}}
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((a+bb)/2),Y(.43),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}
+  ctx.restore()}
  // centre panel: plain body colour with a faint lettering strip and a hatch lock
  ctx.fillStyle='#00000045';ctx.fillRect(X(-.13),Y(.46),w*.26,Math.max(1,h*.012));ctx.fillRect(X(.02),Y(.425),w*.1,Math.max(1,h*.01));
  ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.arc(X(0),Y(.555),Math.max(1.2,w*.012),0,7);ctx.fill();
