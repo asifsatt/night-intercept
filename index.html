@@ -771,33 +771,59 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  k.siren(.1,.975,o);
  return{gx:X(-.38)+S(.8),gy:Y(.8)};
 }
-// mid-engined flat-12: very wide hips, slatted grille over the whole tail, small upright rear window between flying buttresses
-function drawF12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k;
- k.shadow();k.tyre(-.49,-.3,.22);k.tyre(.3,.49,.22);
- ctx.fillStyle=B[3];k.rr(-.5,.66,-.42,.74,.01);ctx.fill();k.rr(.42,.66,.5,.74,.01);ctx.fill();
- // buttresses and roof
- k.pth([[-.42,.55],[-.3,.9],[-.22,1],[.22,1],[.3,.9],[.42,.55]]);ctx.fillStyle=k.vg(.55,1,[B[0],B[1],B[2]]);ctx.fill();
- // dark engine-cover gaps between the buttresses and the window
- ctx.fillStyle='#0a0a10';k.pth([[-.3,.56],[-.22,.86],[-.2,.62]]);ctx.fill();k.pth([[.3,.56],[.22,.86],[.2,.62]]);ctx.fill();
- const gl=[[-.19,.64],[-.17,.93],[.17,.93],[.19,.64]];k.pth(gl);ctx.fillStyle=k.vg(.64,.93,['#0c0e15','#1c2030','#343a4c']);ctx.fill();
- ctx.fillStyle='#07080c';for(const u of[-.08,.08]){ctx.beginPath();ctx.ellipse(X(u)+S(.8),Y(.8),w*.04,h*.08,0,0,7);ctx.fill()}
- k.shine(gl);
- // body: wide flat deck, near-vertical sides
- k.pth([[-.45,.08],[.45,.08],[.5,.2],[.505,.42],[.48,.56],[-.48,.56],[-.505,.42],[-.5,.2]]);
- ctx.fillStyle=k.vg(.08,.56,[B[3],B[2],B[1],B[0]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;k.edge(col,o);
- // deck lip
- ctx.fillStyle=B[0];ctx.globalAlpha=.6;ctx.fillRect(X(-.46)+S(.56),Y(.565),w*.92,Math.max(1,h*.012));ctx.globalAlpha=1;
- // grille panel with red lamps glowing through black strakes
- k.rr(-.47,.27,.47,.52,.02);ctx.fillStyle='#08080c';ctx.fill();
- for(const sg of[-1,1])k.lamp(sg<0?-.45:.17,.3,sg<0?-.17:.45,.49,o.brake?'#ff3a5a':'#a8122a',w*(o.brake?.22:.1));
- ctx.fillStyle='#050507';for(let i=0;i<6;i++)ctx.fillRect(X(-.47),Y(.505-i*.04),w*.94,h*.022);
- ctx.fillStyle='#8a90a4';ctx.fillRect(X(-.04),Y(.4),w*.08,Math.max(1,h*.02));
- // bumper, plate, two pairs of pipes
- k.rr(-.46,.08,.46,.27,.04);ctx.fillStyle=k.vg(.08,.27,[B[3],B[2],B[1]]);ctx.fill();
- ctx.fillStyle='#0a0a0e';k.rr(-.4,.06,.4,.12,.02);ctx.fill();
- k.plate(0,.13,.25);
- const ps=[-.26,-.19,.19,.26];ps.forEach(u=>k.pipe(u,.09,.03));k.flames(ps,.09,o);
- k.siren(.12,1,o);
+// mid-engined flat-12: very wide hips, louvred engine lid, small upright rear window between flying buttresses, slatted grille over the whole tail
+function drawF12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004);
+ ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.62,h*.075,0,0,7);ctx.fill();
+ k.tyre(-.5,-.28,.23);k.tyre(.28,.5,.23);
+ // mirrors on stalks
+ for(const sg of[-1,1]){ctx.fillStyle=B[3];ctx.fillRect(X(sg*.44),Y(.7),w*.03*sg,h*.03);k.rr(sg<0?-.53:.45,.68,sg<0?-.45:.53,.77,.012);ctx.fillStyle=k.vg(.68,.77,[B[2],B[0]]);ctx.fill();ctx.fillStyle='#0a0c12';k.rr(sg<0?-.52:.46,.69,sg<0?-.46:.52,.71,.004);ctx.fill()}
+ // flying buttresses and roof, rounded at the top, darker toward the outside
+ const cab=()=>{const P=(u,v)=>[X(u)+S(v),Y(v)];ctx.beginPath();ctx.moveTo(...P(-.43,.58));ctx.bezierCurveTo(...P(-.38,.78),...P(-.3,.98),...P(-.17,1));ctx.lineTo(...P(.17,1));ctx.bezierCurveTo(...P(.3,.98),...P(.38,.78),...P(.43,.58));ctx.closePath()};
+ cab();ctx.fillStyle=k.vg(.58,1,[B[2],B[1],B[0],'#ffb0b0']);ctx.fill();
+ {const g=ctx.createLinearGradient(X(-.44),0,X(.44),0);g.addColorStop(0,'#00000066');g.addColorStop(.25,'#00000000');g.addColorStop(.75,'#00000000');g.addColorStop(1,'#00000077');ctx.fillStyle=g;cab();ctx.fill()}
+ // dark recess between the buttresses and the window
+ const rec=()=>{const P=(u,v)=>[X(u)+S(v),Y(v)];ctx.beginPath();ctx.moveTo(...P(-.32,.6));ctx.bezierCurveTo(...P(-.28,.76),...P(-.24,.9),...P(-.19,.93));ctx.lineTo(...P(.19,.93));ctx.bezierCurveTo(...P(.24,.9),...P(.28,.76),...P(.32,.6));ctx.closePath()};
+ rec();ctx.fillStyle=k.vg(.6,.93,['#050508','#0e0f16','#1a1c26']);ctx.fill();
+ // upright rear window with reflections and headrests
+ const win=()=>k.rr(-.18,.66,.18,.92,.03);
+ win();ctx.fillStyle=k.vg(.66,.92,['#07080d','#141a28','#2c3450','#3c4668']);ctx.fill();
+ ctx.save();win();ctx.clip();ctx.globalAlpha=.18;ctx.fillStyle='#ff2e88';ctx.fillRect(X(-.2),Y(.74),w*.4,h*.05);ctx.fillStyle='#29e6ff';ctx.fillRect(X(-.2),Y(.87),w*.4,h*.02);
+ ctx.globalAlpha=1;ctx.fillStyle='#05060a';for(const u of[-.08,.08]){ctx.beginPath();ctx.ellipse(X(u)+S(.78),Y(.78),w*.042,h*.085,0,0,7);ctx.fill()}
+ ctx.globalAlpha=.14;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(X(-.12)+S(.92),Y(.92));ctx.lineTo(X(-.04)+S(.92),Y(.92));ctx.lineTo(X(-.14)+S(.66),Y(.66));ctx.lineTo(X(-.22)+S(.66),Y(.66));ctx.fill();ctx.restore();ctx.globalAlpha=1;
+ ctx.strokeStyle='#00000088';ctx.lineWidth=lw;win();ctx.stroke();
+ // louvred engine lid between the buttresses
+ const lid=()=>k.pth([[-.46,.555],[.46,.555],[.41,.635],[-.41,.635]]);
+ lid();ctx.fillStyle=k.vg(.555,.635,[B[2],B[1]]);ctx.fill();
+ ctx.fillStyle='#0a0508';for(let i=0;i<5;i++){const v=.57+i*.013;ctx.fillRect(X(-.3)+S(v),Y(v),w*.6,Math.max(1,h*.006))}
+ // body: wide flat deck, bulging rear haunches
+ const body=()=>{ctx.beginPath();ctx.moveTo(X(-.44),Y(.08));ctx.lineTo(X(.44),Y(.08));
+  ctx.bezierCurveTo(X(.5),Y(.08),X(.515),Y(.2),X(.515),Y(.34));ctx.bezierCurveTo(X(.515),Y(.48),X(.5)+S(.56),Y(.56),X(.46)+S(.56),Y(.56));
+  ctx.lineTo(X(-.46)+S(.56),Y(.56));ctx.bezierCurveTo(X(-.5)+S(.56),Y(.56),X(-.515),Y(.48),X(-.515),Y(.34));ctx.bezierCurveTo(X(-.515),Y(.2),X(-.5),Y(.08),X(-.44),Y(.08));ctx.closePath()};
+ body();ctx.fillStyle=k.vg(.08,.56,[B[3],B[2],B[1],B[0],'#ffc8c8']);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
+ ctx.save();body();ctx.clip();
+ for(const u of[-.45,.45]){const g=ctx.createRadialGradient(X(u),Y(.36),0,X(u),Y(.36),w*.13);g.addColorStop(0,'#ffffff4a');g.addColorStop(1,'#ffffff00');ctx.fillStyle=g;ctx.fillRect(X(u)-w*.14,Y(.55),w*.28,h*.4)}
+ ctx.fillStyle='#ffe0e0aa';ctx.fillRect(X(-.45)+S(.545),Y(.548),w*.9,Math.max(1,h*.012));
+ let g=ctx.createLinearGradient(0,Y(.2),0,Y(.08));g.addColorStop(0,'#00000000');g.addColorStop(1,'#00000099');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.2),w*1.1,h*.13);
+ g=ctx.createLinearGradient(0,Y(.18),0,Y(.08));g.addColorStop(0,col+'00');g.addColorStop(1,col+'40');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.18),w*1.1,h*.11);
+ ctx.restore();body();k.edge(col,o);
+ // tail grille: lamps glowing through black horizontal strakes, chrome surround
+ k.rr(-.475,.27,.475,.52,.025);ctx.fillStyle='#07070a';ctx.fill();ctx.strokeStyle='#ffffff35';ctx.lineWidth=lw;ctx.stroke();
+ const red=o.brake?['#ff8090','#ff3a5a','#c8102c']:['#e83850','#b0142c','#6a0818'];
+ for(const sg of[-1,1]){const a=sg<0?-.455:.17,bb=sg<0?-.17:.455;k.rr(a,.3,bb,.495,.015);ctx.fillStyle=k.vg(.3,.495,[red[2],red[1],red[0]]);ctx.fill();
+  k.lamp(sg<0?-.455:.405,.3,sg<0?-.405:.455,.495,'#e8962c');k.lamp(sg<0?-.2:.17,.3,sg<0?-.17:.2,.495,'#e8e8f0');
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((a+bb)/2),Y(.4),w*(o.brake?.22:.1),'#ff2050');ctx.globalCompositeOperation='source-over'}}
+ for(let i=0;i<7;i++){const v=.505-i*.032;k.rr(-.47,v-.018,.47,v,.004);ctx.fillStyle=k.vg(v-.018,v,['#020203','#1a1b22']);ctx.fill()}
+ ctx.fillStyle='#c8ccd8';k.rr(-.05,.39,.05,.41,.005);ctx.fill();
+ // bumper: body colour with a black lip, plate with lamp, rear fog light, four pipes in pairs
+ k.rr(-.47,.085,.47,.27,.04);ctx.fillStyle=k.vg(.085,.27,[B[3],B[2],B[1],B[0]]);ctx.fill();
+ ctx.fillStyle='#ffffff55';ctx.fillRect(X(-.44),Y(.262),w*.88,Math.max(1,h*.008));
+ k.rr(-.12,.12,.12,.25,.012);ctx.fillStyle=B[3];ctx.fill();k.plate(0,.135,.235);
+ if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(0),Y(.245),w*.02,'#fff6e0');ctx.globalCompositeOperation='source-over'}
+ k.lamp(.3,.15,.38,.19,o.brake?'#ff3a5a':'#7a0c1c');
+ ctx.fillStyle='#08080b';k.rr(-.42,.055,.42,.1,.02);ctx.fill();
+ const ps=[-.27,-.2,.2,.27];for(const u of ps){ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.ellipse(X(u),Y(.08),w*.03,h*.038,0,0,7);ctx.fill();ctx.fillStyle='#050507';ctx.beginPath();ctx.ellipse(X(u),Y(.08),w*.02,h*.025,0,0,7);ctx.fill()}
+ k.flames(ps,.08,o);
+ k.siren(.1,1,o);
  return{gx:X(-.3)+S(.82),gy:Y(.82)};
 }
 // 60s American fastback muscle car: sloping fastback glass, ducktail, twin racing stripes, three-bar tail lamps, chrome bumper, round fuel cap
