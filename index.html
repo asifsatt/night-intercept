@@ -111,7 +111,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
   <div id="menu" class="menu" hidden>
    <div id="vSlots" class="view"><h2 id="slotHead">Choose a save</h2><div id="slots" class="slots"></div><p class="note" id="slotNote">Saves stay in this browser on this device.</p></div>
    <div id="vLevels" class="view" hidden><h2 id="lvTitle">Choose a stage</h2><p class="note" id="lvStars"></p><div id="levels" class="levels"></div><div class="row"><button id="lvBack">Back to saves</button><button id="lvDiff">Difficulty: Normal</button><button id="lvCar">Garage</button><button id="lvMusic">Music</button></div></div>
-   <div id="vCar" class="view" hidden><h2>Garage: choose your car</h2><div id="cars" class="cars"></div><div class="row"><button id="cDone">Done</button></div></div>
+   <div id="vCar" class="view" hidden><h2 id="carHead">Garage: choose your car</h2><div id="cars" class="cars"></div><div class="row"><button id="cBack" hidden>Back to stages</button><button id="cDone">Done</button></div></div>
    <div id="vUnlock" class="view" hidden><h2>Unlock the full game</h2>
     <p class="note" id="ulText">Stages 1 to 3 are free.</p>
     <div class="col"><button id="uBuy">Unlock all 20 stages</button><button id="uRestore">Restore purchase</button><button id="uBack">Not now</button></div>
@@ -370,7 +370,7 @@ function advance(){
  if(state==='title'){if(menu.hidden)openMenu('slots')}
  else if(state==='brief'){setState('count');sfx('beep')}
  else if(state==='busted'&&stateT>1)setState('clear');
- else if(state==='clear'&&stateT>1){if(stage%STAGES.length===0){setState('title');openMenu('levels')}else if(!owns(stage+1)){setState('title');openMenu('unlock')}else setupStage(stage+1)}
+ else if(state==='clear'&&stateT>1){if(stage%STAGES.length===0){setState('title');openMenu('levels')}else if(!owns(stage+1)){setState('title');openMenu('unlock')}else{setState('title');pickCar(stage+1)}}
  else if(state==='over'&&stateT>1){score=stageScore;setupStage(stage)}
 }
 function addCrash(){crashes++;
@@ -1312,10 +1312,10 @@ menu.addEventListener('pointerdown',e=>{audioInit();if(e.pointerType==='touch')e
 let menuAt=0;
 menu.addEventListener('click',e=>{if(performance.now()-menuAt<450){e.stopPropagation();e.preventDefault()}},true);
 function openMenu(v){if(menu.hidden)menuAt=performance.now();screenEl.classList.add('menuopen');if(v==='music')musicBack=menuView&&menuView!=='music'?menuView:'slots';menu.hidden=false;for(const k in views)views[k].hidden=k!==v;menuView=v;
- if(v==='slots')renderSlots();if(v==='levels')renderLevels();if(v==='music')syncMusicUI();if(v==='car')renderCars();if(v==='unlock'){$('ulMsg').textContent='';syncUnlock()}if(v==='over'){$('oRetry').textContent=`Retry stage ${stage}`;$('overHead').textContent=wrecked?`Car wrecked after ${WRECK} crashes`:'Suspect escaped'}
+ if(v==='slots')renderSlots();if(v==='levels')renderLevels();if(v==='music')syncMusicUI();if(v==='car'){renderCars();syncCarView()}if(v==='unlock'){$('ulMsg').textContent='';syncUnlock()}if(v==='over'){$('oRetry').textContent=`Retry stage ${stage}`;$('overHead').textContent=wrecked?`Car wrecked after ${WRECK} crashes`:'Suspect escaped'}
  const f=views[v].querySelector('button:not([disabled])');if(f&&!touchMode)f.focus({preventScroll:true})}
 function closeMenu(){menu.hidden=true;menuView=null;screenEl.classList.remove('menuopen')}
-function menuBack(){if(menuView==='pause')resume();else if(menuView==='music')openMenu(musicBack);else if(menuView==='levels')openMenu('slots');else if(menuView==='unlock')unlockBack();else if(menuView==='car')openMenu('levels');else if(menuView==='slots')closeMenu()}
+function menuBack(){if(menuView==='pause')resume();else if(menuView==='music')openMenu(musicBack);else if(menuView==='levels')openMenu('slots');else if(menuView==='unlock')unlockBack();else if(menuView==='car'){carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')}else if(menuView==='slots')closeMenu()}
 const NS=STAGES.length;let slots=[null,null,null];
 try{const v=JSON.parse(localStorage.getItem('ni-slots')||'null');if(Array.isArray(v))slots=[0,1,2].map(i=>v[i]&&Array.isArray(v[i].cleared)?v[i]:null);slots.forEach(sl=>{if(sl)while(sl.cleared.length<NS)sl.cleared.push(false)})}catch(e){}
 function saveSlots(){try{localStorage.setItem('ni-slots',JSON.stringify(slots))}catch(e){}}
@@ -1329,7 +1329,7 @@ function renderLevels(){const sl=slots[curSlot];$('lvTitle').textContent=`Save $
   return `<button class="lv${pay?' pay':''}" data-l="${i+1}" ${open||pay?'':'disabled'} style="--c:${g.edge};--b:${g.sky[1]}"><b>${i+1}</b><span>${g.name}</span><small>${pay?'Full game':done?`<i class="stars">${'★'.repeat(Number(sl.stars?.[i+1])||0)}<u>${'★'.repeat(3-(Number(sl.stars?.[i+1])||0))}</u></i>${sl.diff?.[i+1]!=null?` <em class="dtag d${sl.diff[i+1]}">${DIFFS[sl.diff[i+1]].name[0]}</em>`:''}`:open?'Ready':'Locked'}</small></button>`}).join('');
  $('lvDiff').innerHTML=`Difficulty: <b style="color:${dif().col}">${dif().name}</b>`;$('lvStars').textContent=`${totalStars(sl)} of ${NS*3} stars`}
 const totalStars=sl=>Object.values(sl?.stars||{}).reduce((a,v)=>a+(Number(v)||0),0);
-$('levels').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;if(!owns(+b.dataset.l)){openMenu('unlock');return}const sl=slots[curSlot],i=+b.dataset.l-1;if(!(i===0||sl.cleared[i-1]||sl.cleared[i]))return;closeMenu();score=0;setupStage(+b.dataset.l)});
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;if(!owns(+b.dataset.l)){openMenu('unlock');return}const sl=slots[curSlot],i=+b.dataset.l-1;if(!(i===0||sl.cleared[i-1]||sl.cleared[i]))return;score=0;pickCar(+b.dataset.l)});
 /* ---------- full game unlock (in-app purchase) ----------
  Stages 1-3 are free. The App Store build wraps this page in a native shell that handles StoreKit:
    page -> native: window.webkit.messageHandlers.iap.postMessage({cmd:'price'|'buy'|'restore', product:IAP_ID})
@@ -1364,7 +1364,13 @@ function carPreview(i,cw,ch){const c=document.createElement('canvas');c.width=cw
 const statBar=(label,v)=>`<span class="stat"><i>${label}</i><em><s style="width:${Math.round(clamp((v-.85)/.3,0,1)*100)}%"></s></em></span>`;
 function renderCars(){$('cars').innerHTML=PCARS.map((c,i)=>`<button class="carc${i===carIdx?' on':''}" data-c="${i}"><img alt="" src="${carPreview(i,320,190)}"><b>${c.name}</b><small>${c.desc}</small>${statBar('Top speed',c.top)}${statBar('Acceleration',c.acc)}${statBar('Grip',c.grip)}${statBar('Ram power',c.ram)}<span class="pick">${i===carIdx?'Selected':'Choose'}</span></button>`).join('')}
 $('cars').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;carIdx=+b.dataset.c;try{localStorage.setItem('ni-car',pcar().id)}catch(e){}renderCars()});
-$('cDone').onclick=()=>openMenu('levels');$('lvCar').onclick=()=>openMenu('car');
+// every stage starts with a car choice
+let carNext=0;
+function pickCar(n){carNext=n;openMenu('car')}
+function syncCarView(){const n=carNext;$('carHead').textContent=n?`Stage ${n} · ${STAGES[(n-1)%NS].name}: choose your car`:'Garage: choose your car';$('cDone').textContent=n?`Start stage ${n}`:'Done';$('cBack').hidden=!n}
+$('cDone').onclick=()=>{if(carNext){const n=carNext;carNext=0;closeMenu();setupStage(n)}else openMenu('levels')};
+$('cBack').onclick=()=>{carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')};
+$('lvCar').onclick=()=>{carNext=0;openMenu('car')};
 iapSend('price');
 $('lvBack').onclick=()=>openMenu('slots');
 $('lvDiff').onclick=()=>{diffIdx=(diffIdx+1)%DIFFS.length;try{localStorage.setItem('ni-diff',dif().id)}catch(e){}renderLevels();$('lvStars').textContent=dif().tip};$('lvMusic').onclick=()=>openMenu('music');
