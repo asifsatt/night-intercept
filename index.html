@@ -39,7 +39,7 @@ canvas{display:block;width:100%;height:100%}
  /* invisible steering zone: put a thumb down anywhere on the left and slide */
 #joy{position:absolute;left:0;top:32%;width:42%;bottom:0;pointer-events:auto;touch-action:none;background:none;border:0}
 #knob{display:none}
-#bb{right:3%;border-color:#ff2e88aa}#bt{right:20%;bottom:30%;border-color:#ffd23daa}#bf{right:3%;bottom:30%;border-color:#ff8a3daa}
+#bb{right:3%;border-color:#ff2e88aa}#bt{right:3%;bottom:57%;border-color:#ffd23daa}#bf{right:3%;bottom:30%;border-color:#ff8a3daa}
 .help{max-width:1100px;margin:0 auto;padding:16px 16px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .help div{padding:12px 14px;border-left:3px solid var(--pink);background:#ffffff08}
 .help b{display:block;color:#fff;font-size:17px}
@@ -169,8 +169,8 @@ const STAGES=[
   who:'Juno Park',car:'Red sports sedan',type:'sedan',crime:'Robbed the late-night pawn exchange',col:'#ff3b3b',tip:'Heavy rain and lightning in the financial district.'},
  {name:'Coastal Highway',lay:'coast',sky:['#0a0218','#4a1460','#ff8a5c'],sun:['#fff3a0','#ff6a5c'],ground:'#0a0412',grid:'#ff6aa0',road:['#160a22','#1b0c2a'],edge:'#3dfff0',lane:'#ffd0e0',mtn:'#2a0c3a',mtnLine:'#ff8ab8',city:'#1a0828',win:['#3dfff0','#ff6aa0','#fff3a0'],scen:['palm','palm','bill','palm'],curv:4,hill:25,bridges:2,sea:true,water:'#0a2a4a',
   who:'Marlowe Reyes',car:'Violet sport bike',type:'bike',hp:.8,crime:'Snatched the takings from the pier jewelry auction',col:'#a86bff',tip:'Ocean on your left, two causeway bridges. The bike is small and quick to dodge.'},
- {name:'Midnight Forest',lay:'switch',sky:['#000604','#04241a','#1fae7a'],sun:['#e0fff0','#1fd08a'],ground:'#010805',grid:'#1fd08a',road:['#04110b','#06150e'],edge:'#ffde4a',lane:'#c0ffe0',mtn:'#032216',mtnLine:'#4affb0',city:'#021a10',win:['#4affb0','#ffde4a','#ffffff'],scen:['pine','pine','pine','lamp'],curv:5,hill:45,weather:'fog',fogStart:.22,fogCol:'#0c3a2a',
-  who:'The Hollis brothers',car:'Cream panel van',type:'van',crime:'Made off with a vanload of arcade boards',col:'#fff0c8',tip:'Thick fog in the pines. You will not see far.'},
+ {name:'Midnight Forest',lay:'switch',sky:['#000604','#04241a','#1fae7a'],sun:['#e0fff0','#1fd08a'],ground:'#010805',grid:'#1fd08a',road:['#04110b','#06150e'],edge:'#ffde4a',lane:'#c0ffe0',mtn:'#032216',mtnLine:'#4affb0',city:'#021a10',win:['#4affb0','#ffde4a','#ffffff'],scen:['pine','pine','pine','lamp'],curv:5,hill:45,weather:'rain',
+  who:'The Hollis brothers',car:'Cream panel van',type:'van',crime:'Made off with a vanload of arcade boards',col:'#fff0c8',tip:'Rain lashing the pines. Brake early on the wet bends.'},
  {name:'Furnace Works',lay:'chicane',sky:['#0d0200','#3a0e02','#ff4a12'],sun:['#ffd27a','#ff3a12'],ground:'#0c0300',grid:'#ff5a1a',road:['#150704','#1a0905'],edge:'#ffb020',lane:'#ffc49a',mtn:'#2a0a02',mtnLine:'#ff7a3a',city:'#1c0602',win:['#ffb020','#ff5a1a','#ffe0a0'],scen:['tower','tower','bldg','lamp'],curv:3,hill:20,tunnels:3,
   who:'Gristle Odom',car:'Gunmetal armored truck',type:'truck',hp:1.6,crime:'Hijacked the payroll truck at the steel mill',col:'#9aa4c0',tip:'Industrial tunnels. The armored truck takes much more damage.'},
  {name:'Skyway Zero',lay:'mixed',sky:['#000000','#0a0330','#ff2ed1'],sun:['#ffffff','#ff2ed1'],ground:'#020010',grid:'#7a5cff',road:['#0b0620','#0e0828'],edge:'#ff2ed1',lane:'#ffffff',mtn:'#0a0330',mtnLine:'#7a5cff',city:'#080226',win:['#ff2ed1','#7a5cff','#ffffff'],scen:[],curv:6,hill:35,skyway:true,water:'#03001a',
@@ -183,16 +183,16 @@ const STAGES=[
   who:'Kit Ramsey',car:'Gold panel van',type:'van',hp:1.1,crime:'Swiped a container of black-market VHS players',col:'#ffd23d',tip:'Chicanes between the cranes and three dock bridges.'},
  {name:'Glass Towers',lay:'grid',sky:['#000208','#081a2e','#6fd0ff'],sun:['#ffffff','#6fd0ff'],ground:'#01030a',grid:'#6fd0ff',road:['#060a16','#080d1c'],edge:'#3dff6a',lane:'#e0f4ff',mtn:'#081830',mtnLine:'#9ae0ff',city:'#06122a',win:['#9ae0ff','#3dff6a','#ffffff'],scen:['bldg','bldg','bldg','bill','lamp'],curv:5,hill:10,tunnels:2,weather:'storm',
   who:'Mina Sato',car:'Acid green coupe',type:'coupe',crime:'Hacked the tower lifts and emptied the penthouse safe',col:'#3dff6a',tip:'Square city blocks in a storm. Short straights and sharp corners.'},
- {name:'Dust Devil Flats',lay:'sweep',sky:['#100604','#4a2008','#ffb03d'],sun:['#fff6c0','#ff8a1a'],ground:'#100604',grid:'#ffb03d',road:['#1a0c06','#200f08'],edge:'#ff3d8b',lane:'#ffe0b0',mtn:'#3a1808',mtnLine:'#ffc07a',city:'#2a1004',win:['#ffd23d','#ff3d8b','#ffffff'],scen:['cactus','bill','cactus','lamp'],curv:2,hill:20,weather:'fog',fogStart:.3,fogCol:'#5a2a0a',ramps:3,
-  who:'Rusty Vane',car:'Sky blue sports sedan',type:'sedan',crime:'Robbed the drive-in movie takings and ran for the border',col:'#6fe3ff',tip:'Fast open flats in a dust storm. Flat out, but watch the haze.'},
+ {name:'Dust Devil Flats',lay:'sweep',sky:['#100604','#4a2008','#ffb03d'],sun:['#fff6c0','#ff8a1a'],ground:'#100604',grid:'#ffb03d',road:['#1a0c06','#200f08'],edge:'#ff3d8b',lane:'#ffe0b0',mtn:'#3a1808',mtnLine:'#ffc07a',city:'#2a1004',win:['#ffd23d','#ff3d8b','#ffffff'],scen:['cactus','bill','cactus','lamp'],curv:2,hill:20,weather:'rain',ramps:3,
+  who:'Rusty Vane',car:'Sky blue sports sedan',type:'sedan',crime:'Robbed the drive-in movie takings and ran for the border',col:'#6fe3ff',tip:'Fast open flats under a desert downpour. Flat out, but watch the spray.'},
  {name:'Lagoon Causeway',lay:'coast',sky:['#020818','#0a3a5a','#3dffe0'],sun:['#ffffff','#3dffe0'],ground:'#020a14',grid:'#3dffe0',road:['#081420','#0a1828'],edge:'#ff6ad5',lane:'#d0fff8',mtn:'#06304a',mtnLine:'#7afff0',city:'#04203a',win:['#7afff0','#ff6ad5','#ffffff'],scen:['palm','palm','lamp'],curv:4,hill:15,bridges:4,sea:true,water:'#04305a',
   who:'Coral Diaz',car:'Hot pink sport bike',type:'bike',hp:.9,crime:'Snatched the diamond from the lagoon yacht party',col:'#ff6ad5',tip:'Long sweeping causeway bends over the lagoon.'},
  {name:'Static Heights',lay:'switch',sky:['#020208','#141436','#8a8aff'],sun:['#e8e8ff','#8a8aff'],ground:'#020208',grid:'#8a8aff',road:['#0a0a1a','#0c0c20'],edge:'#ffd23d',lane:'#e0e0ff',mtn:'#141438',mtnLine:'#b0b0ff',city:'#0a0a26',win:['#b0b0ff','#ffd23d','#ffffff'],scen:['pine','tower','pine','lamp'],curv:6,hill:50,tunnels:2,weather:'storm',
   who:'Jax Morrow',car:'Ice white hatchback',type:'hatch',hp:1.1,crime:'Cut the power to the whole city and looted the radio mast',col:'#dff4ff',tip:'Mountain switchbacks in a lightning storm.'},
  {name:'Reactor Row',lay:'grid',sky:['#020800','#0f2a04','#8aff3d'],sun:['#f4ffd0','#8aff3d'],ground:'#030800',grid:'#8aff3d',road:['#0a1206','#0c1608'],edge:'#ff3dcf',lane:'#e0ffc0',mtn:'#0c2604',mtnLine:'#b0ff7a',city:'#081a02',win:['#b0ff7a','#ff3dcf','#ffffff'],scen:['tower','tower','tower','lamp'],curv:4,hill:15,tunnels:4,
   who:'Dr. Lyle Penn',car:'Toxic green armored truck',type:'truck',hp:1.7,crime:'Stole the reactor fuel rods from the power plant',col:'#8aff3d',tip:'Four tunnels and hard corners around the cooling towers. The truck is heavily armored.'},
- {name:'Velvet Hills',lay:'coaster',sky:['#08010e','#30083e','#c03dff'],sun:['#ffe0ff','#c03dff'],ground:'#08010e',grid:'#c03dff',road:['#140620','#180826'],edge:'#3dffb0',lane:'#f0c8ff',mtn:'#2a0638',mtnLine:'#e08aff',city:'#1a0428',win:['#e08aff','#3dffb0','#ffd23d'],scen:['palm','bill','bldg','palm'],curv:4,hill:60,weather:'fog',fogStart:.35,fogCol:'#3a0a4a',ramps:2,
-  who:'Sasha Vale',car:'Plum muscle car',type:'muscle',hp:1.3,crime:'Ran the Static crew getaway and stole their leader back',col:'#c03dff',tip:'Rolling hills in a purple haze. The muscle car is tough.'},
+ {name:'Velvet Hills',lay:'coaster',sky:['#08010e','#30083e','#c03dff'],sun:['#ffe0ff','#c03dff'],ground:'#08010e',grid:'#c03dff',road:['#140620','#180826'],edge:'#3dffb0',lane:'#f0c8ff',mtn:'#2a0638',mtnLine:'#e08aff',city:'#1a0428',win:['#e08aff','#3dffb0','#ffd23d'],scen:['palm','bill','bldg','palm'],curv:4,hill:60,weather:'rain',ramps:2,
+  who:'Sasha Vale',car:'Plum muscle car',type:'muscle',hp:1.3,crime:'Ran the Static crew getaway and stole their leader back',col:'#c03dff',tip:'Rolling hills in purple rain. The muscle car is tough.'},
  {name:'Orbit Ring',lay:'mixed',sky:['#000000','#05021a','#3d8bff'],sun:['#ffffff','#3d8bff'],ground:'#000008',grid:'#3d8bff',road:['#080818','#0a0a20'],edge:'#ffd23d',lane:'#ffffff',mtn:'#05021a',mtnLine:'#3d8bff',city:'#04021a',win:['#3d8bff','#ffd23d','#ffffff'],scen:[],curv:6,hill:40,skyway:true,water:'#000014',
   who:'Null',car:'Chrome hypercar',type:'hyper',hp:1.6,crime:'The mastermind behind every job tonight, escaping on the orbital ring road',col:'#d0d8ff',tip:'The highest skyway in the city. Every kind of corner.'},
  {name:'Old Town Square',lay:'grid',sky:['#0a0408','#3a1420','#ff9a5a'],sun:['#fff0c0','#ff8a4a'],ground:'#0e0608',grid:'#ff8a4a',road:['#2a2026','#30242c'],edge:'#3dfff0',lane:'#ffe0c0',mtn:'#2a0c18',mtnLine:'#ffb08a',city:'#2a121c',win:['#ffd27a','#ffb04a','#fff0c0'],scen:['house','house','lamp','bill'],curv:4,hill:15,bridges:2,cobble:true,water:'#0a1a2a',
@@ -348,7 +348,7 @@ function setupStage(n){
   base:MAXS*Math.min(.92+Math.max(0,D.spd),.84+idx*.008+lap*.03+D.spd),ram:MAXS*Math.min(.96+Math.max(0,D.spd),.88+idx*.008+lap*.03+D.spd)};
  d0=start;
  cars=[];addCar(PZ+14000,0);addCar(PZ+26000,Math.random()<.5?-1:1);addCar(PZ+38000,0);spawnCD=2;
- wx=Array.from({length:st.weather==='snow'?160:st.weather==='storm'?190:0},(_,i)=>({x:Math.random()*W*1.2,y:Math.random()*H,v:st.weather==='snow'?60+Math.random()*80:900+Math.random()*500,i}));
+ wx=Array.from({length:st.weather==='snow'?160:st.weather==='storm'?190:st.weather==='rain'?170:0},(_,i)=>({x:Math.random()*W*1.2,y:Math.random()*H,v:st.weather==='snow'?60+Math.random()*80:900+Math.random()*500,i}));
  ltT=4+Math.random()*4;
  air={y:roadYAt(PZ),vy:0,air:false};sus.y=roadYAt(sus.z);sus.vy=0;sus.air=false;
  setState('brief');
@@ -1390,7 +1390,6 @@ function render(){
   }
  }
  ctx.globalAlpha=1;
- if(st.weather==='fog'){const fg=ctx.createLinearGradient(0,H*.2,0,H*.85);fg.addColorStop(0,st.fogCol+'00');fg.addColorStop(.4,st.fogCol+'dd');fg.addColorStop(1,st.fogCol+'00');ctx.fillStyle=fg;ctx.fillRect(0,0,W,H)}
  // player
  const sp=speed/MAXS,bounce=(Math.random()*sp*(px<-1||px>1?5:1.6))*(Math.random()<.5?-1:1);
  const lights=state==='chase'||state==='arrest'||state==='busted';
@@ -1402,7 +1401,9 @@ function render(){
  for(const p of smoke){const a=p.life/p.max;if(p.fire){ctx.globalCompositeOperation='lighter';glowDot(p.x,p.y+20,p.r*1.2*a,'#ff6a1a');ctx.globalCompositeOperation='source-over'}ctx.fillStyle=`rgba(${p.c},${(a*.34).toFixed(3)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
  for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,3)}ctx.globalAlpha=1;
  if(wx.length&&!(findSeg(pos+PZ).tunnel)){if(st.weather==='snow'){ctx.fillStyle='rgba(255,255,255,.85)';for(const d of wx)ctx.fillRect(d.x,d.y,d.i%3?2:3,d.i%3?2:3)}
-  else{ctx.strokeStyle='rgba(190,220,255,.35)';ctx.lineWidth=1;ctx.beginPath();for(const d of wx){ctx.moveTo(d.x,d.y);ctx.lineTo(d.x+5,d.y-22)}ctx.stroke()}}
+  else{ctx.strokeStyle=st.weather==='rain'?'rgba(200,225,255,.45)':'rgba(190,220,255,.35)';ctx.lineWidth=1;ctx.beginPath();for(const d of wx){ctx.moveTo(d.x,d.y);ctx.lineTo(d.x+5,d.y-22)}ctx.stroke();
+   // splashes on the road surface
+   ctx.strokeStyle='rgba(210,230,255,.5)';ctx.beginPath();for(let i=0;i<14;i++){const sy=H*(.62+Math.random()*.36),sx=W*(.5+(Math.random()-.5)*(.3+(sy/H-.6)*1.6)),r=2+(sy/H-.6)*14;ctx.moveTo(sx-r,sy);ctx.quadraticCurveTo(sx,sy-r*.9,sx+r,sy)}ctx.stroke()}}
  ctx.restore();
  if(flash>0){ctx.fillStyle=`rgba(255,255,255,${flash*.6})`;ctx.fillRect(0,0,W,H)}
  const vg=ctx.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*1.05);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
