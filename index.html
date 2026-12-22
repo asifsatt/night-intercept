@@ -277,7 +277,7 @@ function unlockAch(id){const P=getArs();P.ach=P.ach||{};if(P.ach[id])return fals
 function dailyBounty(){const sl=slots[curSlot];const open=STAGES.map((g,i)=>i).filter(i=>i===0||sl.cleared[i-1]||sl.cleared[i]);let h=0;for(const c of dayKey())h=(h*31+c.charCodeAt(0))>>>0;return{n:open[h%open.length]+1,mod:BMODS[(h>>>5)%BMODS.length]}}
 function applyMode(){const P=getArs();routeMul=1;trafMul=1;
  if(mode!=='endless'){if(P.route==='fast'){time-=10;routeMul=1.5}else if(P.route==='safe')time+=10}
- sus.boss=mode==='endless'?endCount%5===4:stage%5===0;if(sus.boss){sus.hp*=1.25;time+=20}
+ sus.boss=mode==='endless'?endCount%5===4:stage%5===0;if(sus.boss){sus.hp*=1.35;time+=14}
  if(mode==='bounty'&&bountyMod){const m=bountyMod[0];if(m==='noturbo')turbos=0;else if(m==='traffic')trafMul=2;else if(m==='tough')sus.hp*=1.5;else if(m==='clock')time-=15}
  time=Math.max(40,time);
  if(pcarLocked())carIdx=0}
@@ -302,7 +302,7 @@ let wx=[],ltT=5,menuBlock=false,curSlot=-1,bgO=[0,0],skyC,farC,nearC,susScreen=n
 const DIFFS=[
  {id:'rookie',name:'Rookie',time:20,gap:.7,spd:-.03,hp:.7,traffic:3,bonus:40,mult:.75,col:'#3dffb0',tip:'More time, closer suspects, weaker cars, lighter traffic'},
  {id:'normal',name:'Normal',time:0,gap:1,spd:0,hp:1,traffic:4,bonus:35,mult:1,col:'#29e6ff',tip:'The standard chase'},
- {id:'pursuit',name:'Pursuit',time:-5,gap:1.15,spd:.025,hp:1.15,traffic:5,bonus:40,mult:1.5,col:'#ff2e88',tip:'Less time, faster and tougher suspects, heavy traffic. Score x1.5'}];
+ {id:'pursuit',name:'Pursuit',time:-8,gap:1.15,spd:.025,hp:1.18,traffic:5,bonus:38,mult:1.5,col:'#ff2e88',tip:'Less time, faster and tougher suspects, heavy traffic. Score x1.5'}];
 let diffIdx=1;try{const d=DIFFS.findIndex(x=>x.id===localStorage.getItem('ni-diff'));if(d>=0)diffIdx=d}catch(e){}
 const dif=()=>DIFFS[diffIdx];
 const GRAV=22000;let air={y:0,vy:0,air:false},nearN=0,nearPop=0,nearMsg='';
@@ -456,10 +456,10 @@ function setupStage(n){
  time=85+D.time-Math.min(10,lap*4);
  // suspect pace and head start are worked out from the clock, so every stage can be caught:
  // flat out without turbo you reach them at 50/60/68% of the time limit (Rookie/Normal/Pursuit); turbo and near misses buy the rest
- const bs=Math.min(.88,.78+idx*.003+lap*.02+D.spd),catchT=time*[.5,.6,.68][diffIdx],kk=.05/(.03*MAXS)+.95/((1-bs)*MAXS);
+ const bs=Math.min(.9,.8+idx*.0035+lap*.02+D.spd),catchT=time*[.58,.7,.72][diffIdx],kk=.05/(.03*MAXS)+.95/((1-bs)*MAXS);
  const start=Math.max(20000,Math.round((catchT+3600/((1-bs)*MAXS))/kk/SEG)*SEG);
  sus={z:PZ+start,o:0,speed:0,target:0,wt:1,dmg:0,caught:false,arrest:false,side:1,dropT:3+Math.random()*4,used:{},type:st.type,hp:(st.hp||1)*D.hp,cw:CW*DIMS[st.type].w,
-  base:MAXS*bs,ram:MAXS*Math.min(.9,bs+.03)};
+  base:MAXS*bs,ram:MAXS*Math.min(.92,bs+.045)};
  d0=start;applyMode();
  cars=[];addCar(PZ+14000,0);addCar(PZ+26000,Math.random()<.5?-1:1);addCar(PZ+38000,0);spawnCD=2;
  wx=Array.from({length:st.weather==='snow'?160:st.weather==='storm'?190:st.weather==='rain'?170:0},(_,i)=>({x:Math.random()*W*1.2,y:Math.random()*H,v:st.weather==='snow'?60+Math.random()*80:900+Math.random()*500,i}));
