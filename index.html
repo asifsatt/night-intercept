@@ -844,19 +844,19 @@ function drawF355(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.07,0,0,7);ctx.fill();
  k.tyre(-.5,-.31,.26);k.tyre(.31,.5,.26);
  // mirrors
- for(const sg of[-1,1]){k.rr(sg<0?-.5:.42,.72,sg<0?-.42:.5,.8,.015);ctx.fillStyle=k.vg(.72,.8,[B[2],B[0]]);ctx.fill();ctx.fillStyle=B[3];ctx.fillRect(X(sg<0?-.42:.38),Y(.74),w*.04,h*.02)}
+ for(const sg of[-1,1]){k.rr(sg<0?-.5:.42,.68,sg<0?-.42:.5,.75,.015);ctx.fillStyle=k.vg(.68,.75,[B[2],B[0]]);ctx.fill();ctx.fillStyle=B[3];ctx.fillRect(X(sg<0?-.42:.38),Y(.7),w*.04,h*.02)}
  // cabin: flat roof whose edges run back as buttresses framing the upright rear window
- const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.44,.62));ctx.bezierCurveTo(...P(-.4,.78),...P(-.33,.96),...P(-.24,.99));ctx.lineTo(...P(.24,.99));ctx.bezierCurveTo(...P(.33,.96),...P(.4,.78),...P(.44,.62));ctx.closePath()};
- cab();ctx.fillStyle=k.vg(.62,.99,[B[3],B[2],B[1],B[0]]);ctx.fill();
+ const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.44,.62));ctx.bezierCurveTo(...P(-.4,.73),...P(-.33,.86),...P(-.24,.88));ctx.lineTo(...P(.24,.88));ctx.bezierCurveTo(...P(.33,.86),...P(.4,.73),...P(.44,.62));ctx.closePath()};
+ cab();ctx.fillStyle=k.vg(.62,.88,[B[3],B[2],B[1],B[0]]);ctx.fill();
  {const g=ctx.createLinearGradient(X(-.44),0,X(.44),0);g.addColorStop(0,'#00000070');g.addColorStop(.3,'#00000000');g.addColorStop(.7,'#00000000');g.addColorStop(1,'#00000070');ctx.fillStyle=g;cab();ctx.fill()}
  // roof lip highlight
- ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.22),Y(.99),w*.44,Math.max(1,h*.012));
+ ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.22),Y(.88),w*.44,Math.max(1,h*.012));
  // rear window recessed between the buttresses, interior with orange roll hoops
- const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.3,.66));ctx.bezierCurveTo(...P(-.28,.8),...P(-.25,.9),...P(-.2,.93));ctx.lineTo(...P(.2,.93));ctx.bezierCurveTo(...P(.25,.9),...P(.28,.8),...P(.3,.66));ctx.closePath()};
- win();ctx.fillStyle=k.vg(.66,.93,['#06070c','#121622','#26324a']);ctx.fill();
+ const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.3,.66));ctx.bezierCurveTo(...P(-.28,.75),...P(-.25,.81),...P(-.2,.835));ctx.lineTo(...P(.2,.835));ctx.bezierCurveTo(...P(.25,.81),...P(.28,.75),...P(.3,.66));ctx.closePath()};
+ win();ctx.fillStyle=k.vg(.66,.835,['#06070c','#121622','#26324a']);ctx.fill();
  ctx.save();win();ctx.clip();ctx.strokeStyle='#ff8a1a';ctx.lineWidth=Math.max(1.2,w*.008);
- for(const u of[-.13,.13]){ctx.beginPath();ctx.ellipse(X(u),Y(.7),w*.055,h*.14,0,Math.PI,0);ctx.stroke();ctx.fillStyle='#0a0a10';ctx.beginPath();ctx.ellipse(X(u),Y(.7),w*.045,h*.12,0,Math.PI,0);ctx.fill()}
- ctx.globalAlpha=.15;ctx.fillStyle='#bfe0ff';ctx.beginPath();ctx.moveTo(...P(-.1,.93));ctx.lineTo(...P(0,.93));ctx.lineTo(...P(-.12,.66));ctx.lineTo(...P(-.22,.66));ctx.fill();ctx.restore();
+ for(const u of[-.13,.13]){ctx.beginPath();ctx.ellipse(X(u),Y(.69),w*.055,h*.1,0,Math.PI,0);ctx.stroke();ctx.fillStyle='#0a0a10';ctx.beginPath();ctx.ellipse(X(u),Y(.69),w*.045,h*.085,0,Math.PI,0);ctx.fill()}
+ ctx.globalAlpha=.15;ctx.fillStyle='#bfe0ff';ctx.beginPath();ctx.moveTo(...P(-.1,.835));ctx.lineTo(...P(0,.835));ctx.lineTo(...P(-.12,.66));ctx.lineTo(...P(-.22,.66));ctx.fill();ctx.restore();
  // main body: wide hips, rounded tail
  const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.38,.1));ctx.lineTo(...P(.38,.1));ctx.quadraticCurveTo(...P(.48,.11),...P(.5,.24));ctx.bezierCurveTo(...P(.53,.4),...P(.53,.56),...P(.48,.63));ctx.quadraticCurveTo(...P(.42,.67),...P(.3,.66));
   ctx.lineTo(...P(-.3,.66));ctx.quadraticCurveTo(...P(-.42,.67),...P(-.48,.63));ctx.bezierCurveTo(...P(-.53,.56),...P(-.53,.4),...P(-.5,.24));ctx.quadraticCurveTo(...P(-.48,.11),...P(-.38,.1));ctx.closePath()};
@@ -889,8 +889,8 @@ function drawF355(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  ctx.fillStyle='#2a2c36';for(const u of[-.12,-.04,.04,.12])ctx.fillRect(X(u)-w*.004,Y(.2),w*.008,h*.14);
  for(const u of[-.33,-.25,.25,.33])k.pipe(u,.14,.032);
  k.flames([-.33,-.25,.25,.33],.14,o);
- k.siren(0,1.02,o);
- return{gx:X(-.3)+S(.8),gy:Y(.8)}}
+ k.siren(0,.9,o);
+ return{gx:X(-.3)+S(.75),gy:Y(.75)}}
 /* ---------- player cars (rear views). Shapes are drawn in units of car width (u: -.5..+.5) and height (v: 0 ground .. 1 roof). ---------- */
 const PCARS=[
  {id:'v8',name:'Interceptor V8',desc:'Dark grey 80s front-engined V8 grand tourer. Planted and balanced, and hits hardest when ramming.',body:['#6e727e','#33363d','#1c1e23','#08090b'],wm:1.13,hm:.55,top:1,acc:1,grip:1,ram:1.15,ord:4,lope:.2,bright:1,draw:draw928},
