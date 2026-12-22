@@ -134,7 +134,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
  <div><b>On a keyboard</b><span><kbd>←</kbd><kbd>→</kbd> steer, <kbd>↓</kbd> brake (the car accelerates by itself; switch it off in the pause menu and use <kbd>↑</kbd>), <kbd>Space</kbd> turbo, hold <kbd>X</kbd> to shoot, <kbd>P</kbd> pause, <kbd>M</kbd> sound.</span></div>
  <div><b>The chase</b><span>Close the distance before the timer hits zero. Catching up adds 35 seconds. Then ram them and let your partner shoot until their damage bar is full: it takes a lot of hits. A magazine holds 30 rounds.</span></div>
  <div><b>Saves and stages</b><span>Three save slots keep which of the 31 stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. All 25 stages are free. Pick Rookie, Normal or Pursuit difficulty in stage select, and earn up to three stars per stage: catch the suspect, finish with 30 seconds left, and drive a clean run with no crashes. Every crash damages your car; 20 crashes and it is wrecked. Music settings live in the pause menu.</span></div>
- <div><b>Watch out</b><span>Suspects drop spike strips and weave through traffic. Leaving the road slows you down, poles stop you dead, and tunnel walls and bridge rails scrape your speed away.</span></div>
+ <div><b>Watch out</b><span>Each suspect drops one spike strip and one oil slick, and weaves through traffic. Leaving the road slows you down, poles stop you dead, and tunnel walls and bridge rails scrape your speed away.</span></div>
 </section>
 
 <script>
@@ -223,7 +223,7 @@ const TTYPES=['coupe','coupe','hatch','hatch','sedan','sedan','muscle','van','va
 const SIGNS=['OPEN 24H','ARCADE','MOTEL','DINER','RADIO 88','VHS','HOTEL','PIZZA','LASER'];
 const TRAFFIC=['#29e6ff','#3dffb0','#ffd23d','#ff8a3d','#c18cff','#7a9cff'];
 
-let state='title',paused=false,muted=false,touchMode=false;
+let oilT=0,oilDir=1,state='title',paused=false,muted=false,touchMode=false;
 let segs=[],trackLen=0,cars=[],sus=null,hazards=[],shots=[],parts=[],banners=[];
 let st=STAGES[0],stage=1,score=0,stageScore=0,best=0;
 let pos=0,speed=0,px=0,time=60,turbos=3,turboT=0,ammo=30,reloadT=0,fireCD=0,gunUp=0,gunHold=0,muzzle=0,axis=0,tracers=[],gunTip={x:W/2,y:H*.6},hitCD=0,wallCD=0,spawnCD=0,lastAim={x:W/2,y:H*.47},ramCD=0,shake=0,flash=0,stateT=0,d0=1,totalT=0,tally=0;
@@ -379,12 +379,12 @@ function layer(img,off,y){const x=-wrap(off,1)*img.width;ctx.drawImage(img,x,y);
 function setupStage(n){
  stage=n;const idx=(n-1)%STAGES.length;st=STAGES[idx];stageScore=score;
  buildTrack(1009+n*7919);buildBg();
- pos=0;speed=0;px=0;turbos=3;turboT=0;ammo=30;reloadT=0;fireCD=0;gunUp=0;gunHold=0;tracers=[];ramCD=0;hazards=[];shots=[];parts=[];banners=[];
+ pos=0;speed=0;px=0;turbos=3;turboT=0;ammo=30;reloadT=0;fireCD=0;gunUp=0;gunHold=0;tracers=[];ramCD=0;hazards=[];oilT=0;shots=[];parts=[];banners=[];
  const lap=Math.floor((n-1)/STAGES.length);
  const D=dif();crashes=0;wrecked=false;smoke=[];susFx=[];starsNow=[false,false,false];nearN=0;nearPop=0;
  time=85+D.time-Math.min(10,lap*4);
  const start=Math.round((440+idx*20)*D.gap)*SEG;
- sus={z:PZ+start,o:0,speed:0,target:0,wt:1,dmg:0,caught:false,arrest:false,side:1,dropT:3,type:st.type,hp:(st.hp||1)*D.hp,cw:CW*DIMS[st.type].w,
+ sus={z:PZ+start,o:0,speed:0,target:0,wt:1,dmg:0,caught:false,arrest:false,side:1,dropT:3+Math.random()*4,used:{},type:st.type,hp:(st.hp||1)*D.hp,cw:CW*DIMS[st.type].w,
   base:MAXS*Math.min(.92+Math.max(0,D.spd),.84+idx*.008+lap*.03+D.spd),ram:MAXS*Math.min(.96+Math.max(0,D.spd),.88+idx*.008+lap*.03+D.spd)};
  d0=start;
  cars=[];addCar(PZ+14000,0);addCar(PZ+26000,Math.random()<.5?-1:1);addCar(PZ+38000,0);spawnCD=2;
@@ -460,6 +460,7 @@ function update(dt){
  {const a=airSim(air,pos+PZ,dt);if(a===3&&state==='chase')banner('AIRBORNE!','#ffd23d');if(a===2){shake=.7;sfx('land')}else if(a===1){shake=Math.max(shake,.3);sfx('land')}}
  const PC=pcar(),gr=PC.grip*(air.air?.3:1);if(ax)px+=dx*ax*1.55*gr;else if(l)px-=dx*1.4*gr;else if(r)px+=dx*1.4*gr;
  px-=dx*sp*ps.curve*CENTRIF;
+ if(oilT>0){oilT-=dt;px+=oilDir*dx*1.1*Math.min(1,oilT)*(1+Math.sin(oilT*9)*.6);steerVis=oilDir*Math.sin(oilT*14)}
  const mx=MAXS*(turboT>0?1.35:1)*PC.top*(1-Math.max(0,crashes-10)*.012);
  if(air.air){}else if(up)speed+=ACCEL*dt*(turboT>0?2.2:1)*PC.acc;else if(dn)speed+=BRAKE*dt;else speed+=DECEL*dt;
  if(ps.town&&!ps.bridge&&!air.air&&sp>.1)shake=Math.max(shake,.035+sp*.03);
@@ -510,7 +511,7 @@ function update(dt){
    let tg=sus.caught?sus.ram:sus.base;if(!sus.caught&&d>d0*.9)tg=Math.min(tg,Math.max(MAXS*.3,speed*.97));if(sus.caught&&d>4500)tg=Math.min(tg,Math.max(MAXS*.45,speed*.9));if(sus.caught&&d<-150)tg=Math.max(tg,speed*1.12+MAXS*.08);sus.speed+=(tg-sus.speed)*dt*1.2;
    sus.wt-=dt;if(sus.wt<=0){sus.wt=1+Math.random()*2;sus.target=(sus.caught&&Math.random()<.35)?clamp(px,-.8,.8):[-.66,0,.66][Math.floor(Math.random()*3)]}
    if(!sus.caught&&d<3600&&d>-400){sus.caught=true;time+=dif().bonus;banner(`SUSPECT IN SIGHT  +${dif().bonus}s`,'#ff2e88');sfx('beep')}
-   if(sus.caught){sus.dropT-=dt;if(sus.dropT<=0&&d>1500){sus.dropT=Math.max(2.5,6-((stage-1)%5)*.5)+Math.random()*3;hazards.push({z:wrap(sus.z-80,trackLen),o:sus.o,w:.5,hit:false})}}
+   if(sus.caught){sus.dropT-=dt;if(sus.dropT<=0&&d>1500){const left=['spike','oil'].filter(k=>!sus.used[k]);if(left.length){const k=left[Math.floor(Math.random()*left.length)];sus.used[k]=true;sus.dropT=Math.max(6,12-((stage-1)%5))+Math.random()*6;hazards.push({z:wrap(sus.z-80,trackLen),o:sus.o,w:k==='oil'?.7:.5,hit:false,k})}else sus.dropT=1e9}}
   }
   let tgt=sus.target;const si=findSeg(sus.z).i;
   if(!sus.arrest)outer:for(let k=0;k<9;k++){for(const c of segs[(si+k)%segs.length].cars){if(c.spin<=0&&c.speed<sus.speed&&Math.abs(c.o-sus.o)<.5){tgt=c.o>0?c.o-.8:c.o+.8;break outer}}}
@@ -537,7 +538,7 @@ function update(dt){
 
  // hazards
  for(const h of hazards){let hd=wrap(h.z-(pos+PZ),trackLen);if(hd>trackLen/2)hd-=trackLen;h.d=hd;
-  if(!h.hit&&state==='chase'&&hd<140&&hd>-80&&overlap(px,CW,h.o,h.w)){h.hit=true;speed*=.45;shake=.7;flash=.35;sfx('crash');banner('SPIKE STRIP','#ff3355');score=Math.max(0,score-300)}}
+  if(!h.hit&&state==='chase'&&hd<140&&hd>-80&&overlap(px,CW,h.o,h.w)){h.hit=true;if(h.k==='oil'){oilT=1.3;oilDir=Math.random()<.5?-1:1;speed*=.8;shake=.4;sfx('squeal');banner('OIL SLICK','#ffd23d');score=Math.max(0,score-150)}else{speed*=.45;shake=.7;flash=.35;sfx('crash');banner('SPIKE STRIP','#ff3355');score=Math.max(0,score-300)}}}
  hazards=hazards.filter(h=>h.d>-3000);
  // gunner
  const wantGun=state==='chase'&&keys.fire;
@@ -1441,7 +1442,9 @@ function render(){
   for(const c of s.cars){const q=at(s,c.z,c.o),th=CAR_H*q.p*DIMS[c.type].h;if(q.y-th>H)continue;withClip(s.clip,q.y-th,q.y,()=>drawCar(q.x,q.y,q.p,c.col,{type:c.type,brake:brakeOf(c,30)}))}
   const ex=extra.get(s.i);
   if(ex)for(const e of ex){
-   if(e.k==='h'){const q=at(s,e.h.z,e.h.o),w=e.h.w*ROADW*q.p,hh=90*q.p;withClip(s.clip,q.y-hh,q.y,()=>{ctx.fillStyle='#ff2244';ctx.beginPath();const nn=8;for(let i=0;i<nn;i++){const sx=q.x-w/2+i*w/nn;ctx.moveTo(sx,q.y);ctx.lineTo(sx+w/nn/2,q.y-hh);ctx.lineTo(sx+w/nn,q.y)}ctx.fill();ctx.fillRect(q.x-w/2,q.y-hh*.25,w,hh*.25);if(w>20){ctx.globalCompositeOperation='lighter';glowDot(q.x,q.y-hh*.4,w*.55,'#ff2244');ctx.globalCompositeOperation='source-over'}})}
+   if(e.k==='h'&&e.h.k==='oil'){const q=at(s,e.h.z,e.h.o),w=e.h.w*ROADW*q.p,hh=Math.max(2,w*.09);withClip(s.clip,q.y-hh*2,q.y+hh,()=>{ctx.fillStyle='#07060c';ctx.beginPath();ctx.ellipse(q.x,q.y-hh*.4,w/2,hh,0,0,7);ctx.ellipse(q.x-w*.28,q.y-hh*.2,w*.22,hh*.7,0,0,7);ctx.ellipse(q.x+w*.3,q.y-hh*.6,w*.18,hh*.6,0,0,7);ctx.fill();ctx.strokeStyle='#c8c0e0aa';ctx.lineWidth=Math.max(1,hh*.12);ctx.stroke();
+    if(w>10){const g=ctx.createLinearGradient(q.x-w/2,0,q.x+w/2,0);g.addColorStop(0,'#ff3d8bcc');g.addColorStop(.35,'#ffd23dcc');g.addColorStop(.6,'#3dfff0cc');g.addColorStop(1,'#a86bffcc');ctx.strokeStyle=g;ctx.lineWidth=Math.max(1.5,hh*.3);for(const k of[.36,.2]){ctx.beginPath();ctx.ellipse(q.x,q.y-hh*.45,w*k,hh*k*1.5,0,0,7);ctx.stroke()}}})}
+   else if(e.k==='h'){const q=at(s,e.h.z,e.h.o),w=e.h.w*ROADW*q.p,hh=90*q.p;withClip(s.clip,q.y-hh,q.y,()=>{ctx.fillStyle='#ff2244';ctx.beginPath();const nn=8;for(let i=0;i<nn;i++){const sx=q.x-w/2+i*w/nn;ctx.moveTo(sx,q.y);ctx.lineTo(sx+w/nn/2,q.y-hh);ctx.lineTo(sx+w/nn,q.y)}ctx.fill();ctx.fillRect(q.x-w/2,q.y-hh*.25,w,hh*.25);if(w>20){ctx.globalCompositeOperation='lighter';glowDot(q.x,q.y-hh*.4,w*.55,'#ff2244');ctx.globalCompositeOperation='source-over'}})}
    else if(e.k==='s'){const q=at(s,e.s.z,e.s.o);ctx.globalCompositeOperation='lighter';glowDot(q.x,q.y-220*q.p,Math.max(4,260*q.p),'#3dffb0');ctx.globalCompositeOperation='source-over'}
    else{const sh=CAR_H*q0(s).p*DIMS[sus.type].h,q=at(s,sus.z,sus.o);q.y-=Math.max(0,(sus.y||0)-roadYAt(sus.z))*q.p*H/W;const top=q.y-sh;
     withClip(s.clip,top,q.y,()=>drawCar(q.x,q.y,q.p,st.col,{glow:14,brake:sus.arrest||brakeOf(sus,18),type:sus.type,dmg:sus.dmg}));
