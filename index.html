@@ -97,7 +97,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
 <body>
 <header>
  <h1>Night Intercept</h1>
- <p>Unit 7, night shift. Chase down 25 fleeing suspects across the neon city before time runs out, then ram and shoot until they pull over.</p>
+ <p>Unit 7, night shift. Chase down 31 fleeing suspects across the neon city before time runs out, then ram and shoot until they pull over.</p>
 </header>
 <main class="cab">
  <div class="screen" id="screen">
@@ -133,7 +133,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
  <div><b>On iPhone</b><span>Hold the phone sideways. The car accelerates by itself (you can switch this off in the pause menu). Put your thumb anywhere on the left half and slide it left or right to steer (slide down to brake). There is no stick drawn on screen. Brake, Turbo and Shoot are on the right; hold Shoot and your partner leans out of the window and opens fire. Tap the screen to go on to the next screen.</span></div>
  <div><b>On a keyboard</b><span><kbd>←</kbd><kbd>→</kbd> steer, <kbd>↓</kbd> brake (the car accelerates by itself; switch it off in the pause menu and use <kbd>↑</kbd>), <kbd>Space</kbd> turbo, hold <kbd>X</kbd> to shoot, <kbd>P</kbd> pause, <kbd>M</kbd> sound.</span></div>
  <div><b>The chase</b><span>Close the distance before the timer hits zero. Catching up adds 35 seconds. Then ram them and let your partner shoot until their damage bar is full: it takes a lot of hits. A magazine holds 30 rounds.</span></div>
- <div><b>Saves and stages</b><span>Three save slots keep which of the 25 stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. All 25 stages are free. Pick Rookie, Normal or Pursuit difficulty in stage select, and earn up to three stars per stage: catch the suspect, finish with 30 seconds left, and drive a clean run with no crashes. Every crash damages your car; 20 crashes and it is wrecked. Music settings live in the pause menu.</span></div>
+ <div><b>Saves and stages</b><span>Three save slots keep which of the 31 stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. All 25 stages are free. Pick Rookie, Normal or Pursuit difficulty in stage select, and earn up to three stars per stage: catch the suspect, finish with 30 seconds left, and drive a clean run with no crashes. Every crash damages your car; 20 crashes and it is wrecked. Music settings live in the pause menu.</span></div>
  <div><b>Watch out</b><span>Suspects drop spike strips and weave through traffic. Leaving the road slows you down, poles stop you dead, and tunnel walls and bridge rails scrape your speed away.</span></div>
 </section>
 
@@ -161,7 +161,7 @@ const STAGES=[
   who:'Ivy Calder',car:'Electric blue hatchback',type:'hatch',crime:'Held up the night ferry ticket office',col:'#3d8bff',tip:'Four long bridges over the harbor. The rails will stop you.'},
  {name:'Ember Desert',lay:'coaster',sky:['#120306','#5a0c1a','#ff7a1a'],sun:['#fff07a','#ff5a1a'],ground:'#0f0305',grid:'#ff6a1a',road:['#1a0709','#200a0c'],edge:'#ffd23d',lane:'#ffb27a',mtn:'#3a0a12',mtnLine:'#ff9a3d',city:'#200608',win:['#ffd23d','#ff6a1a','#ffffff'],scen:['cactus','cactus','bill','palm'],curv:3,hill:55,tunnels:1,ramps:2,
   who:'The Mercer twins',car:'Lime pickup',type:'pickup',crime:'Smuggling stolen circuit boards over the county line',col:'#b8ff3d',tip:'Big hills and a rock tunnel.'},
- {name:'Ultraviolet City',lay:'grid',sky:['#030010','#1d0650','#8a3dff'],sun:['#ffd1ff','#a14dff'],ground:'#05000f',grid:'#9a5cff',road:['#0c0420','#100628'],edge:'#3dffb0',lane:'#d7b8ff',mtn:'#1a0640',mtnLine:'#c18cff',city:'#0e0328',win:['#3dffb0','#c18cff','#ffd1ff'],scen:['bldg','bldg','bldg','lamp','bill'],curv:6,hill:25,tunnels:3,
+ {name:'Ultraviolet City',lay:'boulevard',sky:['#030010','#1d0650','#8a3dff'],sun:['#ffd1ff','#a14dff'],ground:'#05000f',grid:'#9a5cff',road:['#0c0420','#100628'],edge:'#3dffb0',lane:'#d7b8ff',mtn:'#1a0640',mtnLine:'#c18cff',city:'#0e0328',win:['#3dffb0','#c18cff','#ffd1ff'],scen:['bldg','bldg','bldg','lamp','bill'],curv:6,hill:25,tunnels:3,
   who:'Dex Okoro',car:'Amber muscle car',type:'muscle',crime:'Hit and run outside the Paradise arcade',col:'#ffb020',tip:'Tight downtown corners and three underpasses.'},
  {name:'Frostline',lay:'switch',sky:['#00040d','#062048','#6fe3ff'],sun:['#ffffff','#6fe3ff'],ground:'#010611',grid:'#7fe8ff',road:['#06101f','#081426'],edge:'#ff5ad9',lane:'#ffffff',mtn:'#0a2244',mtnLine:'#bff4ff',city:'#051430',win:['#bff4ff','#ff5ad9','#ffffff'],scen:['pine','pine','lamp','bill'],curv:5,hill:45,tunnels:1,weather:'snow',
   who:'Sable Ines',car:'Burnt orange 4x4',type:'suv',crime:'Ran the toll checkpoint with a car full of stolen synthesizers',col:'#ff7a2a',tip:'Snowfall over a mountain pass.'},
@@ -171,17 +171,17 @@ const STAGES=[
   who:'Marlowe Reyes',car:'Violet sport bike',type:'bike',hp:.8,crime:'Snatched the takings from the pier jewelry auction',col:'#a86bff',tip:'Ocean on your left, two causeway bridges. The bike is small and quick to dodge.'},
  {name:'Midnight Forest',lay:'switch',sky:['#000604','#04241a','#1fae7a'],sun:['#e0fff0','#1fd08a'],ground:'#010805',grid:'#1fd08a',road:['#04110b','#06150e'],edge:'#ffde4a',lane:'#c0ffe0',mtn:'#032216',mtnLine:'#4affb0',city:'#021a10',win:['#4affb0','#ffde4a','#ffffff'],scen:['pine','pine','pine','lamp'],curv:5,hill:45,weather:'rain',
   who:'The Hollis brothers',car:'Cream panel van',type:'van',crime:'Made off with a vanload of arcade boards',col:'#fff0c8',tip:'Rain lashing the pines. Brake early on the wet bends.'},
- {name:'Furnace Works',lay:'chicane',sky:['#0d0200','#3a0e02','#ff4a12'],sun:['#ffd27a','#ff3a12'],ground:'#0c0300',grid:'#ff5a1a',road:['#150704','#1a0905'],edge:'#ffb020',lane:'#ffc49a',mtn:'#2a0a02',mtnLine:'#ff7a3a',city:'#1c0602',win:['#ffb020','#ff5a1a','#ffe0a0'],scen:['tower','tower','bldg','lamp'],curv:3,hill:20,tunnels:3,
+ {name:'Furnace Works',lay:'works',sky:['#0d0200','#3a0e02','#ff4a12'],sun:['#ffd27a','#ff3a12'],ground:'#0c0300',grid:'#ff5a1a',road:['#150704','#1a0905'],edge:'#ffb020',lane:'#ffc49a',mtn:'#2a0a02',mtnLine:'#ff7a3a',city:'#1c0602',win:['#ffb020','#ff5a1a','#ffe0a0'],scen:['tower','tower','bldg','lamp'],curv:3,hill:20,tunnels:3,
   who:'Gristle Odom',car:'Gunmetal armored truck',type:'truck',hp:1.6,crime:'Hijacked the payroll truck at the steel mill',col:'#9aa4c0',tip:'Industrial tunnels. The armored truck takes much more damage.'},
  {name:'Skyway Zero',lay:'mixed',sky:['#000000','#0a0330','#ff2ed1'],sun:['#ffffff','#ff2ed1'],ground:'#020010',grid:'#7a5cff',road:['#0b0620','#0e0828'],edge:'#ff2ed1',lane:'#ffffff',mtn:'#0a0330',mtnLine:'#7a5cff',city:'#080226',win:['#ff2ed1','#7a5cff','#ffffff'],scen:[],curv:6,hill:35,skyway:true,water:'#03001a',
   who:'Halcyon',car:'Pearl white hypercar',type:'hyper',hp:1.3,crime:'Leader of the Static crew, fleeing the city mint',col:'#ffffff',tip:'An elevated skyway, rails all the way.'},
- {name:'Chrome Canyon',lay:'switch',sky:['#04020c','#26103a','#2affd5'],sun:['#eafff9','#2affd5'],ground:'#06030c',grid:'#2affd5',road:['#120a1c','#160c22'],edge:'#ff9a3d',lane:'#bffff2',mtn:'#2a1030',mtnLine:'#2affd5',city:'#160822',win:['#2affd5','#ff9a3d','#ffffff'],scen:['cactus','cactus','bill','lamp'],curv:5,hill:40,tunnels:2,
+ {name:'Chrome Canyon',lay:'canyon',sky:['#04020c','#26103a','#2affd5'],sun:['#eafff9','#2affd5'],ground:'#06030c',grid:'#2affd5',road:['#120a1c','#160c22'],edge:'#ff9a3d',lane:'#bffff2',mtn:'#2a1030',mtnLine:'#2affd5',city:'#160822',win:['#2affd5','#ff9a3d','#ffffff'],scen:['cactus','cactus','bill','lamp'],curv:5,hill:40,tunnels:2,
   who:'Vesna Kroll',car:'Teal muscle car',type:'muscle',hp:1.1,crime:'Stole a prototype engine from the canyon test track',col:'#2affd5',tip:'Switchbacks and hairpins through the canyon. Brake before the tight ones.'},
- {name:'Aurora Pass',lay:'coaster',sky:['#000510','#03263a','#3dff9a'],sun:['#f0fff8','#3dff9a'],ground:'#010812',grid:'#3dffb0',road:['#06121e','#081624'],edge:'#c18cff',lane:'#ffffff',mtn:'#04203a',mtnLine:'#7affc8',city:'#04142a',win:['#7affc8','#c18cff','#ffffff'],scen:['pine','pine','pine','lamp'],curv:4,hill:65,tunnels:1,weather:'snow',
+ {name:'Aurora Pass',lay:'ridge',sky:['#000510','#03263a','#3dff9a'],sun:['#f0fff8','#3dff9a'],ground:'#010812',grid:'#3dffb0',road:['#06121e','#081624'],edge:'#c18cff',lane:'#ffffff',mtn:'#04203a',mtnLine:'#7affc8',city:'#04142a',win:['#7affc8','#c18cff','#ffffff'],scen:['pine','pine','pine','lamp'],curv:4,hill:65,tunnels:1,weather:'snow',
   who:'Otto Brandt',car:'Crimson pickup',type:'pickup',crime:'Raided the observatory for its laser array',col:'#ff2a4a',tip:'Steep crests under the northern lights. You cannot see over the tops.'},
  {name:'Neon Docks',lay:'chicane',sky:['#02030e','#0a1a40','#ff5ad9'],sun:['#ffe0fb','#ff5ad9'],ground:'#02040c',grid:'#ff5ad9',road:['#080c1c','#0a1022'],edge:'#3dfff0',lane:'#ffd0f4',mtn:'#0a1838',mtnLine:'#ff8ae6',city:'#06102a',win:['#3dfff0','#ff5ad9','#ffd23d'],scen:['bldg','lamp','bill','bldg'],curv:4,hill:15,bridges:3,water:'#06143a',
   who:'Kit Ramsey',car:'Gold panel van',type:'van',hp:1.1,crime:'Swiped a container of black-market VHS players',col:'#ffd23d',tip:'Chicanes between the cranes and three dock bridges.'},
- {name:'Glass Towers',lay:'grid',sky:['#000208','#081a2e','#6fd0ff'],sun:['#ffffff','#6fd0ff'],ground:'#01030a',grid:'#6fd0ff',road:['#060a16','#080d1c'],edge:'#3dff6a',lane:'#e0f4ff',mtn:'#081830',mtnLine:'#9ae0ff',city:'#06122a',win:['#9ae0ff','#3dff6a','#ffffff'],scen:['bldg','bldg','bldg','bill','lamp'],curv:5,hill:10,tunnels:2,weather:'storm',
+ {name:'Glass Towers',lay:'blocks',sky:['#000208','#081a2e','#6fd0ff'],sun:['#ffffff','#6fd0ff'],ground:'#01030a',grid:'#6fd0ff',road:['#060a16','#080d1c'],edge:'#3dff6a',lane:'#e0f4ff',mtn:'#081830',mtnLine:'#9ae0ff',city:'#06122a',win:['#9ae0ff','#3dff6a','#ffffff'],scen:['bldg','bldg','bldg','bill','lamp'],curv:5,hill:10,tunnels:2,weather:'storm',
   who:'Mina Sato',car:'Acid green coupe',type:'coupe',crime:'Hacked the tower lifts and emptied the penthouse safe',col:'#3dff6a',tip:'Square city blocks in a storm. Short straights and sharp corners.'},
  {name:'Dust Devil Flats',lay:'sweep',sky:['#100604','#4a2008','#ffb03d'],sun:['#fff6c0','#ff8a1a'],ground:'#100604',grid:'#ffb03d',road:['#1a0c06','#200f08'],edge:'#ff3d8b',lane:'#ffe0b0',mtn:'#3a1808',mtnLine:'#ffc07a',city:'#2a1004',win:['#ffd23d','#ff3d8b','#ffffff'],scen:['cactus','bill','cactus','lamp'],curv:2,hill:20,weather:'rain',ramps:3,
   who:'Rusty Vane',car:'Sky blue sports sedan',type:'sedan',crime:'Robbed the drive-in movie takings and ran for the border',col:'#6fe3ff',tip:'Fast open flats under a desert downpour. Flat out, but watch the spray.'},
@@ -189,20 +189,32 @@ const STAGES=[
   who:'Coral Diaz',car:'Hot pink sport bike',type:'bike',hp:.9,crime:'Snatched the diamond from the lagoon yacht party',col:'#ff6ad5',tip:'Long sweeping causeway bends over the lagoon.'},
  {name:'Static Heights',lay:'switch',sky:['#020208','#141436','#8a8aff'],sun:['#e8e8ff','#8a8aff'],ground:'#020208',grid:'#8a8aff',road:['#0a0a1a','#0c0c20'],edge:'#ffd23d',lane:'#e0e0ff',mtn:'#141438',mtnLine:'#b0b0ff',city:'#0a0a26',win:['#b0b0ff','#ffd23d','#ffffff'],scen:['pine','tower','pine','lamp'],curv:6,hill:50,tunnels:2,weather:'storm',
   who:'Jax Morrow',car:'Ice white hatchback',type:'hatch',hp:1.1,crime:'Cut the power to the whole city and looted the radio mast',col:'#dff4ff',tip:'Mountain switchbacks in a lightning storm.'},
- {name:'Reactor Row',lay:'grid',sky:['#020800','#0f2a04','#8aff3d'],sun:['#f4ffd0','#8aff3d'],ground:'#030800',grid:'#8aff3d',road:['#0a1206','#0c1608'],edge:'#ff3dcf',lane:'#e0ffc0',mtn:'#0c2604',mtnLine:'#b0ff7a',city:'#081a02',win:['#b0ff7a','#ff3dcf','#ffffff'],scen:['tower','tower','tower','lamp'],curv:4,hill:15,tunnels:4,
+ {name:'Reactor Row',lay:'esses',sky:['#020800','#0f2a04','#8aff3d'],sun:['#f4ffd0','#8aff3d'],ground:'#030800',grid:'#8aff3d',road:['#0a1206','#0c1608'],edge:'#ff3dcf',lane:'#e0ffc0',mtn:'#0c2604',mtnLine:'#b0ff7a',city:'#081a02',win:['#b0ff7a','#ff3dcf','#ffffff'],scen:['tower','tower','tower','lamp'],curv:4,hill:15,tunnels:4,
   who:'Dr. Lyle Penn',car:'Toxic green armored truck',type:'truck',hp:1.7,crime:'Stole the reactor fuel rods from the power plant',col:'#8aff3d',tip:'Four tunnels and hard corners around the cooling towers. The truck is heavily armored.'},
- {name:'Velvet Hills',lay:'coaster',sky:['#08010e','#30083e','#c03dff'],sun:['#ffe0ff','#c03dff'],ground:'#08010e',grid:'#c03dff',road:['#140620','#180826'],edge:'#3dffb0',lane:'#f0c8ff',mtn:'#2a0638',mtnLine:'#e08aff',city:'#1a0428',win:['#e08aff','#3dffb0','#ffd23d'],scen:['palm','bill','bldg','palm'],curv:4,hill:60,weather:'rain',ramps:2,
+ {name:'Velvet Hills',lay:'rolling',sky:['#08010e','#30083e','#c03dff'],sun:['#ffe0ff','#c03dff'],ground:'#08010e',grid:'#c03dff',road:['#140620','#180826'],edge:'#3dffb0',lane:'#f0c8ff',mtn:'#2a0638',mtnLine:'#e08aff',city:'#1a0428',win:['#e08aff','#3dffb0','#ffd23d'],scen:['palm','bill','bldg','palm'],curv:4,hill:60,weather:'rain',ramps:2,
   who:'Sasha Vale',car:'Plum muscle car',type:'muscle',hp:1.3,crime:'Ran the Static crew getaway and stole their leader back',col:'#c03dff',tip:'Rolling hills in purple rain. The muscle car is tough.'},
  {name:'Orbit Ring',lay:'mixed',sky:['#000000','#05021a','#3d8bff'],sun:['#ffffff','#3d8bff'],ground:'#000008',grid:'#3d8bff',road:['#080818','#0a0a20'],edge:'#ffd23d',lane:'#ffffff',mtn:'#05021a',mtnLine:'#3d8bff',city:'#04021a',win:['#3d8bff','#ffd23d','#ffffff'],scen:[],curv:6,hill:40,skyway:true,water:'#000014',
   who:'Null',car:'Chrome hypercar',type:'hyper',hp:1.6,crime:'The mastermind behind every job tonight, escaping on the orbital ring road',col:'#d0d8ff',tip:'The highest skyway in the city. Every kind of corner.'},
- {name:'Old Town Square',lay:'grid',sky:['#0a0408','#3a1420','#ff9a5a'],sun:['#fff0c0','#ff8a4a'],ground:'#0e0608',grid:'#ff8a4a',road:['#2a2026','#30242c'],edge:'#3dfff0',lane:'#ffe0c0',mtn:'#2a0c18',mtnLine:'#ffb08a',city:'#2a121c',win:['#ffd27a','#ffb04a','#fff0c0'],scen:['house','house','lamp','bill'],curv:4,hill:15,bridges:2,cobble:true,water:'#0a1a2a',
+ {name:'Old Town Square',lay:'plaza',sky:['#0a0408','#3a1420','#ff9a5a'],sun:['#fff0c0','#ff8a4a'],ground:'#0e0608',grid:'#ff8a4a',road:['#2a2026','#30242c'],edge:'#3dfff0',lane:'#ffe0c0',mtn:'#2a0c18',mtnLine:'#ffb08a',city:'#2a121c',win:['#ffd27a','#ffb04a','#fff0c0'],scen:['house','house','lamp','bill'],curv:4,hill:15,bridges:2,cobble:true,water:'#0a1a2a',
   who:'Fenwick Marsh',car:'Mint green sedan',type:'sedan',crime:'Lifted the crown jewels from the old town museum',col:'#5affc8',tip:'Cobbled streets through the old town, with two river bridges. The cobbles shake the car.'},
  {name:'Canal District',lay:'chicane',sky:['#02060e','#0a2236','#3dc8ff'],sun:['#e0f8ff','#3dc8ff'],ground:'#02060c',grid:'#3dc8ff',road:['#1e2430','#232a36'],edge:'#ff6ad5',lane:'#d0f0ff',mtn:'#06203a',mtnLine:'#7ad8ff',city:'#0c1a2c',win:['#ffd27a','#7ad8ff','#ffffff'],scen:['house','house','house','lamp'],curv:4,hill:10,bridges:6,cobble:true,water:'#052440',
   who:'Ines Varga',car:'Orange sport bike',type:'bike',hp:.9,crime:'Robbed the floating casino and fled along the canals',col:'#ff8a1a',tip:'Cobbled canal streets with six little bridges. Tight chicanes between the houses.'},
  {name:'Hilltop Village',lay:'coaster',sky:['#03060a','#142a24','#8affb0'],sun:['#f0fff4','#5affa0'],ground:'#030805',grid:'#5affa0',road:['#081208','#0a160c'],edge:'#ffb03d',lane:'#e0ffe8',mtn:'#0a2418',mtnLine:'#8affc0',city:'#14201a',win:['#ffd27a','#ffb03d','#ffffff'],scen:['pine','pine','lamp','bill'],curv:4,hill:50,towns:3,ramps:3,
   who:'Bram Kessler',car:'Rust red pickup',type:'pickup',hp:1.1,crime:'Stole the prize-winning racing pigeons from the village fair',col:'#d0482a',tip:'Country hills with three cobbled villages and three jumps. Keep it straight on the ramps.'},
- {name:'Quarry Ramps',lay:'coaster',sky:['#0c0604','#3a2010','#ffc24a'],sun:['#fff6d0','#ffb02a'],ground:'#0c0604',grid:'#ffb02a',road:['#1a1008','#1f140a'],edge:'#3dff9a',lane:'#ffe8b0',mtn:'#3a200c',mtnLine:'#ffc87a',city:'#26160a',win:['#ffd23d','#3dff9a','#ffffff'],scen:['tower','cactus','bill','cactus'],curv:3,hill:35,ramps:6,bridges:1,
+ {name:'Quarry Ramps',lay:'quarry',sky:['#0c0604','#3a2010','#ffc24a'],sun:['#fff6d0','#ffb02a'],ground:'#0c0604',grid:'#ffb02a',road:['#1a1008','#1f140a'],edge:'#3dff9a',lane:'#ffe8b0',mtn:'#3a200c',mtnLine:'#ffc87a',city:'#26160a',win:['#ffd23d','#3dff9a','#ffffff'],scen:['tower','cactus','bill','cactus'],curv:3,hill:35,ramps:6,bridges:1,
   who:'Dusty Locke',car:'Yellow 4x4',type:'suv',hp:1.2,crime:'Blew open the quarry payroll safe with mining charges',col:'#ffd23d',tip:'Six big jumps across the quarry. Land straight and keep your speed up.'},
+ {name:'Alpine Switchbacks',lay:'alpine',sky:['#02030e','#121a44','#8ab4ff'],sun:['#ffffff','#8ab4ff'],ground:'#03050f',grid:'#8ab4ff',road:['#0c0f1e','#0f1324'],edge:'#ff5a8a',lane:'#e8f0ff',mtn:'#0e1838',mtnLine:'#d8e8ff',city:'#0a1230',win:['#ffd27a','#8ab4ff','#ffffff'],scen:['pine','pine','chalet','crag','pine'],curv:6,hill:75,tunnels:2,peaks:'alps',
+  who:'Anton Brandt',car:'Silver estate car',type:'sedan',hp:1.1,crime:'Emptied the vault of a private mountain bank',col:'#cfd6e6',tip:'Hairpin after hairpin up the mountain, through two rock tunnels. Brake hard, turn in late.'},
+ {name:'Highland Glen',lay:'highland',sky:['#04030a','#241a3a','#c08aff'],sun:['#ffe8ff','#c08aff'],ground:'#050308',grid:'#b07aff',road:['#100c16','#140f1c'],edge:'#ffd23d',lane:'#f0e0ff',mtn:'#1c1430',mtnLine:'#c8a0ff',city:'#120c20',win:['#ffd27a','#c08aff','#ffffff'],scen:['wall','wall','crag','pine','wall'],curv:3,hill:60,bridges:1,weather:'rain',peaks:'round',water:'#0a0a2a',
+  who:'Callum Rourke',car:'Moss green 4x4',type:'suv',hp:1.25,crime:'Drove off with a lorry-load of rare single malt',col:'#5a8a3a',tip:'A narrow glen road of endless little kinks and blind crests, in driving rain. One stone bridge.'},
+ {name:'Pacific Cliffs',lay:'pacific',sky:['#0a0414','#3a1a50','#ff9a6a'],sun:['#fff0b0','#ff7a5a'],ground:'#0a0610',grid:'#ff8a6a',road:['#160c1c','#1a0e22'],edge:'#3dd8ff',lane:'#ffe0d0',mtn:'#2a1236',mtnLine:'#ffa88a',city:'#1a0a24',win:['#3dd8ff','#ff8a6a','#fff0b0'],scen:['cypress','crag','cypress','bill','crag'],curv:4,hill:45,bridges:2,sea:true,water:'#0a2a5a',
+  who:'Delilah Cruz',car:'Teal convertible',type:'coupe',crime:"Stole a film star's diamond necklace from a cliff-top party",col:'#2ad8c8',tip:'Pacific on your left, cliffs on your right. Long sweeps round each headland, then a sharp hook back.'},
+ {name:'Tokyo Nights',lay:'tokyo',sky:['#06020e','#2a0a3a','#ff3d8b'],sun:['#ffe0f0','#ff3d8b'],ground:'#05020a',grid:'#ff3d8b',road:['#0e0a16','#120c1c'],edge:'#3dfff0',lane:'#ffe8f4',mtn:'#1a0828',mtnLine:'#ff7ab8',city:'#120820',win:['#3dfff0','#ff3d8b','#ffd23d'],scen:['bldg','tsign','tsign','bldg','tsign'],curv:4,hill:15,tunnels:2,weather:'rain',skyline:'dense',
+  who:'Ren Takeda',car:'White drift coupe',type:'coupe',hp:1.1,crime:'Hacked the arcade network and fled with the jackpot servers',col:'#f4f4ff',tip:'Right-angle city corners and fast elevated curves under neon signs, in the rain.'},
+ {name:'Cobblestone Lanes',lay:'village',sky:['#0a0604','#3a2010','#ffb05a'],sun:['#fff0c8','#ffa04a'],ground:'#0c0806',grid:'#ffa04a',road:['#2a2420','#302822'],edge:'#5affd0',lane:'#ffe8c8',mtn:'#2a160a',mtnLine:'#ffc08a',city:'#2a1a10',win:['#ffd27a','#ffb04a','#fff0c8'],scen:['house','house','lamp'],curv:5,hill:30,cobble:true,
+  who:'Agatha Pell',car:'Racing green hatchback',type:'hatch',crime:'Swiped the village fete prize fund and the champion marrow',col:'#1e7a3a',tip:'Narrow cobbled lanes twisting between cottages. Tight squiggles and short straights.'},
+ {name:'Hillside Hamlet',lay:'hamlet',sky:['#02040a','#102038','#5ad0ff'],sun:['#e8f8ff','#5ad0ff'],ground:'#030609',grid:'#5ad0ff',road:['#0c121a','#0e1620'],edge:'#ff9a3d',lane:'#e0f4ff',mtn:'#0a1a2c',mtnLine:'#8ae0ff',city:'#0e1a28',win:['#ffd27a','#5ad0ff','#ffffff'],scen:['house','house','lamp'],curv:5,hill:65,cobble:true,bridges:2,water:'#04182a',
+  who:'Silas Grey',car:'Black taxi cab',type:'sedan',hp:1.15,crime:'Ran a fake taxi racket that robbed tourists blind',col:'#2a2a34',tip:'A steep cobbled hamlet on the hillside, with two stone bridges over the stream. Up, down and round.'},
  {name:'Grand Bridges',lay:'mixed',sky:['#020210','#141040','#ff5ad9'],sun:['#ffe8ff','#ff5ad9'],ground:'#030212',grid:'#b05aff',road:['#0e0c22','#100e28'],edge:'#ffd23d',lane:'#ffe8ff',mtn:'#141040',mtnLine:'#d08aff',city:'#120e30',win:['#ffd27a','#ff5ad9','#ffffff'],scen:['bldg','lamp','bill','bldg'],curv:5,hill:30,bridges:5,towns:2,ramps:2,water:'#04043a',
   who:"Marguerite 'Ghost' Lune",car:'Midnight blue muscle car',type:'muscle',hp:1.5,crime:'The getaway queen who drove for every crew in the city, now running for the border',col:'#3d5cff',tip:'The grand finale: five long bridges, two cobbled towns and two jumps.'}
 ];
@@ -243,9 +255,25 @@ const LAYS={
  coaster:{str:2,crest:6,sweep:3,s:1},
  switch:{s:4,hair:3,sweep:2,str:1},
  chicane:{chic:4,str:3,sweep:2,corner:1},
- mixed:{str:2,sweep:2,s:2,hair:1,corner:2,crest:2,chic:1,long:1}
+ mixed:{str:2,sweep:2,s:2,hair:1,corner:2,crest:2,chic:1,long:1},
+ alpine:{hair:5,climb:3,s:1,str:1},
+ highland:{kink:5,crest:3,long:1,str:1},
+ pacific:{headland:5,long:2,crest:1,sweep:1},
+ tokyo:{corner:8,express:3},
+ boulevard:{long:3,express:3,corner:2,crest:1},
+ esses:{s:5,crest:2,str:1},
+ ridge:{sweep:3,crest:3,kink:2},
+ rolling:{long:3,crest:4,s:2},
+ blocks:{corner:4,squig:3,str:1},
+ plaza:{corner:3,hair:2,squig:1,str:2},
+ quarry:{climb:3,hair:2,crest:2,str:1},
+ works:{kink:3,express:2,corner:2},
+ canyon:{headland:2,kink:2,sweep:3,hair:1},
+ village:{squig:6,corner:2,crest:1,str:1},
+ hamlet:{squig:3,hair:2,crest:4,kink:1}
 };
-function piece(kind,r){const sg=()=>r()<.5?-1:1,H=st.hill,C=st.curv,R=(a,b)=>Math.floor(a+r()*(b-a)),
+let TRK={cs:1,ls:1};
+function piece(kind,r){const sg=()=>(r()<.5?-1:1)*TRK.cs,H=st.hill,C=st.curv,R=(a,b)=>Math.max(0,Math.floor((a+r()*(b-a))*TRK.ls)),
  hy=v=>v-lastY()/SEG*.3,rh=f=>hy((r()*2-1)*H*f);
  if(kind==='str')addRoad(R(15,30),R(40,90),R(15,30),0,rh(.4));
  else if(kind==='sweep')addRoad(R(30,50),R(40,80),R(30,50),sg()*(1+r()*Math.min(C,3)),rh(.6));
@@ -254,6 +282,11 @@ function piece(kind,r){const sg=()=>r()<.5?-1:1,H=st.hill,C=st.curv,R=(a,b)=>Mat
  else if(kind==='hair'){const c=sg()*(5.5+r()*1.5);addRoad(R(15,25),R(10,20),0,0,0);addRoad(R(14,20),R(24,36),R(14,20),c,rh(.3));addRoad(0,R(20,30),0,0,0)}
  else if(kind==='corner'){const c=sg()*(4+r()*Math.min(2,C*.4));addRoad(R(8,12),R(10,16),R(8,12),c,0);addRoad(R(10,20),R(30,60),R(10,20),0,rh(.3))}
  else if(kind==='chic'){const c=sg()*(3+r()*1.5);addRoad(10,8,10,c,0);addRoad(10,8,10,-c,0);addRoad(10,8,10,c*.6,0);addRoad(R(20,40),R(20,40),20,0,0)}
+ else if(kind==='climb')addRoad(R(30,45),R(40,70),R(30,45),sg()*(2+r()*2),hy(H*(.5+r()*.4)));
+ else if(kind==='kink'){let d=sg();for(let i=0,n=3+Math.floor(r()*3);i<n;i++){addRoad(6,R(4,10),6,d*(1.2+r()*1.4),rh(.25));d=-d;if(r()<.4)addRoad(0,R(6,14),0,0,rh(.2))}}
+ else if(kind==='squig'){const c=sg()*(3.5+r()*2);addRoad(6,R(5,9),6,c,rh(.2));addRoad(0,R(5,12),0,0,0);addRoad(6,R(5,9),6,-c*(.7+r()*.4),rh(.2));addRoad(0,R(8,20),0,0,0)}
+ else if(kind==='headland'){const d=sg();addRoad(R(40,55),R(50,90),R(40,55),d*(1.6+r()),rh(.4));addRoad(R(12,18),R(14,24),R(12,18),-d*(4.2+r()*1.3),rh(.3))}
+ else if(kind==='express')addRoad(R(50,70),R(70,120),R(50,70),sg()*(.8+r()*1.1),rh(.15));
  else if(kind==='crest'){const h=H*(.25+r()*.25);addRoad(30,R(5,15),30,0,hy(h));addRoad(30,R(5,15),30,0,hy(-h*(.7+r()*.5)))}
 }
 const RAMPH=1100;
@@ -266,7 +299,8 @@ function rampPiece(){const s0=segs.length;addRoad(10,30,10,0,0);const y0=lastY()
  segs[s0+5].sprites.push({t:'bill',o:-1.5,w:1800,txt:'JUMP',c:'#ffd23d'},{t:'bill',o:1.5,w:1800,txt:'JUMP',c:'#ffd23d'})}
 function buildTrack(seed){
  segs=[];const r=rng(seed);
- const lay=LAYS[st.lay]||LAYS.mixed,ks=Object.keys(lay),tot=ks.reduce((a,q)=>a+lay[q],0);let prev='';
+ const lay0=LAYS[st.lay]||LAYS.mixed,pr=rng(seed*3+11),lay={};for(const q in lay0)lay[q]=lay0[q]*(.55+pr()*.9);TRK={cs:.85+pr()*.35,ls:.85+pr()*.35};
+ const ks=Object.keys(lay),tot=ks.reduce((a,q)=>a+lay[q],0);let prev='';
  addRoad(0,60,0,0,0);
  const rampAt=[];for(let k=0;k<(st.ramps||0);k++)rampAt.push(Math.floor(260+(k+.5)*1080/(st.ramps)));
  while(segs.length<1500){
@@ -299,6 +333,11 @@ function buildTrack(seed){
    else if(t==='bill'){sp.w=1800;sp.o=side*(2.2+r()*.8);sp.txt=SIGNS[Math.floor(r()*SIGNS.length)];sp.c=[st.edge,st.grid,st.lane][Math.floor(r()*3)]}
    else if(t==='tower'){sp.w=900;sp.h=4000+r()*4500;sp.o=side*(2.4+r()*2)}
    else if(t==='pine'){sp.w=500;sp.h=2000+r()*1400;sp.o=side*(1.6+r()*3)}
+   else if(t==='crag'){sp.w=1400+r()*1400;sp.h=1000+r()*1600;sp.o=side*(1.9+sp.w/ROADW/2+r()*2)}
+   else if(t==='chalet'){sp.w=1600+r()*700;sp.h=1300+r()*500;sp.o=side*(2+sp.w/ROADW/2+r()*1.5)}
+   else if(t==='wall'){sp.w=2600;sp.h=420;sp.o=side*(1.45+sp.w/ROADW/2)}
+   else if(t==='cypress'){sp.w=1400;sp.h=1600+r()*800;sp.o=side*(1.9+r()*2.5)}
+   else if(t==='tsign'){sp.w=520;sp.h=2400+r()*1600;sp.o=side*(1.5+r()*.7);sp.c=[st.edge,st.grid,st.lane,'#ffd23d'][Math.floor(r()*4)]}
    else{sp.w=360;sp.o=side*(1.7+r()*2.6);sp.lean=r()<.5?-1:1}
    s.sprites.push(sp)}
  }
@@ -323,13 +362,14 @@ function buildBg(){
  const hg=g.createLinearGradient(0,HY,0,HY+60);hg.addColorStop(0,st.grid+'77');hg.addColorStop(1,st.grid+'00');g.fillStyle=hg;g.fillRect(0,HY,W,60);
  // mountains
  farC=mk(W*2,150);g=farC.getContext('2d');
- const pts=[];for(let x=0;x<=W*2;x+=48)pts.push([x,x===W*2?pts[0][1]:30+r()*95]);
+ const pts=[];for(let x=0;x<=W*2;x+=st.peaks==='alps'?32:st.peaks==='round'?24:48)pts.push([x,x===W*2?pts[0][1]:st.peaks==='alps'?(r()<.35?8+r()*40:45+r()*70):st.peaks==='round'?72+Math.sin(x/W*Math.PI*3+stage)*26+r()*8:30+r()*95]);
  g.beginPath();g.moveTo(0,150);pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(W*2,150);g.closePath();g.fillStyle=st.mtn;g.fill();
+ if(st.peaks==='alps'){const Dy=typeof DAY!=='undefined'&&DAY;g.save();g.clip();g.fillStyle=Dy?'#ffffff':'#dfe8ff';g.globalAlpha=Dy?.95:.55;g.beginPath();g.moveTo(0,0);for(let x=0;x<=W*2;x+=16)g.lineTo(x,46+Math.sin(x*.07)*6+hash(x)%9);g.lineTo(W*2,0);g.closePath();g.fill();g.restore()}
  g.globalAlpha=.3;g.strokeStyle=st.mtnLine;g.lineWidth=1;g.beginPath();pts.forEach(p=>{g.moveTo(p[0],p[1]);g.lineTo(p[0]+(r()-.5)*60,150)});g.stroke();
  g.globalAlpha=1;g.lineWidth=2;g.shadowColor=st.mtnLine;g.shadowBlur=8;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
  // city
  nearC=mk(W*2,110);g=nearC.getContext('2d');
- for(let x=0;x<W*2;){const bw=26+r()*70,bh=16+r()*90;g.fillStyle=st.city;g.fillRect(x,110-bh,bw,bh);
+ for(let x=0;x<W*2;){const bw=26+r()*70,bh=st.skyline==='dense'?44+r()*64:16+r()*90;g.fillStyle=st.city;g.fillRect(x,110-bh,bw,bh);
   for(let wy=110-bh+5;wy<106;wy+=7)for(let wx=x+4;wx<x+bw-4;wx+=6)if(r()<.35){g.fillStyle=st.win[Math.floor(r()*3)];g.globalAlpha=.4+r()*.5;g.fillRect(wx,wy,2,3)}
   g.globalAlpha=.6;g.fillStyle=st.mtnLine;g.fillRect(x,110-bh,bw,1);g.globalAlpha=1;x+=bw+(r()<.3?r()*20:0)}
 }
@@ -358,7 +398,7 @@ function roadYAt(z){const s=findSeg(z),t=pctOf(z);return lerp(s.p1.world.y,s.p2.
 // simple ballistic hop: leave the road when it falls away faster than gravity can follow, land when we meet it again
 function airSim(o,z,dt){const ry=roadYAt(z);
  if(o.air){o.vy-=GRAV*dt;o.y+=o.vy*dt;if(o.y<=ry){const hard=o.vy<-5000;o.y=ry;o.vy=0;o.air=false;return hard?2:1}return 0}
- const nv=(ry-o.y)/Math.max(dt,1e-4);if(o.vy>1500&&nv<o.vy-GRAV*dt*1.5){o.air=true;o.vy*=.95;o.y+=o.vy*dt;return 3}
+ const nv=(ry-o.y)/Math.max(dt,1e-4),onRamp=findSeg(z).ramp||findSeg(z-SEG).ramp||findSeg(z-2*SEG).ramp||findSeg(z-3*SEG).ramp;if(onRamp&&o.vy>1500&&nv<o.vy-GRAV*dt*1.5){o.air=true;o.vy*=.95;o.y+=o.vy*dt;return 3}
  o.vy=clamp(nv,-30000,30000);o.y=ry;return 0}
 const airH=()=>air.y-roadYAt(pos+PZ);
 function banner(t,c){banners.push({t,c:c||'#fff',life:2.2})}
@@ -596,11 +636,32 @@ function drawSprite(sp,x,y,p){
   break}
  case'pylon':{const h=7500*p,w=380*p;ctx.beginPath();ctx.moveTo(x-w,y);ctx.lineTo(x-w*.4,y-h);ctx.moveTo(x+w,y);ctx.lineTo(x+w*.4,y-h);for(let k=1;k<8;k++){const t=y-h*k/8,ww=lerp(w,w*.4,k/8);ctx.moveTo(x-ww,t);ctx.lineTo(x+ww,t)}neon(st.grid,lw);
   const dir=sp.o>0?-1:1;ctx.beginPath();ctx.moveTo(x,y-h);ctx.lineTo(x+dir*3000*p,y-1200*p);ctx.moveTo(x,y-h*.8);ctx.lineTo(x+dir*3000*p,y-900*p);neon(st.edge,lw*.5);if(Math.floor(totalT*2)%2)glowDot(x,y-h,Math.max(3,300*p),'#ff2244');break}
+ case'crag':{const D=typeof DAY!=='undefined'&&DAY,w=sp.w*p,h=sp.h*p,hv=hash(sp.seed),n=6;ctx.beginPath();ctx.moveTo(x-w/2,y);for(let i=0;i<=n;i++){const t=i/n;ctx.lineTo(x-w/2+w*t,y-h*(.35+.65*Math.sin(Math.PI*t))*(.72+((hv>>(i*2))&7)/25))}ctx.lineTo(x+w/2,y);ctx.closePath();
+  ctx.fillStyle=D?'#80808a':st.mtn;ctx.fill();if(D){ctx.save();ctx.clip();ctx.fillStyle='#0000002e';ctx.fillRect(x+w*.05,y-h*1.3,w*.5,h*1.3);ctx.fillStyle='#ffffff22';ctx.fillRect(x-w/2,y-h*1.3,w*.25,h*1.3);ctx.restore()}else neon(st.mtnLine,lw*.7);break}
+ case'chalet':{const D=typeof DAY!=='undefined'&&DAY,w=sp.w*p,h=sp.h*p,L=x-w/2,rf=h*.5;ctx.fillStyle=D?'#9a6438':st.city;ctx.fillRect(L,y-h,w,h);
+  if(D){ctx.fillStyle='#e8e2d4';ctx.fillRect(L,y-h*.45,w,h*.45)}
+  ctx.beginPath();ctx.moveTo(L-w*.14,y-h);ctx.lineTo(x,y-h-rf);ctx.lineTo(L+w*1.14,y-h);ctx.closePath();ctx.fillStyle=D?'#5a3a22':shade(st.city,.7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(L-w*.14,y-h);ctx.lineTo(x,y-h-rf);ctx.lineTo(L+w*1.14,y-h);if(D){ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(1,h*.05);ctx.stroke()}else neon(st.mtnLine,Math.max(1,lw*.5));
+  ctx.fillStyle=D?'#5a3a22':st.mtnLine;ctx.fillRect(L-w*.04,y-h*.5,w*1.08,Math.max(1,h*.05));
+  if(w>18){for(let i=0;i<3;i++){const lit=hash(sp.seed+i)%3;ctx.fillStyle=D?'#3a5a8a':lit?st.win[i%3]:'#0a0610';ctx.fillRect(L+w*(.12+i*.29),y-h*.85,w*.18,h*.24);ctx.fillRect(L+w*(.12+i*.29),y-h*.38,w*.18,h*.22)}}
+  break}
+ case'wall':{const D=typeof DAY!=='undefined'&&DAY,w=sp.w*p,h=sp.h*p,L=x-w/2;ctx.fillStyle=D?'#8e8a80':st.city;ctx.fillRect(L,y-h,w,h);
+  if(w>30){ctx.strokeStyle=D?'#5e5a52':st.mtnLine;ctx.globalAlpha*=.6;ctx.lineWidth=Math.max(1,lw*.25);ctx.beginPath();for(let j=1;j<3;j++){ctx.moveTo(L,y-h*j/3);ctx.lineTo(L+w,y-h*j/3)}for(let j=0;j<3;j++)for(let i=0;i<9;i++){const sx=L+w*(i+(j%2)*.5)/9;ctx.moveTo(sx,y-h*j/3);ctx.lineTo(sx,y-h*(j+1)/3)}ctx.stroke();ctx.globalAlpha/=.6}
+  if(D){ctx.fillStyle='#6e6a62';ctx.fillRect(L,y-h,w,Math.max(1,h*.14))}else{ctx.beginPath();ctx.moveTo(L,y-h);ctx.lineTo(L+w,y-h);neon(st.mtnLine,Math.max(1,lw*.4))}break}
+ case'cypress':{const D=typeof DAY!=='undefined'&&DAY,w=sp.w*p,h=sp.h*p,dir=sp.o>0?1:-1;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+dir*w*.05,y-h*.4,x+dir*w*.18,y-h*.62);
+  if(D){ctx.strokeStyle='#5a3a20';ctx.lineWidth=Math.max(1,w*.06);ctx.stroke()}else neon(st.mtnLine,lw);
+  const cx=x+dir*w*.22,cy=y-h*.72;ctx.beginPath();ctx.ellipse(cx,cy,w*.42,h*.13,-dir*.12,0,7);ctx.ellipse(cx+dir*w*.2,cy-h*.1,w*.3,h*.1,-dir*.12,0,7);ctx.ellipse(cx-dir*w*.18,cy+h*.04,w*.22,h*.09,0,0,7);
+  ctx.fillStyle=D?'#2e5a34':st.city;ctx.fill();if(!D)neon(st.grid,lw*.7);break}
+ case'tsign':{const D=typeof DAY!=='undefined'&&DAY,w=sp.w*p,h=sp.h*p,top=y-h,ph=h*.66;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,top+ph);if(D){ctx.strokeStyle='#4a4e58';ctx.lineWidth=Math.max(1,w*.12);ctx.stroke()}else neon('#6b45a8',lw);
+  ctx.fillStyle=D?sp.c:'#0a0614';ctx.fillRect(x-w/2,top,w,ph);if(!D){ctx.beginPath();ctx.rect(x-w/2,top,w,ph);neon(sp.c,lw*.8)}
+  if(w>6){const n=4,gw=w*.6,gh=ph/n*.62,hv=hash(sp.seed);ctx.fillStyle=D?'#ffffff':sp.c;if(!D&&w>14){ctx.shadowColor=sp.c;ctx.shadowBlur=8}
+   for(let k=0;k<n;k++){const gx=x-gw/2,gy=top+ph*(k+.19)/n,b=hash(hv+k*17),t=Math.max(1,gw*.14);ctx.fillRect(gx,gy+(b%3)*gh*.4,gw,t);ctx.fillRect(gx+((b>>3)%3)*gw*.4,gy,t,gh);if(b&4)ctx.fillRect(gx,gy+gh-t,gw,t);if(b&8)ctx.fillRect(gx+gw-t,gy,t,gh*.6)}ctx.shadowBlur=0}
+  break}
  case'chev':{const w=800*p,h=420*p,top=y-950*p;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,top+h);neon('#6b45a8',lw);ctx.fillStyle='#0a0614';ctx.fillRect(x-w/2,top,w,h);
   ctx.beginPath();for(let k=-1;k<=1;k++){const cx=x+k*w*.28;ctx.moveTo(cx-sp.dir*w*.1,top+h*.18);ctx.lineTo(cx+sp.dir*w*.1,top+h*.5);ctx.lineTo(cx-sp.dir*w*.1,top+h*.82)}neon('#ffd23d',lw*1.4);break}
  }
 }
-function sprH(sp){return sp.t==='house'?sp.h*1.5:sp.t==='pylon'?7800:sp.t==='bldg'||sp.t==='tower'||sp.t==='pine'?sp.h*1.1:sp.t==='lamp'?2600:sp.t==='palm'?2300:sp.t==='bill'?1800:1600}
+function sprH(sp){if(sp.t==='crag'||sp.t==='cypress'||sp.t==='tsign')return sp.h*1.1;if(sp.t==='chalet')return sp.h*1.7;if(sp.t==='wall')return 700;return sp.t==='house'?sp.h*1.5:sp.t==='pylon'?7800:sp.t==='bldg'||sp.t==='tower'||sp.t==='pine'?sp.h*1.1:sp.t==='lamp'?2600:sp.t==='palm'?2300:sp.t==='bill'?1800:1600}
 
 function shade(c,f){const n=parseInt(c.slice(1,7),16),m=v=>Math.round(f<1?v*f:v+(255-v)*(f-1)).toString(16).padStart(2,'0');return '#'+m(n>>16&255)+m(n>>8&255)+m(n&255)}
 function brakeOf(o,th){const d=(o.lastSp??o.speed)-o.speed;o.lastSp=o.speed;o.bt=d>th?.55:Math.max(0,(o.bt||0)-1/60);return o.bt>0}
@@ -1775,7 +1836,7 @@ function openMenu(v){if(menu.hidden)menuAt=performance.now();screenEl.classList.
 function closeMenu(){menu.hidden=true;menuView=null;screenEl.classList.remove('menuopen')}
 function menuBack(){if(menuView==='pause')resume();else if(menuView==='music')openMenu(musicBack);else if(menuView==='levels')openMenu('slots');else if(menuView==='car'){carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')}else if(menuView==='slots')closeMenu()}
 const NS=STAGES.length;let slots=[null,null,null];
-try{const v=JSON.parse(localStorage.getItem('ni-slots')||'null');if(Array.isArray(v))slots=[0,1,2].map(i=>v[i]&&Array.isArray(v[i].cleared)?v[i]:null);slots.forEach(sl=>{if(sl)while(sl.cleared.length<NS)sl.cleared.push(false)})}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('ni-slots')||'null');if(Array.isArray(v))slots=[0,1,2].map(i=>v[i]&&Array.isArray(v[i].cleared)?v[i]:null);slots.forEach(sl=>{if(sl&&sl.cleared.length===25&&NS===31){const f=sl.cleared[24];sl.cleared[24]=false;for(const k of['stars','best','diff'])if(sl[k]&&sl[k][25]!==undefined){sl[k][31]=sl[k][25];delete sl[k][25]}while(sl.cleared.length<31)sl.cleared.push(false);sl.cleared[30]=f}if(sl)while(sl.cleared.length<NS)sl.cleared.push(false)})}catch(e){}
 function saveSlots(){try{localStorage.setItem('ni-slots',JSON.stringify(slots))}catch(e){}}
 function renderSlots(){$('slots').innerHTML=slots.map((sl,i)=>{const done=sl?sl.cleared.filter(Boolean).length:0;
  return `<div class="slot"><button class="sbtn" data-s="${i}"><b>Save ${i+1}</b><span>${sl?`${done} of ${NS} stages cleared`:'Empty: start a new shift'}</span><small>${sl?`${totalStars(sl)} of ${NS*3} stars · high score ${Math.floor(Number(sl.hi)||0)}`:'Stage 1 ready'}</small></button>${sl?`<button class="erase" data-e="${i}">Erase</button>`:''}</div>`}).join('')}
