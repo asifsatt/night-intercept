@@ -1240,7 +1240,7 @@ const PCARS=[
  {id:'r8',name:'Rosso V8',desc:'Racing-red 90s mid-engined V8 with four ring tail lamps and a shrieking flat-plane crank. Light and nimble, with the best grip in the garage.',body:['#ff7a5a','#e0180e','#9a0a06','#420404'],wm:1.15,hm:.5,top:1.02,acc:1.06,grip:1.1,ram:.95,ord:4,lope:.03,bright:1.6,draw:drawF355},
  {id:'t6',name:'Turbo Six',desc:'White 80s twin-turbo all-wheel-drive supercar with a hoop wing. Punchy turbo surge and sure-footed grip in every corner.',body:['#ffffff','#e2e4ea','#a8acb8','#4a4e5a'],wm:1.13,hm:.5,top:1.03,acc:1.08,grip:1.08,ram:1.02,ord:6,lope:.08,bright:1.1,draw:draw959},
  {id:'es',name:'Ion S',desc:'White electric concept hypercar with blade tail lights and a floating deck. Instant acceleration, a near-silent whine and electric-blue boost.',body:['#ffffff','#eceef3','#b4b8c4','#565a66'],wm:1,hm:.56,top:1.06,acc:1.15,grip:1.05,ram:.92,ord:14,lope:0,bright:2.2,draw:drawMX},
- {id:'vs',name:'Verde Strike',desc:'Acid-green V12 with a towering wing, arrow tail lamps and twin high pipes. Huge top end and downforce grip, a little heavy off the line.',body:['#d4ff6a','#86dc1c','#4e9e0e','#1e4806'],wm:1.17,hm:.56,top:1.07,acc:1.05,grip:1.09,ram:1.02,ord:6,lope:.04,bright:1.7,draw:drawAv}
+ {id:'vs',name:'Verde Strike',desc:'Acid-green V12 with a towering wing, arrow tail lamps and twin high pipes. Huge top end and downforce grip, a little heavy off the line.',body:['#d4ff6a','#86dc1c','#4e9e0e','#1e4806'],wm:1.22,hm:.47,top:1.07,acc:1.05,grip:1.09,ram:1.02,ord:6,lope:.04,bright:1.7,draw:drawAv}
 ];
 let carIdx=0;try{carIdx=clamp(PCARS.findIndex(c=>c.id===localStorage.getItem('ni-car')),0,PCARS.length-1)}catch(e){}
 const pcar=()=>PCARS[carIdx];
