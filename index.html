@@ -1327,17 +1327,17 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  ctx.fillStyle='#08090c';ctx.fillRect(X(-.39)+S(.67),Y(.67),w*.78,Math.max(1,h*.012));
  // tail lights: two separate rounded lenses at the outer corners, amber top band with a clear reverse block, red below; body colour between
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
- for(const sg of[-1,1]){const a=sg<0?-.48:.21,bb=sg<0?-.21:.48,v0=.405,v1=.51,shape=()=>{k.rr(a,v0,bb,v1,.048)};
+ for(const sg of[-1,1]){const a=sg<0?-.48:.21,bb=sg<0?-.21:.48,v0=.38,v1=.515,shape=()=>{k.rr(a,v0,bb,v1,.06)};
   ctx.save();{const cx=X((a+bb)/2),cy=Y((v0+v1)/2);ctx.translate(cx,cy);ctx.rotate(-sg*.15);ctx.translate(-cx,-cy+h*.02)}
   shape();ctx.fillStyle='#0c0306';ctx.fill();
   ctx.save();shape();ctx.clip();
   ctx.fillStyle=k.vg(v0,v1,[red[2],red[1],red[0]]);ctx.fillRect(X(a),Y(v1),(bb-a)*w,h*(v1-v0));
-  ctx.fillStyle=k.vg(v1-.038,v1,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(a),Y(v1),(bb-a)*w,h*.038);
-  const ci=sg<0?-.32:.23,co=sg<0?-.23:.32;ctx.fillStyle=k.vg(v1-.03,v1,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(v1),(co-ci)*w,h*.03);
-  ctx.fillStyle='#00000040';for(let n=1;n<4;n++)ctx.fillRect(X(a),Y(v0+n*.022),(bb-a)*w,Math.max(.6,h*.003));
+  ctx.fillStyle=k.vg(.465,v1,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(a),Y(v1),(bb-a)*w,h*(v1-.465));
+  const ci=sg<0?-.32:.23,co=sg<0?-.23:.32;ctx.fillStyle=k.vg(.47,.505,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.505),(co-ci)*w,h*.035);
+  ctx.fillStyle='#00000040';for(let n=1;n<5;n++)ctx.fillRect(X(a),Y(v0+n*.028),(bb-a)*w,Math.max(.6,h*.004));
   ctx.fillStyle='#ffffff55';ctx.fillRect(X(a),Y(v1-.006),(bb-a)*w,Math.max(1,h*.006));
   ctx.restore();shape();ctx.strokeStyle='#ffffff50';ctx.lineWidth=lw;ctx.stroke();
-  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((a+bb)/2),Y((v0+v1)/2),w*(o.brake?.2:.08),'#ff2050');ctx.globalCompositeOperation='source-over'}
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((a+bb)/2),Y(.43),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}
   ctx.restore()}
  // centre panel: plain body colour with a faint lettering strip and a hatch lock
  ctx.fillStyle='#00000045';ctx.fillRect(X(-.13),Y(.46),w*.26,Math.max(1,h*.012));ctx.fillRect(X(.02),Y(.425),w*.1,Math.max(1,h*.01));
