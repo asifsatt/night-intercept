@@ -568,6 +568,11 @@ function update(dt){
  if(off&&hitCD<=0&&!air.air){for(const s of ps.sprites){if(overlap(px,CW*.8,s.o,s.w/ROADW*.8)){speed=Math.min(speed,MAXS*.3);px=Math.sign(px)*.85;hitCD=1;shake=.6;flash=.25;sfx('crash');if(state==='chase')addCrash();spark(W/2+Math.sign(s.o)*140,H-90,14,['#ffffff','#ffd23d']);break}}}
  if(hitCD<=0&&airH()<CAR_H*.8)for(const c of ps.cars){if(speed>c.speed&&overlap(px,CW,c.o,c.cw,.8)){c.touched=true;const dir=px>=c.o?1:-1;speed=c.speed*.85;pos=wrap(c.z-PZ-80,trackLen);px+=dir*.14;c.o=clamp(c.o-dir*.12,-1,1);hitCD=.45;shake=.4;sfx('crash');if(state==='chase')addCrash();spark(W/2,H-160,10,['#ffffff','#ffd23d']);break}}
  speed=speed>mx?Math.max(mx,speed-MAXS*.5*dt):Math.max(0,speed);
+ // EMP pacing: while the suspect's engine is down, ease off so you tuck in right behind them instead of overshooting,
+ // stay within ramming distance and keep shooting for as long as the EMP lasts; a light pull lines you up for the ram
+ if(state==='chase'&&sus&&sus.caught&&sus.empT>0&&!sus.arrest){const d=susD();if(d<3200){
+  const cap=d>-260?sus.speed+Math.max(0,d-60)*2.5:sus.speed*.6;if(speed>cap)speed=cap;
+  if(d<1400&&d>-260)px+=clamp(sus.o-px,-.9*dt,.9*dt)}}
  px=clamp(px,-2.6,2.6);
  if((ps.tunnel||ps.bridge)&&Math.abs(px)>1.05){const sg=Math.sign(px);px=sg*.97;if(wallCD<=0&&speed>MAXS*.2){speed*=.93;wallCD=.6;shake=.25;spark(W/2+sg*140,H-70,8,['#ffffff','#ffd23d']);sfx('scrape')}}
  if(st.weather==='storm'){ltT-=dt;if(ltT<=0){ltT=5+Math.random()*8;flash=.7;sfx('thunder')}}
