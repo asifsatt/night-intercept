@@ -238,7 +238,7 @@ const TRAFFIC=['#29e6ff','#3dffb0','#ffd23d','#ff8a3d','#c18cff','#7a9cff'];
 const ARMS=[
  {id:'emp',name:'EMP Pulse',short:'EMP',n:2,cap:6,col:'#3dd8ff',desc:"Stalls the suspect's engine for 3 seconds and slows nearby traffic. Short range."},
  {id:'block',name:'Roadblock',short:'BLOCK',n:1,cap:3,col:'#ff3355',desc:'Calls in a roadblock ahead of the suspect. They crash into it squeezing through the gap.'},
- {id:'missile',name:'Homing Missile',short:'MISSILE',n:2,cap:6,col:'#ffd23d',desc:'Locks on and hits hard. The suspect must be within range.'},
+ {id:'missile',name:'Homing Missile',short:'MISSILE',n:1,cap:1,col:'#ffd23d',desc:'One per stage. Locks on for up to 1.5 bars of damage. The suspect must be within range.'},
  {id:'stinger',name:'Stinger Strip',short:'STINGER',n:2,cap:6,col:'#ff8a3d',desc:'Throws spikes just ahead of the suspect. Burst tyres slow them for 5 seconds.'},
  {id:'dart',name:'Tracker Dart',short:'DART',n:2,cap:6,col:'#3dffb0',desc:'Tags the suspect. Your gunner does 60% more damage for the rest of the stage.'},
  {id:'heli',name:'Police Helicopter',short:'HELI',n:1,cap:3,col:'#c08aff',desc:'Spotlights the suspect for 8 seconds so they cannot pull away, then drops a stinger.'},
@@ -494,7 +494,7 @@ function endGame(){menuBlock=false;setState('over');sfx('lose');if(score>best){b
 
 /* ---------- update ---------- */
 function getArs(){const sl=curSlot>=0&&slots[curSlot];const o=sl||(memArs=memArs||{});
- if(!o.ars)o.ars={};for(const a of ARMS)if(!a.passive&&typeof o.ars[a.id]!=='number')o.ars[a.id]=a.n;
+ if(!o.ars)o.ars={};for(const a of ARMS)if(!a.passive){if(typeof o.ars[a.id]!=='number')o.ars[a.id]=a.n;o.ars[a.id]=Math.min(a.cap,o.ars[a.id])}
  if(typeof o.merit!=='number'){o.merit=sl?sl.cleared.filter(Boolean).length*600+totalStars(sl)*150:0;o.ach=o.ach||{}}
  if(!Array.isArray(o.load))o.load=['emp','stinger','missile'];const rk=rankOf(o.merit);o.load=o.load.filter(id=>ARM(id)&&ARM_RANK[id]<=rk).slice(0,rk>=2?3:2);if(!o.partner||(PARTNERS.find(q=>q.id===o.partner)||{r:99}).r>rk)o.partner='jax';return o}
 function loadArms(){const A=getArs();wList=A.load.filter(id=>!ARM(id).passive);wAmmo=wList.map(id=>A.ars[id]);pas={};A.load.forEach(id=>{if(ARM(id).passive)pas[id]=1});wpn=Math.max(0,wAmmo.findIndex(n=>n>0));syncW()}
@@ -644,7 +644,7 @@ function update(dt){
  shots=shots.filter(s=>s.t<1.4);
  empFx=Math.max(0,empFx-dt*1.4);
  for(const m of missiles){m.t+=dt;m.z=wrap(m.z+(speed+MAXS*2.4)*dt,trackLen);m.o+=clamp(sus.o-m.o,-2.5*dt,2.5*dt);let md=wrap(sus.z-m.z,trackLen);if(md>trackLen/2)md-=trackLen;
-  if(md<120&&!sus.arrest){m.t=9;sus.lastHit='missile';buzz(120);sus.dmg=Math.min(100,sus.dmg+20/sus.hp);sus.speed*=.75;score+=1000;shake=.6;flash=.2;sfx('crash');banner('MISSILE HIT','#ffd23d');if(susScreen)spark(susScreen.x,susScreen.y+susScreen.h*.5,40,['#ffffff','#ffd23d','#ff8a3d','#ff3355']);if(sus.dmg>=100)arrest()}}
+  if(md<120&&!sus.arrest){m.t=9;sus.lastHit='missile';buzz(120);sus.dmg=Math.min(100,sus.dmg+Math.min(15,15/sus.hp));sus.speed*=.75;score+=1000;shake=.6;flash=.2;sfx('crash');banner('MISSILE HIT','#ffd23d');if(susScreen)spark(susScreen.x,susScreen.y+susScreen.h*.5,40,['#ffffff','#ffd23d','#ff8a3d','#ff3355']);if(sus.dmg>=100)arrest()}}
  missiles=missiles.filter(m=>m.t<5);
  for(const p of parts){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=900*dt}
  parts=parts.filter(p=>p.life>0);
