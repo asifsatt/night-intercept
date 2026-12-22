@@ -98,6 +98,18 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
 .note{color:#cdb8f5;font-size:.88em;margin:1.4cqh auto 0;text-align:center;max-width:640px}
 #mvol{width:min(260px,40cqw);accent-color:#29e6ff}
 @media (prefers-reduced-motion:reduce){.screen::after{display:none}}
+
+/* compact menus: every stage, car and weapon fits on one screen */
+.menu .levels{grid-template-columns:repeat(8,minmax(0,1fr));gap:.5cqw;max-height:70cqh}
+.menu .lv{padding:.3em .45em!important;gap:.05em}.menu .lv b{font-size:1.05em}.menu .lv span{font-size:.78em;line-height:1.1}.menu .lv small{font-size:.68em}
+.menu .cars{grid-template-columns:repeat(5,minmax(0,1fr));gap:.8cqw;max-height:72cqh}
+.menu .carc{padding:.35em!important;gap:.15em}.menu .carc b{font-size:.9em}.menu .carc small{font-size:.66em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.menu .carc .stat{font-size:.66em;grid-template-columns:6.2em 1fr;gap:.3em}.menu .carc .pick{font-size:.75em}
+.menu .cars.arms{grid-template-columns:repeat(5,minmax(0,1fr));max-height:46cqh}
+.menu .armc{padding:.3em .45em!important;gap:.1em}.menu .armc b{font-size:.85em}.menu .armc small{font-size:.64em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.menu .armc i,.menu .armc .pick{font-size:.7em}
+.menu h2{margin:.1em 0 .3em}
+.menu .carc img{height:13cqh;object-fit:contain}.menu .carc small{display:none}.menu .carc .stat{font-size:.62em}
+.menu .armc small{-webkit-line-clamp:2}#armSub{margin:.1em 0 .3em;font-size:.8em}
 </style>
 </head>
 <body>
@@ -144,7 +156,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
  <div><b>On a keyboard</b><span><kbd>←</kbd><kbd>→</kbd> steer, <kbd>↓</kbd> brake (the car accelerates by itself; switch it off in the pause menu and use <kbd>↑</kbd>), <kbd>Space</kbd> turbo, hold <kbd>X</kbd> to shoot, <kbd>P</kbd> pause, <kbd>M</kbd> sound.</span></div>
  <div><b>The chase</b><span>Close the distance before the timer hits zero. Catching up adds 35 seconds. Then ram them and let your partner shoot until their damage bar is full: it takes a lot of hits. A magazine holds 30 rounds.</span></div>
  <div><b>Saves and stages</b><span>Three save slots keep which of the 31 stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. All 25 stages are free. Pick Rookie, Normal or Pursuit difficulty in stage select, and earn up to three stars per stage: catch the suspect, finish with 30 seconds left, and drive a clean run with no crashes. Every crash damages your car; 20 crashes and it is wrecked. Music settings live in the pause menu.</span></div>
- <div><b>Ranks and unlocks</b><span>Every arrest earns Merit. Rank up from Rookie to Commissioner to unlock cars, weapons, a third weapon slot and partner gunners with their own perks. Every 5th stage is a boss chase. Try the daily bounty for double Merit, and Endless mode once you have cleared 10 stages. Photo mode is in the pause menu.</span></div>
+ <div><b>Ranks and unlocks</b><span>Every arrest earns Merit. Every car is open from the start. Rank up from Rookie to Commissioner to unlock weapons, a third weapon slot and partner gunners with their own perks. Every 5th stage is a boss chase. Try the daily bounty for double Merit, and Endless mode once you have cleared 10 stages. Photo mode is in the pause menu.</span></div>
 <div><b>Special weapons</b><span>Once the suspect is in sight, use the blue weapon button (E on a keyboard) and the small switch button (Q). Before each stage pick up to 3 of the 10 weapons and upgrades. Each one can be used once per stage and is restocked when you clear it; weapons you leave behind stay ready.</span></div>
 <div><b>Watch out</b><span>Each suspect drops one spike strip and one oil slick, and weaves through traffic. Leaving the road slows you down, poles stop you dead, and tunnel walls and bridge rails scrape your speed away.</span></div>
 </section>
@@ -202,11 +214,11 @@ const STAGES=[
  {name:'Static Heights',lay:'switch',sky:['#020208','#141436','#8a8aff'],sun:['#e8e8ff','#8a8aff'],ground:'#020208',grid:'#8a8aff',road:['#0a0a1a','#0c0c20'],edge:'#ffd23d',lane:'#e0e0ff',mtn:'#141438',mtnLine:'#b0b0ff',city:'#0a0a26',win:['#b0b0ff','#ffd23d','#ffffff'],scen:['pine','tower','pine','lamp'],curv:6,hill:50,tunnels:2,weather:'storm',
   who:'Jax Morrow',car:'Ice white hatchback',type:'hatch',hp:1.1,crime:'Cut the power to the whole city and looted the radio mast',col:'#dff4ff',tip:'Mountain switchbacks in a lightning storm.'},
  {name:'Reactor Row',lay:'esses',sky:['#020800','#0f2a04','#8aff3d'],sun:['#f4ffd0','#8aff3d'],ground:'#030800',grid:'#8aff3d',road:['#0a1206','#0c1608'],edge:'#ff3dcf',lane:'#e0ffc0',mtn:'#0c2604',mtnLine:'#b0ff7a',city:'#081a02',win:['#b0ff7a','#ff3dcf','#ffffff'],scen:['tower','tower','tower','lamp'],curv:4,hill:15,tunnels:4,
-  who:'Dr. Lyle Penn',car:'Toxic green armored truck',type:'truck',hp:1.7,crime:'Stole the reactor fuel rods from the power plant',col:'#8aff3d',tip:'Four tunnels and hard corners around the cooling towers. The truck is heavily armored.'},
+  who:'Dr. Lyle Penn',car:'Toxic green armored truck',type:'truck',hp:1.5,crime:'Stole the reactor fuel rods from the power plant',col:'#8aff3d',tip:'Four tunnels and hard corners around the cooling towers. The truck is heavily armored.'},
  {name:'Velvet Hills',lay:'rolling',sky:['#08010e','#30083e','#c03dff'],sun:['#ffe0ff','#c03dff'],ground:'#08010e',grid:'#c03dff',road:['#140620','#180826'],edge:'#3dffb0',lane:'#f0c8ff',mtn:'#2a0638',mtnLine:'#e08aff',city:'#1a0428',win:['#e08aff','#3dffb0','#ffd23d'],scen:['palm','bill','bldg','palm'],curv:4,hill:60,weather:'rain',ramps:2,
   who:'Sasha Vale',car:'Plum muscle car',type:'muscle',hp:1.3,crime:'Ran the Static crew getaway and stole their leader back',col:'#c03dff',tip:'Rolling hills in purple rain. The muscle car is tough.'},
  {name:'Orbit Ring',lay:'mixed',sky:['#000000','#05021a','#3d8bff'],sun:['#ffffff','#3d8bff'],ground:'#000008',grid:'#3d8bff',road:['#080818','#0a0a20'],edge:'#ffd23d',lane:'#ffffff',mtn:'#05021a',mtnLine:'#3d8bff',city:'#04021a',win:['#3d8bff','#ffd23d','#ffffff'],scen:[],curv:6,hill:40,skyway:true,water:'#000014',
-  who:'Null',car:'Chrome hypercar',type:'hyper',hp:1.6,crime:'The mastermind behind every job tonight, escaping on the orbital ring road',col:'#d0d8ff',tip:'The highest skyway in the city. Every kind of corner.'},
+  who:'Null',car:'Chrome hypercar',type:'hyper',hp:1.35,crime:'The mastermind behind every job tonight, escaping on the orbital ring road',col:'#d0d8ff',tip:'The highest skyway in the city. Every kind of corner.'},
  {name:'Old Town Square',lay:'plaza',sky:['#0a0408','#3a1420','#ff9a5a'],sun:['#fff0c0','#ff8a4a'],ground:'#0e0608',grid:'#ff8a4a',road:['#2a2026','#30242c'],edge:'#3dfff0',lane:'#ffe0c0',mtn:'#2a0c18',mtnLine:'#ffb08a',city:'#2a121c',win:['#ffd27a','#ffb04a','#fff0c0'],scen:['house','house','lamp','bill'],curv:4,hill:15,bridges:2,cobble:true,water:'#0a1a2a',
   who:'Fenwick Marsh',car:'Mint green sedan',type:'sedan',crime:'Lifted the crown jewels from the old town museum',col:'#5affc8',tip:'Cobbled streets through the old town, with two river bridges. The cobbles shake the car.'},
  {name:'Canal District',lay:'chicane',sky:['#02060e','#0a2236','#3dc8ff'],sun:['#e0f8ff','#3dc8ff'],ground:'#02060c',grid:'#3dc8ff',road:['#1e2430','#232a36'],edge:'#ff6ad5',lane:'#d0f0ff',mtn:'#06203a',mtnLine:'#7ad8ff',city:'#0c1a2c',win:['#ffd27a','#7ad8ff','#ffffff'],scen:['house','house','house','lamp'],curv:4,hill:10,bridges:6,cobble:true,water:'#052440',
@@ -248,7 +260,7 @@ const ARMS=[
  {id:'nitro',name:'Nitro Ram',passive:1,col:'#ffb03d',desc:'Upgrade for the whole stage: rams while turbo is on do triple damage.'}];
 const ARM=id=>ARMS.find(a=>a.id===id);
 const RANKS=[['Rookie',0],['Officer',3000],['Detective',8000],['Sergeant',15000],['Lieutenant',24000],['Captain',35000],['Commissioner',50000]];
-const CAR_RANK={v8:0,f12:0,fb8:0,w12:1,s9:2,zv:2,r8:3,t6:3,es:4,vs:5},ARM_RANK={emp:0,stinger:0,missile:0,dart:1,bars:1,block:2,shotgun:2,hook:3,heli:4,nitro:5};
+const CAR_RANK={v8:0,f12:0,fb8:0,w12:0,s9:0,zv:0,r8:0,t6:0,es:0,vs:0},ARM_RANK={emp:0,stinger:0,missile:0,dart:1,bars:1,block:2,shotgun:2,hook:3,heli:4,nitro:5};
 const PARTNERS=[{id:'jax',name:'Jax',perk:'Steady all-rounder',r:0},{id:'reyes',name:'Reyes',perk:'Reloads almost twice as fast',r:1},{id:'kowalski',name:'Kowalski',perk:'Sharpshooter: 20% more hits',r:2},{id:'tanaka',name:'Tanaka',perk:'Turbo lasts 40% longer',r:3},{id:'okafor',name:'Okafor',perk:'Carries 45 rounds, not 30',r:4}];
 const ROUTES=[{id:'std',name:'Standard route',perk:'Normal time and Merit'},{id:'fast',name:'Fast lane',perk:'10s less time, Merit x1.5'},{id:'safe',name:'Safe road',perk:'10s more time'}];
 const ACH=[['first','First Collar','Catch your first suspect'],['clean','Clean Driver','Clear a stage without crashing'],['stars','Gold Shield','Get 3 stars on a stage'],['boss','Boss Breaker','Bring down a boss suspect'],['missile','Fire and Forget','Finish a suspect with a missile'],['hook','Reeled In','Bust a suspect after hooking them'],['jumps','Airtime','Land 10 jumps'],['near','Close Shave','Make 50 near misses'],['ten','Ten Down','Catch 10 suspects'],['all','Most Wanted List','Clear all 31 stages'],['bounty','Bounty Hunter','Complete a daily bounty'],['endless','Night Shift','Catch 5 suspects in one endless run'],['brass','Top Brass','Reach Commissioner']];
@@ -265,7 +277,7 @@ function unlockAch(id){const P=getArs();P.ach=P.ach||{};if(P.ach[id])return fals
 function dailyBounty(){const sl=slots[curSlot];const open=STAGES.map((g,i)=>i).filter(i=>i===0||sl.cleared[i-1]||sl.cleared[i]);let h=0;for(const c of dayKey())h=(h*31+c.charCodeAt(0))>>>0;return{n:open[h%open.length]+1,mod:BMODS[(h>>>5)%BMODS.length]}}
 function applyMode(){const P=getArs();routeMul=1;trafMul=1;
  if(mode!=='endless'){if(P.route==='fast'){time-=10;routeMul=1.5}else if(P.route==='safe')time+=10}
- sus.boss=mode==='endless'?endCount%5===4:stage%5===0;if(sus.boss)sus.hp*=1.8;
+ sus.boss=mode==='endless'?endCount%5===4:stage%5===0;if(sus.boss){sus.hp*=1.25;time+=20}
  if(mode==='bounty'&&bountyMod){const m=bountyMod[0];if(m==='noturbo')turbos=0;else if(m==='traffic')trafMul=2;else if(m==='tough')sus.hp*=1.5;else if(m==='clock')time-=15}
  time=Math.max(40,time);
  if(pcarLocked())carIdx=0}
@@ -290,7 +302,7 @@ let wx=[],ltT=5,menuBlock=false,curSlot=-1,bgO=[0,0],skyC,farC,nearC,susScreen=n
 const DIFFS=[
  {id:'rookie',name:'Rookie',time:20,gap:.7,spd:-.03,hp:.7,traffic:3,bonus:40,mult:.75,col:'#3dffb0',tip:'More time, closer suspects, weaker cars, lighter traffic'},
  {id:'normal',name:'Normal',time:0,gap:1,spd:0,hp:1,traffic:4,bonus:35,mult:1,col:'#29e6ff',tip:'The standard chase'},
- {id:'pursuit',name:'Pursuit',time:-10,gap:1.15,spd:.025,hp:1.3,traffic:5,bonus:30,mult:1.5,col:'#ff2e88',tip:'Less time, faster and tougher suspects, heavy traffic. Score x1.5'}];
+ {id:'pursuit',name:'Pursuit',time:-5,gap:1.15,spd:.025,hp:1.15,traffic:5,bonus:40,mult:1.5,col:'#ff2e88',tip:'Less time, faster and tougher suspects, heavy traffic. Score x1.5'}];
 let diffIdx=1;try{const d=DIFFS.findIndex(x=>x.id===localStorage.getItem('ni-diff'));if(d>=0)diffIdx=d}catch(e){}
 const dif=()=>DIFFS[diffIdx];
 const GRAV=22000;let air={y:0,vy:0,air:false},nearN=0,nearPop=0,nearMsg='';
@@ -442,9 +454,12 @@ function setupStage(n){
  const lap=Math.floor((n-1)/STAGES.length);
  const D=dif();crashes=0;wrecked=false;smoke=[];susFx=[];starsNow=[false,false,false];nearN=0;nearPop=0;
  time=85+D.time-Math.min(10,lap*4);
- const start=Math.round((440+idx*20)*D.gap)*SEG;
+ // suspect pace and head start are worked out from the clock, so every stage can be caught:
+ // flat out without turbo you reach them at 50/60/68% of the time limit (Rookie/Normal/Pursuit); turbo and near misses buy the rest
+ const bs=Math.min(.88,.78+idx*.003+lap*.02+D.spd),catchT=time*[.5,.6,.68][diffIdx],kk=.05/(.03*MAXS)+.95/((1-bs)*MAXS);
+ const start=Math.max(20000,Math.round((catchT+3600/((1-bs)*MAXS))/kk/SEG)*SEG);
  sus={z:PZ+start,o:0,speed:0,target:0,wt:1,dmg:0,caught:false,arrest:false,side:1,dropT:3+Math.random()*4,used:{},type:st.type,hp:(st.hp||1)*D.hp,cw:CW*DIMS[st.type].w,
-  base:MAXS*Math.min(.92+Math.max(0,D.spd),.84+idx*.008+lap*.03+D.spd),ram:MAXS*Math.min(.96+Math.max(0,D.spd),.88+idx*.008+lap*.03+D.spd)};
+  base:MAXS*bs,ram:MAXS*Math.min(.9,bs+.03)};
  d0=start;applyMode();
  cars=[];addCar(PZ+14000,0);addCar(PZ+26000,Math.random()<.5?-1:1);addCar(PZ+38000,0);spawnCD=2;
  wx=Array.from({length:st.weather==='snow'?160:st.weather==='storm'?190:st.weather==='rain'?170:0},(_,i)=>({x:Math.random()*W*1.2,y:Math.random()*H,v:st.weather==='snow'?60+Math.random()*80:900+Math.random()*500,i}));
@@ -471,8 +486,8 @@ function advance(){
 function addCrash(){crashes++;
  if(crashes===1)banner('CLEAN RUN LOST','#ff9a3d');else if(crashes===10)banner('CAR DAMAGED','#ff9a3d');else if(crashes===15)banner('CAR BADLY DAMAGED','#ff3355');else if(crashes===18)banner('ONE MORE HIT AND YOU ARE OUT','#ff3355');
  if(crashes>=WRECK){wrecked=true;setState('wreck');banner('WRECKED','#ff3355');sfx('crash');shake=1}}
-function nearMiss(){nearN++;{const P=getArs();P.nears=(P.nears||0)+1;if(P.nears>=50)unlockAch('near')}score+=250;const k=nearN%5||5;nearPop=1.3;sfx('near');
- if(k===5){if(turbos<5){turbos++;nearMsg='TURBO +1';banner('TURBO RECHARGED','#ffd23d');sfx('turboUp')}else{nearMsg='BONUS +1000';score+=1000}}else nearMsg=`NEAR MISS  ${k}/5`}
+function nearMiss(){nearN++;{const P=getArs();P.nears=(P.nears||0)+1;if(P.nears>=50)unlockAch('near')}score+=250;const k=nearN%3||3;nearPop=1.3;sfx('near');
+ if(k===3){if(turbos<5){turbos++;nearMsg='TURBO +1';banner('TURBO RECHARGED','#ffd23d');sfx('turboUp')}else{nearMsg='BONUS +1000';score+=1000}}else nearMsg=`NEAR MISS  ${k}/3`}
 function turbo(){if(state==='chase'&&turbos>0&&turboT<=0){turbos--;turboT=partner()==='tanaka'?4.5:3.2;sfx('turbo');sfx('backfire');shake=Math.max(shake,.35);banner('TURBO','#ffd23d')}}
 function addCar(z,lane){z=wrap(z,trackLen);const type=TTYPES[Math.floor(Math.random()*TTYPES.length)],sl=type==='truck'?.22:type==='bike'?.36:.28;
  const c={z,type,cw:CW*DIMS[type].w,o:lane*.66,speed:MAXS*(sl+Math.random()*.16),col:TRAFFIC[Math.floor(Math.random()*TRAFFIC.length)],spin:0,sd:1,ph:Math.random()*6,seg:findSeg(z)};
@@ -590,12 +605,12 @@ function update(dt){
   airSim(sus,sus.z,dt);
   if(sus.arrest){sus.speed=Math.max(0,sus.speed-MAXS*.55*dt);sus.target=sus.side*1.25}
   else{
-   let tg=sus.caught?sus.ram:sus.base;if(!sus.caught&&d>d0*.9)tg=Math.min(tg,Math.max(MAXS*.3,speed*.97));if(sus.caught&&d>4500)tg=Math.min(tg,Math.max(MAXS*.45,speed*.9));if(sus.caught&&d<-150)tg=Math.max(tg,speed*1.12+MAXS*.08);if(sus.flatT>0){sus.flatT-=dt;tg=Math.min(tg,MAXS*.62)}if(sus.hookT>0){sus.hookT-=dt;tg=Math.min(tg,speed*.75)}if(sus.heliT>0){sus.heliT-=dt;tg=Math.min(tg,Math.max(MAXS*.5,speed*.92));if(sus.heliT<=0){dropSting(sus.z+700,sus.o);banner('HELICOPTER DROPS A STINGER','#c08aff')}}if(sus.empT>0){sus.empT-=dt;tg=MAXS*.28}sus.speed+=(tg-sus.speed)*dt*(sus.empT>0?3:1.2);
+   let tg=sus.caught?sus.ram:sus.base;if(!sus.caught&&d>d0*.95)tg=Math.min(tg,Math.max(MAXS*.3,speed*.97));if(sus.caught&&d>4500)tg=Math.min(tg,Math.max(MAXS*.45,speed*.9));if(sus.caught&&d<-150)tg=Math.max(tg,speed*1.12+MAXS*.08);if(sus.flatT>0){sus.flatT-=dt;tg=Math.min(tg,MAXS*.62)}if(sus.hookT>0){sus.hookT-=dt;tg=Math.min(tg,speed*.75)}if(sus.heliT>0){sus.heliT-=dt;tg=Math.min(tg,Math.max(MAXS*.5,speed*.92));if(sus.heliT<=0){dropSting(sus.z+700,sus.o);banner('HELICOPTER DROPS A STINGER','#c08aff')}}if(sus.empT>0){sus.empT-=dt;tg=MAXS*.28}sus.speed+=(tg-sus.speed)*dt*(sus.empT>0?3:1.2);
    for(const h of hazards)if(h.k==='sting'&&!h.sus){let bd=wrap(h.z-sus.z,trackLen);if(bd>trackLen/2)bd-=trackLen;if(bd<=60&&bd>-200){h.sus=true;sus.flatT=5;sus.speed*=.6;sus.dmg=Math.min(100,sus.dmg+10/sus.hp);score+=400;banner('STINGER! TYRES BURST','#ff8a3d');sfx('crash');if(sus.dmg>=100)arrest()}}
    else if(h.k==='block'&&!h.sus){let bd=wrap(h.z-sus.z,trackLen);if(bd>trackLen/2)bd-=trackLen;if(bd<1600&&bd>0)sus.target=h.gap;if(bd<=60&&bd>-200){h.sus=true;sus.speed*=.35;sus.dmg=Math.min(100,sus.dmg+9/sus.hp);score+=500;banner('SUSPECT HITS ROADBLOCK','#ff3355');sfx('crash');if(sus.dmg>=100)arrest()}}
    sus.wt-=dt;if(sus.wt<=0&&!hazards.some(h=>h.k==='block'&&!h.sus)){sus.wt=1+Math.random()*2;sus.target=(sus.caught&&Math.random()<.35)?clamp(px,-.8,.8):[-.66,0,.66][Math.floor(Math.random()*3)]}
    if(!sus.caught&&d<3600&&d>-400){sus.caught=true;time+=dif().bonus;banner(`SUSPECT IN SIGHT  +${dif().bonus}s`,'#ff2e88');sfx('beep')}
-   if(sus.boss&&!sus.enraged&&sus.dmg>=50){sus.enraged=true;sus.base*=1.12;sus.ram*=1.12;sus.speed+=MAXS*.15;sus.used={};sus.dropT=3;banner('BOSS ENRAGED!','#ff3355');buzz(200)}
+   if(sus.boss&&!sus.enraged&&sus.dmg>=50){sus.enraged=true;sus.base=Math.min(MAXS*.9,sus.base*1.05);sus.ram=Math.min(MAXS*.93,sus.ram*1.05);sus.speed+=MAXS*.08;sus.used={};sus.dropT=3;banner('BOSS ENRAGED!','#ff3355');buzz(200)}
    if(sus.caught){sus.dropT-=dt;if(sus.dropT<=0&&d>1500&&!hazards.some(h=>h.k==='spike'||h.k==='oil')){const left=['spike','oil'].filter(k=>!sus.used[k]);if(left.length){const k=left[Math.floor(Math.random()*left.length)];sus.used[k]=true;sus.dropT=Math.max(6,12-((stage-1)%5))+Math.random()*6;hazards.push({z:wrap(sus.z-80,trackLen),o:sus.o,w:k==='oil'?.7:.5,hit:false,k})}else sus.dropT=1e9}}
   }
   let tgt=sus.target;const si=findSeg(sus.z).i;
@@ -610,7 +625,7 @@ function update(dt){
    sus.lastHit='ram';sus.dmg=Math.min(100,sus.dmg+dm/sus.hp);score+=Math.round(dm*60);
    speed=sus.speed*.8;pos=wrap(sus.z-400-PZ,trackLen);
    const push=sus.o>=px?1:-1;sus.o=clamp(sus.o+push*.12,-1.1,1.1);sus.target=clamp(sus.o+push*.4,-.85,.85);
-   ramCD=.6;sus.speed=Math.min(MAXS*1.05,sus.speed+MAXS*.08);shake=.5;flash=.15;sfx('ram');
+   ramCD=.6;sus.speed=Math.min(sus.ram+MAXS*.05,sus.speed+MAXS*.06);shake=.5;flash=.15;sfx('ram');
    if(susScreen)spark(susScreen.x,susScreen.y+susScreen.h*.6,26,['#ffffff','#ffd23d',st.edge]);
    if(sus.dmg>=100)arrest();
   }
@@ -1985,7 +2000,7 @@ let carNext=0;
 function pickCar(n){carNext=n;openMenu('car')}
 function syncCarView(){const n=carNext;$('carHead').textContent=n?`Stage ${n} · ${STAGES[(n-1)%NS].name}: choose your car`:'Garage: choose your car';$('cDone').textContent=n?`Start stage ${n}`:'Done';$('cBack').hidden=!n}
 $('cDone').onclick=()=>{if(carNext)openMenu('arms');else openMenu('levels')};
-function renderArms(){const A=getArs(),n=carNext;const rk=rankOf(A.merit),cap=slotCap();$('armHead').textContent=`${mode==='endless'?'Endless':mode==='bounty'?'Daily bounty · stage '+n:'Stage '+n} · choose up to ${cap} weapons (${A.load.length} of ${cap})`;$('aGo').textContent=mode==='endless'?'Start endless run':`Start stage ${n}`;
+function renderArms(){const A=getArs(),n=carNext;const rk=rankOf(A.merit),cap=slotCap();$('armHead').textContent=`${mode==='endless'?'Endless':mode==='bounty'?'Bounty · stage '+n:'Stage '+n} · pick ${cap} weapons (${A.load.length}/${cap})`;$('aGo').textContent=mode==='endless'?'Start endless run':`Start stage ${n}`;
  $('arms').innerHTML=ARMS.map(a=>{const on=A.load.includes(a.id),cnt=a.passive?'Upgrade':`x${A.ars[a.id]} in stock`,empty=!a.passive&&!A.ars[a.id],lock=ARM_RANK[a.id]>rk;
   return `<button class="armc${on?' on':''}" data-a="${a.id}" style="--c:${a.col}" ${(empty||lock)&&!on?'disabled':''}><b>${a.name}</b><small>${a.desc}</small><i>${lock?'Unlocks at '+RANKS[ARM_RANK[a.id]][0]:empty?'Used':a.passive?cnt:'Ready'}</i><span class="pick">${on?'Selected '+(A.load.indexOf(a.id)+1):'Choose'}</span></button>`}).join('');
  $('prts').innerHTML='<span>Partner</span>'+PARTNERS.map(q=>`<button data-p="${q.id}" class="${A.partner===q.id?'on':''}" ${q.r>rk?'disabled':''}><b>${q.name}</b><small>${q.r>rk?'Unlocks at '+RANKS[q.r][0]:q.perk}</small></button>`).join('');
