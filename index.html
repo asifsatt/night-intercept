@@ -992,6 +992,66 @@ function drawMX(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math
   ctx.strokeStyle='#9fd8ffcc';ctx.lineWidth=Math.max(1,w*.004);for(const sg of[-1,1]){ctx.beginPath();let px=X(sg*.27),py=Y(.18);ctx.moveTo(px,py);for(let i=0;i<4;i++){px+=(Math.random()-.5)*w*.05;py+=h*(.04+Math.random()*.04);ctx.lineTo(px,py)}ctx.stroke()}ctx.restore()}
  k.siren(0,.86,o);
  return{gx:X(-.25)+S(.7),gy:Y(.7)}}
+// Aventador SVJ-style V12 measured from the owner's photo: drooping wing on a central pylon, hex vents, sloping wedge lamps with outward arrows, framed exhaust section
+function drawAv(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
+ const poly=(pts)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...P(p[0],p[1])):ctx.moveTo(...P(p[0],p[1])));ctx.closePath()};
+ const sym=(pts)=>pts.map(p=>[p[0],p[1]]);
+ ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.58,h*.06,0,0,7);ctx.fill();
+ k.tyre(-.52,-.36,.2);k.tyre(.36,.52,.2);
+ // body silhouette measured from the photo
+ const body=()=>poly([[-.42,.12],[.42,.12],[.47,.13],[.49,.28],[.5,.42],[.5,.62],[.475,.74],[.42,.775],[.2,.79],[-.2,.79],[-.42,.775],[-.475,.74],[-.5,.62],[-.5,.42],[-.49,.28],[-.47,.13]]);
+ body();ctx.fillStyle=k.vg(.12,.79,[B[3],B[2],B[1],B[1],B[0]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
+ ctx.save();body();ctx.clip();let g=ctx.createLinearGradient(X(-.5),0,X(.5),0);g.addColorStop(0,'#00000060');g.addColorStop(.08,'#ffffff40');g.addColorStop(.2,'#00000000');g.addColorStop(.8,'#00000000');g.addColorStop(.92,'#ffffff40');g.addColorStop(1,'#00000060');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.85),w*1.2,h*.8);ctx.restore();
+ body();k.edge(col,o);
+ // engine cover: dark glass corners, green cover, two hex slatted vents, V frame, lit pylon
+ for(const sg of[-1,1]){poly([[sg*.41,.776],[sg*.28,.786],[sg*.28,.815]]);ctx.fillStyle='#0a0c12';ctx.fill()}
+ poly([[-.29,.786],[-.285,.86],[-.25,.925],[.25,.925],[.285,.86],[.29,.786]]);ctx.fillStyle=k.vg(.786,.925,[B[2],B[1],B[0]]);ctx.fill();
+ for(const sg of[-1,1]){const hex=()=>poly([[sg*.046,.914],[sg*.245,.914],[sg*.277,.857],[sg*.262,.8],[sg*.044,.8]]);hex();ctx.fillStyle='#050608';ctx.fill();
+  ctx.save();hex();ctx.clip();ctx.fillStyle=B[1];for(let i=1;i<4;i++)ctx.fillRect(X(-.3),Y(.8+i*.0285)-h*.005,w*.6,h*.01);ctx.restore();
+  // V frame from the pylon base up to the vent's outer top; dark engine bay beneath it
+  poly([[sg*.03,.795],[sg*.044,.8],[sg*.262,.8],[sg*.03,.8]]);ctx.fillStyle='#050608';ctx.fill();
+  poly([[sg*.025,.792],[sg*.25,.915],[sg*.235,.917],[sg*.022,.806]]);ctx.fillStyle=B[0];ctx.fill();
+  ctx.save();poly([[sg*.03,.8],[sg*.262,.8],[sg*.24,.912]]);ctx.clip();ctx.fillStyle='#07080b';ctx.fillRect(X(-.3),Y(.92),w*.6,h*.13);ctx.restore()}
+ // wing: drooping blade on a central pylon, end plates braced to the body
+ for(const sg of[-1,1]){ctx.strokeStyle='#0c0d10';ctx.lineWidth=Math.max(1.5,w*.009);ctx.beginPath();ctx.moveTo(...P(sg*.445,.825));ctx.lineTo(...P(sg*.29,.792));ctx.stroke();ctx.fillStyle='#0c0d10';ctx.fillRect(X(sg*.288)-w*.006,Y(.835),w*.012,h*.05);
+  poly([[sg*.44,.82],[sg*.468,.82],[sg*.474,.94],[sg*.444,.948]]);ctx.fillStyle=k.vg(.82,.948,['#06070a','#1c1e24']);ctx.fill()}
+ poly([[-.022,.79],[.022,.79],[.013,.955],[-.013,.955]]);ctx.fillStyle=k.vg(.79,.955,['#a8e020','#e0ff60']);ctx.fill();
+ ctx.beginPath();ctx.moveTo(...P(-.465,.936));ctx.quadraticCurveTo(...P(0,1.058),...P(.465,.936));ctx.lineTo(...P(.462,.871));ctx.quadraticCurveTo(...P(0,1.015),...P(-.462,.871));ctx.closePath();ctx.fillStyle=k.vg(.871,1,['#050608','#14161c',B[2]]);ctx.fill();
+ ctx.beginPath();ctx.moveTo(...P(-.465,.936));ctx.quadraticCurveTo(...P(0,1.058),...P(.465,.936));ctx.strokeStyle=B[0];ctx.lineWidth=Math.max(1,h*.008);ctx.stroke();
+ // black band and the whole black lower section
+ poly([[-.465,.73],[-.2,.748],[.2,.748],[.465,.73],[.478,.6],[.462,.44],[.455,.2],[.42,.12],[-.42,.12],[-.455,.2],[-.462,.44],[-.478,.6]]);ctx.fillStyle=k.vg(.12,.748,['#030304','#0a0b0e','#121318']);ctx.fill();
+ // dotted high brake light, script badge
+ k.rr(-.137,.743,.137,.762,.004);ctx.fillStyle='#1a0306';ctx.fill();ctx.fillStyle=o.brake?'#ff5a4a':'#c02018';for(let i=0;i<24;i++){ctx.beginPath();ctx.arc(X(-.127+i*.011),Y(.7525),Math.max(.8,w*.0032),0,7);ctx.fill()}
+ if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(0),Y(.752),w*(o.brake?.1:.03),'#ff2a20');ctx.globalCompositeOperation='source-over'}
+ ctx.fillStyle='#c8ccd6';ctx.fillRect(X(-.055),Y(.698),w*.11,Math.max(1,h*.012));
+ // tail lights: sloping wedge lenses (pointed inner end, taller outer end) with three outward arrows and a white reverse arrow
+ const red=o.brake?'#ff5a26':'#ff3c18',core=o.brake?'#ffe0a0':'#ffa050';
+ for(const sg of[-1,1]){const Q=(u,v)=>P(sg*u,v);
+  ctx.beginPath();ctx.moveTo(...Q(.194,.696));ctx.lineTo(...Q(.209,.711));ctx.lineTo(...Q(.44,.724));ctx.quadraticCurveTo(...Q(.452,.724),...Q(.452,.7));ctx.lineTo(...Q(.448,.625));ctx.quadraticCurveTo(...Q(.446,.612),...Q(.43,.615));ctx.lineTo(...Q(.253,.657));ctx.closePath();
+  ctx.fillStyle=k.vg(.612,.724,['#140c0e','#2c2226','#3e3438']);ctx.fill();ctx.strokeStyle='#000';ctx.lineWidth=lw;ctx.stroke();
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle='#b8c0d0';ctx.lineWidth=Math.max(1,w*.006);ctx.beginPath();ctx.moveTo(...Q(.257,.703));ctx.lineTo(...Q(.274,.681));ctx.lineTo(...Q(.257,.661));ctx.stroke();
+  for(const [u,v,sc] of[[.299,.669,1],[.355,.663,1.05],[.411,.657,1.1]]){const arrow=()=>{ctx.beginPath();ctx.moveTo(...Q(u-.0137*sc,v+.05*sc));ctx.lineTo(...Q(u,v));ctx.lineTo(...Q(u-.018*sc,v-.036*sc));ctx.moveTo(...Q(u,v));ctx.lineTo(...Q(Math.min(u+.044,.442),v-.004))};
+   arrow();ctx.strokeStyle=red;ctx.lineWidth=Math.max(1.4,w*.009);ctx.stroke();arrow();ctx.strokeStyle=core;ctx.lineWidth=Math.max(.6,w*.003);ctx.stroke()}
+  ctx.lineCap='butt';ctx.lineJoin='miter';
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.355),Y(.665),w*(o.brake?.15:.06),'#ff3a10');ctx.globalCompositeOperation='source-over'}}
+ // side vents: vertical slats in the triangle above the sloping stripe
+ for(const sg of[-1,1]){ctx.save();poly([[sg*.462,.6],[sg*.235,.612],[sg*.462,.43]]);ctx.clip();ctx.fillStyle='#020203';ctx.fillRect(X(-.6),Y(.65),w*1.2,h*.25);ctx.fillStyle='#24262c';for(let i=0;i<18;i++)ctx.fillRect(X(sg*(.24+i*.0125))-w*.002,Y(.62),w*.004,h*.2);ctx.restore()}
+ // hex mesh between the pipes
+ ctx.save();poly([[-.21,.605],[.21,.605],[.2,.5],[-.2,.5]]);ctx.clip();ctx.fillStyle='#0e0f12';ctx.fillRect(X(-.3),Y(.62),w*.6,h*.14);
+ if(w>60){ctx.strokeStyle='#2c2e36';ctx.lineWidth=Math.max(.6,w*.0016);const r=w*.011;for(let row=0;row<9;row++)for(let c=0;c<24;c++){const cx=X(-.22)+c*r*1.8+(row%2)*r*.9,cy=Y(.605)+row*r*1.55;ctx.beginPath();for(let a=0;a<6;a++){const an=Math.PI/3*a+Math.PI/6;ctx.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r)}ctx.closePath();ctx.stroke()}}ctx.restore();
+ // body-coloured stripe framing the exhaust section
+ ctx.beginPath();ctx.moveTo(...P(-.462,.42));ctx.lineTo(...P(-.22,.62));ctx.lineTo(...P(.22,.62));ctx.lineTo(...P(.462,.42));ctx.lineJoin='round';ctx.strokeStyle=B[1];ctx.lineWidth=Math.max(2,h*.022);ctx.stroke();ctx.strokeStyle=B[0];ctx.lineWidth=Math.max(.6,h*.006);ctx.stroke();ctx.lineJoin='miter';
+ // twin round pipes
+ for(const sg of[-1,1]){const cx=X(sg*.155),cy=Y(.521),r=w*.031;ctx.fillStyle='#c8ccd6';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.fillStyle='#2a2c34';ctx.beginPath();ctx.arc(cx,cy,r*.84,0,7);ctx.fill();ctx.fillStyle='#020203';ctx.beginPath();ctx.arc(cx,cy,r*.62,0,7);ctx.fill()}
+ k.flames([-.155,.155],.521,o);
+ // lower bumper edge, diffuser fins, plate
+ ctx.fillStyle='#2a2c34';ctx.fillRect(X(-.455),Y(.438),w*.91,Math.max(1,h*.006));
+ ctx.fillStyle='#1c1e24';for(const u of[-.29,-.21,.21,.29])poly([[u-.005,.34],[u+.005,.34],[u+.005,.13],[u-.005,.13]]),ctx.fill();
+ for(const sg of[-1,1]){poly([[sg*.36,.34],[sg*.37,.34],[sg*.41,.14],[sg*.4,.14]]);ctx.fill()}
+ k.rr(-.14,.243,.14,.35,.008);ctx.fillStyle='#e6ecf6';ctx.fill();ctx.fillStyle='#2a5ec8';ctx.fillRect(X(-.14),Y(.35),w*.022,h*.107);ctx.fillRect(X(.118),Y(.35),w*.022,h*.107);ctx.fillStyle='#2a3048';ctx.fillRect(X(-.09),Y(.305),w*.18,Math.max(1,h*.025));
+ k.siren(0,1.0,o);
+ return{gx:X(-.25)+S(.82),gy:Y(.82)}}
 /* ---------- player cars (rear views). Shapes are drawn in units of car width (u: -.5..+.5) and height (v: 0 ground .. 1 roof). ---------- */
 const PCARS=[
  {id:'v8',name:'Interceptor V8',desc:'Dark grey 80s front-engined V8 grand tourer. Planted and balanced, and hits hardest when ramming.',body:['#6e727e','#33363d','#1c1e23','#08090b'],wm:1.13,hm:.55,top:1,acc:1,grip:1,ram:1.15,ord:4,lope:.2,bright:1,draw:draw928},
@@ -1002,7 +1062,8 @@ const PCARS=[
  {id:'zv',name:'Viola V12',desc:'Purple mid-engined V12 with four pipes in a chrome ring and twin round lamps. Howling top end and the highest top speed, stiff steering.',body:['#d8b0ff','#9a5aee','#5e26b0','#2a0c5a'],wm:1.18,hm:.5,top:1.07,acc:1.04,grip:1.02,ram:1,ord:6,lope:.05,bright:1.5,draw:drawZon},
  {id:'r8',name:'Rosso V8',desc:'Racing-red 90s mid-engined V8 with four ring tail lamps and a shrieking flat-plane crank. Light and nimble, with the best grip in the garage.',body:['#ff7a5a','#e0180e','#9a0a06','#420404'],wm:1.15,hm:.5,top:1.02,acc:1.06,grip:1.1,ram:.95,ord:4,lope:.03,bright:1.6,draw:drawF355},
  {id:'t6',name:'Turbo Six',desc:'White 80s twin-turbo all-wheel-drive supercar with a hoop wing. Punchy turbo surge and sure-footed grip in every corner.',body:['#ffffff','#e2e4ea','#a8acb8','#4a4e5a'],wm:1.13,hm:.5,top:1.03,acc:1.08,grip:1.08,ram:1.02,ord:6,lope:.08,bright:1.1,draw:draw959},
- {id:'es',name:'Ion S',desc:'White electric concept hypercar with blade tail lights and a floating deck. Instant acceleration, a near-silent whine and electric-blue boost.',body:['#ffffff','#eceef3','#b4b8c4','#565a66'],wm:1,hm:.56,top:1.06,acc:1.15,grip:1.05,ram:.92,ord:14,lope:0,bright:2.2,draw:drawMX}
+ {id:'es',name:'Ion S',desc:'White electric concept hypercar with blade tail lights and a floating deck. Instant acceleration, a near-silent whine and electric-blue boost.',body:['#ffffff','#eceef3','#b4b8c4','#565a66'],wm:1,hm:.56,top:1.06,acc:1.15,grip:1.05,ram:.92,ord:14,lope:0,bright:2.2,draw:drawMX},
+ {id:'vs',name:'Verde Strike',desc:'Acid-green V12 with a towering wing, arrow tail lamps and twin high pipes. Huge top end and downforce grip, a little heavy off the line.',body:['#d4ff6a','#86dc1c','#4e9e0e','#1e4806'],wm:1.17,hm:.56,top:1.07,acc:1.05,grip:1.09,ram:1.02,ord:6,lope:.04,bright:1.7,draw:drawAv}
 ];
 let carIdx=0;try{carIdx=clamp(PCARS.findIndex(c=>c.id===localStorage.getItem('ni-car')),0,PCARS.length-1)}catch(e){}
 const pcar=()=>PCARS[carIdx];
