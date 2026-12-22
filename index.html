@@ -891,6 +891,107 @@ function drawF355(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  k.flames([-.33,-.25,.25,.33],.14,o);
  k.siren(0,.9,o);
  return{gx:X(-.3)+S(.75),gy:Y(.75)}}
+// 959-style turbo AWD: rounded roof, hoop wing hip to hip, full-width light band, bumper intakes
+function draw959(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
+ ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.07,0,0,7);ctx.fill();
+ k.tyre(-.5,-.31,.26);k.tyre(.31,.5,.26);
+ // mirrors
+ for(const sg of[-1,1]){k.rr(sg<0?-.49:.41,.7,sg<0?-.41:.49,.78,.02);ctx.fillStyle=k.vg(.7,.78,[B[2],B[0]]);ctx.fill();ctx.fillStyle=B[3];ctx.fillRect(X(sg<0?-.41:.37),Y(.72),w*.04,h*.02)}
+ // rounded roof and sloping rear window
+ const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.42,.58));ctx.bezierCurveTo(...P(-.4,.8),...P(-.3,.98),...P(0,.99));ctx.bezierCurveTo(...P(.3,.98),...P(.4,.8),...P(.42,.58));ctx.closePath()};
+ cab();ctx.fillStyle=k.vg(.58,.99,[B[3],B[2],B[1],B[0]]);ctx.fill();
+ {const g=ctx.createLinearGradient(X(-.42),0,X(.42),0);g.addColorStop(0,'#00000060');g.addColorStop(.3,'#00000000');g.addColorStop(.7,'#00000000');g.addColorStop(1,'#00000060');ctx.fillStyle=g;cab();ctx.fill()}
+ const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.32,.66));ctx.bezierCurveTo(...P(-.3,.82),...P(-.22,.93),...P(0,.935));ctx.bezierCurveTo(...P(.22,.93),...P(.3,.82),...P(.32,.66));ctx.closePath()};
+ win();ctx.fillStyle=k.vg(.66,.935,['#0a0c14','#1c2234','#3a4866']);ctx.fill();
+ ctx.fillStyle='#06070c';for(const u of[-.12,.12]){ctx.beginPath();ctx.ellipse(X(u),Y(.75),w*.05,h*.06,0,0,7);ctx.fill()}
+ k.shine([[-.3,.68],[-.1,.93],[.1,.93],[.3,.68]]);
+ // body: wide rounded hips, 80s bumper
+ const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.4,.1));ctx.lineTo(...P(.4,.1));ctx.quadraticCurveTo(...P(.49,.11),...P(.5,.22));ctx.bezierCurveTo(...P(.53,.38),...P(.53,.52),...P(.48,.6));ctx.quadraticCurveTo(...P(.44,.64),...P(.36,.62));
+  ctx.lineTo(...P(-.36,.62));ctx.quadraticCurveTo(...P(-.44,.64),...P(-.48,.6));ctx.bezierCurveTo(...P(-.53,.52),...P(-.53,.38),...P(-.5,.22));ctx.quadraticCurveTo(...P(-.49,.11),...P(-.4,.1));ctx.closePath()};
+ body();ctx.fillStyle=k.vg(.1,.64,[B[3],B[2],B[1],B[0],B[1]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
+ ctx.save();body();ctx.clip();
+ let g=ctx.createLinearGradient(X(-.53),0,X(.53),0);g.addColorStop(0,'#00000070');g.addColorStop(.15,'#00000000');g.addColorStop(.85,'#00000000');g.addColorStop(1,'#00000070');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
+ g=ctx.createLinearGradient(0,Y(.62),0,Y(.1));g.addColorStop(0,'#ffffff00');g.addColorStop(.1,'#ffffff50');g.addColorStop(.22,'#ffffff00');g.addColorStop(1,'#00000040');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
+ // dark corner intakes in the bumper
+ for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.33,.3));ctx.lineTo(...P(sg*.5,.3));ctx.lineTo(...P(sg*.5,.14));ctx.quadraticCurveTo(...P(sg*.37,.14),...P(sg*.33,.2));ctx.closePath();ctx.fillStyle='#0a0a10';ctx.fill();
+  ctx.fillStyle='#24262e';for(let i=1;i<4;i++)ctx.fillRect(X(sg<0?-.5:.34),Y(.14+i*.04),w*.16,Math.max(1,h*.006))}
+ ctx.restore();body();k.edge(col,o);
+ // engine grille under the hoop wing
+ k.rr(-.3,.555,.3,.625,.01);ctx.fillStyle='#0a0a10';ctx.fill();ctx.fillStyle='#2a2c36';for(let i=0;i<4;i++)ctx.fillRect(X(-.28),Y(.565+i*.015),w*.56,Math.max(1,h*.005));
+ // hoop wing: rises off each hip and spans the engine lid
+ const wing=()=>{ctx.beginPath();ctx.moveTo(...P(-.47,.55));ctx.bezierCurveTo(...P(-.45,.63),...P(-.42,.67),...P(-.34,.675));ctx.lineTo(...P(.34,.675));ctx.bezierCurveTo(...P(.42,.67),...P(.45,.63),...P(.47,.55));
+  ctx.lineTo(...P(.42,.55));ctx.bezierCurveTo(...P(.41,.6),...P(.39,.635),...P(.32,.635));ctx.lineTo(...P(-.32,.635));ctx.bezierCurveTo(...P(-.39,.635),...P(-.41,.6),...P(-.42,.55));ctx.closePath()};
+ wing();ctx.fillStyle=k.vg(.55,.675,[B[2],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#00000040';ctx.lineWidth=lw;ctx.stroke();
+ // full-width light band: red outer lamps with amber, darker red reflector across the middle with lettering
+ const red=o.brake?'#ff3a50':'#c8141e';
+ k.rr(-.49,.38,.49,.48,.015);ctx.fillStyle='#120406';ctx.fill();
+ k.rr(-.27,.39,.27,.47,.008);ctx.fillStyle=o.brake?'#a01828':'#5a0a10';ctx.fill();
+ ctx.fillStyle='#1a0204';ctx.fillRect(X(-.11),Y(.438),w*.22,Math.max(1,h*.012));
+ for(const sg of[-1,1]){const a=sg<0?-.48:.28,bb=sg<0?-.28:.48;k.rr(a,.39,bb,.47,.01);ctx.fillStyle=red;ctx.fill();
+  k.rr(sg<0?-.34:.28,.39,sg<0?-.28:.34,.43,.006);ctx.fillStyle=o.brake?'#ffb040':'#d07010';ctx.fill();
+  k.rr(sg<0?-.34:.28,.43,sg<0?-.28:.34,.47,.006);ctx.fillStyle='#e8e8ee';ctx.fill();
+  ctx.fillStyle='#00000030';for(let i=1;i<4;i++)ctx.fillRect(X(a),Y(.39+i*.02),w*(bb-a),Math.max(.6,h*.003));
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.41),Y(.43),w*(o.brake?.16:.06),'#ff2050');ctx.globalCompositeOperation='source-over'}}
+ // plate, black lower valance, twin pipes
+ k.plate(0,.24,.33);
+ ctx.beginPath();ctx.moveTo(...P(-.33,.17));ctx.lineTo(...P(.33,.17));ctx.lineTo(...P(.31,.1));ctx.lineTo(...P(-.31,.1));ctx.closePath();ctx.fillStyle='#14141a';ctx.fill();
+ for(const u of[-.22,-.15])k.pipe(u,.13,.026);
+ k.flames([-.22,-.15],.13,o);
+ k.siren(0,1.02,o);
+ return{gx:X(-.3)+S(.8),gy:Y(.8)}}
+// Mission S-style electric concept from the owner's photos: airbox with hoop, C-shaped gaps, blade lights, barrel-shaped legs; electric boost glow instead of flames
+function drawMX(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
+ ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.62,h*.07,0,0,7);ctx.fill();
+ k.tyre(-.55,-.35,.3);k.tyre(.35,.55,.3);
+ // black recess between the rear legs
+ k.rr(-.45,.07,.45,.36,.02);ctx.fillStyle=k.vg(.05,.36,['#030304','#0a0b0f','#14161c']);ctx.fill();
+ // top airbox: white buttresses, black block with twin scoops and a centre spine, white hoop over it
+ for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.4,.627));ctx.bezierCurveTo(...P(sg*.3,.634),...P(sg*.245,.678),...P(sg*.235,.807));ctx.lineTo(...P(sg*.18,.822));ctx.lineTo(...P(sg*.18,.62));ctx.closePath();ctx.fillStyle=k.vg(.62,.822,[B[2],B[1],B[0]]);ctx.fill()}
+ k.rr(-.22,.62,.22,.836,.02);ctx.fillStyle=k.vg(.62,.836,['#050507','#121318','#1c1e26']);ctx.fill();
+ for(const sg of[-1,1]){const a=sg<0?-.2:.055,bb=sg<0?-.055:.2;k.rr(a,.678,bb,.793,.025);ctx.fillStyle=k.vg(.678,.793,['#2a2c34','#08090c','#000']);ctx.fill();k.rr(a,.678,bb,.793,.025);ctx.strokeStyle='#3a3c46';ctx.lineWidth=lw;ctx.stroke()}
+ k.rr(-.04,.663,.04,.807,.01);ctx.fillStyle=k.vg(.663,.807,['#0c0d12','#22242c']);ctx.fill();
+ k.rr(-.17,.825,.17,.861,.025);ctx.fillStyle=k.vg(.825,.865,[B[2],B[0],'#ffffff']);ctx.fill();
+ // main body: broad shoulders flowing down into separate legs, rounded centre tail
+ const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.555,.12));ctx.bezierCurveTo(...P(-.578,.24),...P(-.56,.48),...P(-.515,.625));ctx.quadraticCurveTo(...P(-.5,.648),...P(-.45,.648));ctx.lineTo(...P(-.36,.64));ctx.quadraticCurveTo(...P(-.3,.6),...P(-.2,.6));
+  ctx.lineTo(...P(.2,.6));ctx.quadraticCurveTo(...P(.3,.6),...P(.36,.64));ctx.lineTo(...P(.45,.648));ctx.quadraticCurveTo(...P(.5,.648),...P(.515,.625));ctx.bezierCurveTo(...P(.56,.48),...P(.578,.24),...P(.555,.12));
+  ctx.quadraticCurveTo(...P(.5,.1),...P(.445,.12));ctx.bezierCurveTo(...P(.44,.22),...P(.42,.3),...P(.33,.34));ctx.quadraticCurveTo(...P(0,.37),...P(-.33,.34));ctx.bezierCurveTo(...P(-.42,.3),...P(-.44,.22),...P(-.445,.12));ctx.quadraticCurveTo(...P(-.5,.1),...P(-.555,.12));ctx.closePath()};
+ body();ctx.fillStyle=k.vg(.08,.65,[B[3],B[2],B[1],B[0],B[0]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
+ ctx.save();body();ctx.clip();
+ let g=ctx.createLinearGradient(X(-.56),0,X(.56),0);g.addColorStop(0,'#00000060');g.addColorStop(.1,'#ffffff40');g.addColorStop(.2,'#00000020');g.addColorStop(.32,'#00000000');g.addColorStop(.68,'#00000000');g.addColorStop(.8,'#00000020');g.addColorStop(.9,'#ffffff40');g.addColorStop(1,'#00000060');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
+ // soft shading under the bulbous centre
+ g=ctx.createLinearGradient(0,Y(.45),0,Y(.34));g.addColorStop(0,'#00000000');g.addColorStop(1,'#00000055');ctx.fillStyle=g;ctx.fillRect(X(-.36),Y(.45),w*.72,h*.12);
+ {const rg=ctx.createRadialGradient(X(0),Y(.44),w*.02,X(0),Y(.44),w*.34);rg.addColorStop(0,'#ffffff90');rg.addColorStop(1,'#ffffff00');ctx.fillStyle=rg;ctx.fillRect(X(-.36),Y(.56),w*.72,h*.22)}
+ ctx.restore();body();k.edge(col,o);
+ // centre deck blade
+ k.pth([[-.2,.585],[.2,.585],[.2,.565],[-.2,.565]]);ctx.fillStyle='#08090c';ctx.fill();
+ const red=o.brake?'#ff4a5a':'#e01a24';
+ for(const sg of[-1,1]){const Q=(u,v)=>P(sg*u,v);
+  // C-shaped black gap: a slot under the shoulder running out from the deck blade, turning down beside the leg to the lower recess
+  ctx.beginPath();ctx.moveTo(...Q(.19,.587));ctx.quadraticCurveTo(...Q(.38,.6),...Q(.435,.588));ctx.quadraticCurveTo(...Q(.468,.58),...Q(.468,.5));ctx.lineTo(...Q(.462,.37));ctx.quadraticCurveTo(...Q(.458,.3),...Q(.41,.295));
+  ctx.lineTo(...Q(.34,.33));ctx.quadraticCurveTo(...Q(.415,.34),...Q(.42,.45));ctx.lineTo(...Q(.42,.5));ctx.quadraticCurveTo(...Q(.42,.548),...Q(.37,.552));ctx.quadraticCurveTo(...Q(.28,.556),...Q(.19,.565));ctx.closePath();
+  ctx.fillStyle=k.vg(.33,.6,['#000','#060608','#111216']);ctx.fill();
+  // white lip highlight along the underside of the shoulder above the slot
+  ctx.beginPath();ctx.moveTo(...Q(.2,.59));ctx.quadraticCurveTo(...Q(.38,.603),...Q(.435,.591));ctx.strokeStyle='#ffffff70';ctx.lineWidth=Math.max(1,w*.003);ctx.stroke();
+  // thin red blade just under the slot, dipping slightly toward the outside and tapering into the gap
+  ctx.beginPath();ctx.moveTo(...Q(.235,.536));ctx.lineTo(...Q(.41,.522));ctx.lineTo(...Q(.425,.517));ctx.lineTo(...Q(.41,.513));ctx.lineTo(...Q(.235,.526));ctx.quadraticCurveTo(...Q(.228,.531),...Q(.235,.536));ctx.closePath();ctx.fillStyle=red;ctx.fill();
+  ctx.beginPath();ctx.moveTo(...Q(.245,.532));ctx.lineTo(...Q(.405,.519));ctx.strokeStyle=o.brake?'#fff0f0':'#ffb0a8';ctx.lineWidth=Math.max(.6,h*.004);ctx.stroke();
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.33),Y(.526),w*(o.brake?.15:.06),'#ff2a40');ctx.globalCompositeOperation='source-over'}
+  // panel seams: across the outer shoulder level with the light tip, and where the shoulder meets the deck
+  ctx.strokeStyle='#00000060';ctx.lineWidth=Math.max(.8,w*.0025);ctx.beginPath();ctx.moveTo(...Q(.47,.52));ctx.lineTo(...Q(.545,.512));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(...Q(.395,.646));ctx.quadraticCurveTo(...Q(.4,.62),...Q(.41,.6));ctx.stroke();
+  // struts in the slot
+  ctx.fillStyle='#0a0b10';ctx.fillRect(X(sg*.33)-w*.006,Y(.6),w*.012,h*.045)}
+ // spaced lettering across the centre
+ ctx.fillStyle='#4a4e5a';for(let i=0;i<7;i++)ctx.fillRect(X(-.105+i*.032),Y(.505),w*.018,Math.max(1,h*.012));
+ // lower: plate and two stacked ring outlets each side
+ k.rr(-.14,.13,.14,.25,.01);ctx.fillStyle='#16181e';ctx.fill();k.rr(-.14,.13,.14,.25,.01);ctx.strokeStyle='#2c2e36';ctx.lineWidth=lw;ctx.stroke();
+ ctx.strokeStyle='#e8e8ee';ctx.lineWidth=Math.max(1,w*.003);ctx.beginPath();ctx.moveTo(X(-.08),Y(.185));ctx.bezierCurveTo(X(-.04),Y(.21),X(.02),Y(.16),X(.08),Y(.19));ctx.stroke();
+ for(const sg of[-1,1])for(const v of[.295,.18]){const cx=X(sg*.27),cy=Y(v),r=w*.027;ctx.fillStyle='#030304';ctx.beginPath();ctx.ellipse(cx,cy,r,r*1.05,0,0,7);ctx.fill();ctx.strokeStyle='#6a6e7a';ctx.lineWidth=Math.max(1,w*.003);ctx.stroke()}
+ // electric boost: blue-white glow and sparks from the ring outlets
+ if(o.flame){ctx.save();ctx.globalCompositeOperation='lighter';const pw=o.flame>1?1.6:1;for(const sg of[-1,1])for(const v of[.295,.18]){const cx=X(sg*.27),cy=Y(v);glowDot(cx,cy,w*.09*pw,'#2a8cff');glowDot(cx,cy,w*.03*pw,'#e8f6ff')}
+  ctx.strokeStyle='#9fd8ffcc';ctx.lineWidth=Math.max(1,w*.004);for(const sg of[-1,1]){ctx.beginPath();let px=X(sg*.27),py=Y(.18);ctx.moveTo(px,py);for(let i=0;i<4;i++){px+=(Math.random()-.5)*w*.05;py+=h*(.04+Math.random()*.04);ctx.lineTo(px,py)}ctx.stroke()}ctx.restore()}
+ k.siren(0,.86,o);
+ return{gx:X(-.25)+S(.7),gy:Y(.7)}}
 /* ---------- player cars (rear views). Shapes are drawn in units of car width (u: -.5..+.5) and height (v: 0 ground .. 1 roof). ---------- */
 const PCARS=[
  {id:'v8',name:'Interceptor V8',desc:'Dark grey 80s front-engined V8 grand tourer. Planted and balanced, and hits hardest when ramming.',body:['#6e727e','#33363d','#1c1e23','#08090b'],wm:1.13,hm:.55,top:1,acc:1,grip:1,ram:1.15,ord:4,lope:.2,bright:1,draw:draw928},
@@ -899,7 +1000,9 @@ const PCARS=[
  {id:'w12',name:'Wedge V12',desc:'White mid-engined V12 wedge with shoulder vents and a big rear wing. Screaming engine, sharp handling.',body:['#ffffff','#e6e8f0','#b4b8c8','#585c70'],wm:1.18,hm:.55,top:1.03,acc:1.07,grip:1.04,ram:.95,ord:6,lope:.06,bright:1.3,draw:drawW12},
  {id:'s9',name:'Volt Spyder',desc:'Liquid-metal silver hybrid hypercar with top-exit pipes and a long wing. Fastest off the line and grips hard, but light when ramming.',body:['#eef1f5','#b8bdc6','#7c818c','#30343c'],wm:1.16,hm:.5,top:1.05,acc:1.13,grip:1.07,ram:.9,ord:8,lope:.04,bright:1.4,draw:drawS918},
  {id:'zv',name:'Viola V12',desc:'Purple mid-engined V12 with four pipes in a chrome ring and twin round lamps. Howling top end and the highest top speed, stiff steering.',body:['#d8b0ff','#9a5aee','#5e26b0','#2a0c5a'],wm:1.18,hm:.5,top:1.07,acc:1.04,grip:1.02,ram:1,ord:6,lope:.05,bright:1.5,draw:drawZon},
- {id:'r8',name:'Rosso V8',desc:'Racing-red 90s mid-engined V8 with four ring tail lamps and a shrieking flat-plane crank. Light and nimble, with the best grip in the garage.',body:['#ff7a5a','#e0180e','#9a0a06','#420404'],wm:1.15,hm:.5,top:1.02,acc:1.06,grip:1.1,ram:.95,ord:4,lope:.03,bright:1.6,draw:drawF355}
+ {id:'r8',name:'Rosso V8',desc:'Racing-red 90s mid-engined V8 with four ring tail lamps and a shrieking flat-plane crank. Light and nimble, with the best grip in the garage.',body:['#ff7a5a','#e0180e','#9a0a06','#420404'],wm:1.15,hm:.5,top:1.02,acc:1.06,grip:1.1,ram:.95,ord:4,lope:.03,bright:1.6,draw:drawF355},
+ {id:'t6',name:'Turbo Six',desc:'White 80s twin-turbo all-wheel-drive supercar with a hoop wing. Punchy turbo surge and sure-footed grip in every corner.',body:['#ffffff','#e2e4ea','#a8acb8','#4a4e5a'],wm:1.13,hm:.5,top:1.03,acc:1.08,grip:1.08,ram:1.02,ord:6,lope:.08,bright:1.1,draw:draw959},
+ {id:'es',name:'Ion S',desc:'White electric concept hypercar with blade tail lights and a floating deck. Instant acceleration, a near-silent whine and electric-blue boost.',body:['#ffffff','#eceef3','#b4b8c4','#565a66'],wm:1,hm:.56,top:1.06,acc:1.15,grip:1.05,ram:.92,ord:14,lope:0,bright:2.2,draw:drawMX}
 ];
 let carIdx=0;try{carIdx=clamp(PCARS.findIndex(c=>c.id===localStorage.getItem('ni-car')),0,PCARS.length-1)}catch(e){}
 const pcar=()=>PCARS[carIdx];
