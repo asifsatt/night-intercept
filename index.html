@@ -1253,7 +1253,7 @@ function carKit(x,y,w,h,sh){
     if(w>60&&Math.random()<.35*pw)parts.push({x:ex+(Math.random()-.5)*fw*2,y:ey+fl*.3,vx:(Math.random()-.5)*160,vy:120+Math.random()*220,life:.25+Math.random()*.3,c:Math.random()<.5?'#ffd23d':'#ff8a3d'})}
    ctx.restore()},
   siren=(u,v,o)=>{const rx=X(u)+S(v),ry=Y(v),on=o.bar===0;ctx.fillStyle='#1a1a20';ctx.fillRect(rx-w*.04,ry,w*.08,h*.03);ctx.fillStyle=on?'#ff3048':'#7a1420';ctx.beginPath();ctx.ellipse(rx,ry,w*.032,h*.08,0,Math.PI,0);ctx.fill();ctx.fillStyle='#ffffff88';ctx.fillRect(rx-w*.012,ry-h*.06,w*.008,h*.035);if(on){ctx.globalCompositeOperation='lighter';glowDot(rx,ry-h*.03,w*.24,'#ff2244');ctx.globalCompositeOperation='source-over'}},
-  edge=(col,o)=>{ctx.strokeStyle=col;ctx.globalAlpha=.55;ctx.lineWidth=Math.max(1.2,w*.007);ctx.stroke();ctx.globalAlpha=1},
+  edge=(col,o)=>{ctx.strokeStyle='#000000';ctx.globalAlpha=.35;ctx.lineWidth=Math.max(1.2,w*.007);ctx.stroke();ctx.globalAlpha=1},
   plate=(u,v0,v1)=>{rr(u-.085,v0,u+.085,v1,.008);ctx.fillStyle='#e9e6f2';ctx.fill();ctx.fillStyle='#6d7084';ctx.fillRect(X(u-.06),Y((v0+v1)/2)-h*.008,w*.12,Math.max(1,h*.016))},
   shine=(pts)=>{ctx.save();pth(pts);ctx.clip();ctx.globalAlpha=.14;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(X(-.2)+S(1),Y(1.05));ctx.lineTo(X(-.08)+S(1),Y(1.05));ctx.lineTo(X(-.22)+S(.5),Y(.5));ctx.lineTo(X(-.34)+S(.5),Y(.5));ctx.fill();ctx.restore()};
  return{X,Y,S,pth,rr,vg,tyre,shadow,lamp,pipe,flames,siren,edge,plate,shine};
@@ -1556,7 +1556,7 @@ function render(){
    else if(e.k==='h'){const q=at(s,e.h.z,e.h.o),w=e.h.w*ROADW*q.p,hh=90*q.p;withClip(s.clip,q.y-hh,q.y,()=>{ctx.fillStyle='#ff2244';ctx.beginPath();const nn=8;for(let i=0;i<nn;i++){const sx=q.x-w/2+i*w/nn;ctx.moveTo(sx,q.y);ctx.lineTo(sx+w/nn/2,q.y-hh);ctx.lineTo(sx+w/nn,q.y)}ctx.fill();ctx.fillRect(q.x-w/2,q.y-hh*.25,w,hh*.25);if(w>20){ctx.globalCompositeOperation='lighter';glowDot(q.x,q.y-hh*.4,w*.55,'#ff2244');ctx.globalCompositeOperation='source-over'}})}
    else if(e.k==='s'){const q=at(s,e.s.z,e.s.o);ctx.globalCompositeOperation='lighter';glowDot(q.x,q.y-220*q.p,Math.max(4,260*q.p),'#3dffb0');ctx.globalCompositeOperation='source-over'}
    else{const sh=CAR_H*q0(s).p*DIMS[sus.type].h,q=at(s,sus.z,sus.o);q.y-=Math.max(0,(sus.y||0)-roadYAt(sus.z))*q.p*H/W;const top=q.y-sh;
-    withClip(s.clip,top,q.y,()=>drawCar(q.x,q.y,q.p,st.col,{glow:14,brake:sus.arrest||brakeOf(sus,18),type:sus.type,dmg:sus.dmg}));
+    withClip(s.clip,top,q.y,()=>drawCar(q.x,q.y,q.p,st.col,{glow:0,brake:sus.arrest||brakeOf(sus,18),type:sus.type,dmg:sus.dmg}));
     susScreen={x:q.x,y:top,h:sh};
     if(!sus.arrest&&top<s.clip){const bob=Math.sin(totalT*6)*4,ty=top-14+bob;ctx.fillStyle='#ff2e88';ctx.beginPath();ctx.moveTo(q.x-9,ty-14);ctx.lineTo(q.x+9,ty-14);ctx.lineTo(q.x,ty);ctx.fill();
      ctx.font='700 13px "Chakra Petch",sans-serif';ctx.textAlign='center';ctx.fillText(st.who.toUpperCase(),q.x,ty-20)}}
@@ -1578,7 +1578,7 @@ function render(){
  if(sus&&sus.empT>0&&susScreen&&Math.random()<.5)spark(susScreen.x+(Math.random()-.5)*susScreen.h*1.4,susScreen.y+susScreen.h*Math.random(),2,['#3dd8ff','#ffffff']);
  if(brakeV>0){const cw=CAR_W*W/2/CAMH;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=brakeV*.9;
   for(const sg of[-1,1]){ctx.save();ctx.translate(W/2+sg*cw*.36,H-14);ctx.scale(1,.4);glowDot(0,0,cw*.55,'#ff2050');glowDot(0,0,cw*.25,'#ff6a8a');ctx.restore()}ctx.restore()}
- const pc=drawGT(W/2,H-4+bounce,W/2/CAMH,'#29e6ff',{dmg:crashes,glow:10,steer:steerVis,brake:brakeV>.2,bar:lights?Math.floor(totalT*7)%2:-1,flame:turboT>0?(turboT>2.85?2:1):0});drawGunner(pc,gunUp);drawTracers();
+ const pc=drawGT(W/2,H-4+bounce,W/2/CAMH,'#29e6ff',{dmg:crashes,glow:0,steer:steerVis,brake:brakeV>.2,bar:lights?Math.floor(totalT*7)%2:-1,flame:turboT>0?(turboT>2.85?2:1):0});drawGunner(pc,gunUp);drawTracers();
  if(turboT>0){ctx.globalAlpha=.5;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,r1=200+Math.random()*120,r2=r1+80+Math.random()*120;ctx.moveTo(W/2+Math.cos(a)*r1*1.6,H/2+Math.sin(a)*r1);ctx.lineTo(W/2+Math.cos(a)*r2*1.6,H/2+Math.sin(a)*r2)}ctx.stroke();ctx.globalAlpha=1}
  for(const p of smoke){const a=p.life/p.max;if(p.fire){ctx.globalCompositeOperation='lighter';glowDot(p.x,p.y+20,p.r*1.2*a,'#ff6a1a');ctx.globalCompositeOperation='source-over'}ctx.fillStyle=`rgba(${p.c},${(a*.34).toFixed(3)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
  for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,3)}ctx.globalAlpha=1;
@@ -1722,7 +1722,7 @@ function overlays(){
   [['Suspect',st.who],['Vehicle',st.car],['Wanted for',st.crime]].forEach(([k,v])=>{txt(k,W/2-300,y,14,'#cdb8f5','left',undefined,0,500);y=wrapText(v,W/2-190,y,280,20,16,'#fff')+4});
   txt(dif().name.toUpperCase(),W/2+300,H/2-108,15,dif().col,'right');
   txt(`★ Catch them   ★ ${STAR_TIME}s left on the clock   ★ No crashes`,W/2-300,H/2+100,15,'#ffd23d','left',undefined,0,600);
-  drawCar(W/2+200,H/2+40,.17*(st.type==='truck'?.75:1),st.col,{glow:14,type:st.type});
+  drawCar(W/2+200,H/2+40,.17*(st.type==='truck'?.75:1),st.col,{glow:0,type:st.type});
   txt(st.tip,W/2-300,H/2+130,14,st.edge,'left',undefined,0,500);
   if(blink)txt(`${tap} to roll`,W/2,H/2+190,20,'#fff');
  }else if(state==='count'){
@@ -1991,7 +1991,7 @@ try{localStorage.removeItem('ni-full');localStorage.removeItem('ni-dev')}catch(e
 function carPreview(i,cw,ch){const c=document.createElement('canvas');c.width=cw;c.height=ch;const old=ctx,ci=carIdx;ctx=c.getContext('2d');carIdx=i;
  const g=ctx.createLinearGradient(0,0,0,ch);g.addColorStop(0,'#1a0636');g.addColorStop(1,'#05010c');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
  ctx.strokeStyle='#ff2e8866';ctx.lineWidth=1;for(let k=1;k<6;k++){ctx.beginPath();ctx.moveTo(0,ch*.62+k*k*3);ctx.lineTo(cw,ch*.62+k*k*3);ctx.stroke()}
- try{drawGT(cw/2,ch*.93,cw*.78/(CAR_W*PCARS[i].wm),'#29e6ff',{glow:8,bar:0})}finally{ctx=old;carIdx=ci}return c.toDataURL()}
+ try{drawGT(cw/2,ch*.93,cw*.78/(CAR_W*PCARS[i].wm),'#29e6ff',{glow:0,bar:0})}finally{ctx=old;carIdx=ci}return c.toDataURL()}
 const statBar=(label,v)=>`<span class="stat"><i>${label}</i><em><s style="width:${Math.round(clamp((v-.85)/.3,0,1)*100)}%"></s></em></span>`;
 function renderCars(){if(!carOpen(carIdx))carIdx=0;$('cars').innerHTML=PCARS.map((c,i)=>`<button class="carc${i===carIdx?' on':''}" data-c="${i}" ${carOpen(i)?'':'disabled'}><img alt="" src="${carPreview(i,320,190)}"><b>${c.name}</b><small>${c.desc}</small>${statBar('Top speed',c.top)}${statBar('Acceleration',c.acc)}${statBar('Grip',c.grip)}${statBar('Ram power',c.ram)}<span class="pick">${!carOpen(i)?'Unlocks at '+RANKS[CAR_RANK[c.id]][0]:i===carIdx?'Selected':'Choose'}</span></button>`).join('')}
 $('cars').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b||b.disabled)return;carIdx=+b.dataset.c;try{localStorage.setItem('ni-car',pcar().id)}catch(e){}renderCars()});
