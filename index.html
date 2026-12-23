@@ -688,14 +688,14 @@ function project(p,cx,cy,cz){p.camera.x=-cx;p.camera.y=p.world.y-cy;p.camera.z=p
 function poly(a,b,c,d,e,f,g,h,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.lineTo(e,f);ctx.lineTo(g,h);ctx.closePath();ctx.fill()}
 function drawSeg(s){
  const a=s.p1.screen,b=s.p2.screen,fs=st.fogStart||.55,fade=s.fog<fs?1:Math.max(0,1-(s.fog-fs)/(1-fs));
- if(s.bridge){ctx.fillStyle=st.water||'#031a33';ctx.fillRect(0,b.y,W,a.y-b.y+1);
+ if(s.bridge){ctx.fillStyle=st.water||'#031a33';ctx.fillRect(0,b.y,W,a.y-b.y);
   const hv=hash(s.i*13+5);if(hv%3===0){ctx.globalAlpha=.35*fade;ctx.fillStyle=st.skyway?'#ffffff':st.edge;for(let k=0;k<3;k++){const h2=hash(hv+k);ctx.fillRect(h2%W,a.y-1,st.skyway?2:20+h2%70,st.skyway?2:1)}ctx.globalAlpha=1}
  }else if(s.town){
- ctx.fillStyle=st.ground;ctx.fillRect(0,b.y,W,a.y-b.y+1);
+ ctx.fillStyle=st.ground;ctx.fillRect(0,b.y,W,a.y-b.y);
  ctx.globalAlpha=fade;const k1=1.45;poly(a.x-a.w*k1,a.y,a.x+a.w*k1,a.y,b.x+b.w*k1,b.y,b.x-b.w*k1,b.y,s.i%2?'#3a3040':'#33293a');
  ctx.globalAlpha=1;
  }else{
- ctx.fillStyle=st.ground;ctx.fillRect(0,b.y,W,a.y-b.y+1);
+ ctx.fillStyle=st.ground;ctx.fillRect(0,b.y,W,a.y-b.y);
  ctx.globalAlpha=fade*.75;
  if(s.i%4===0){ctx.fillStyle=st.grid;ctx.fillRect(0,a.y-1,W,Math.max(1,Math.min(3,a.w/300)))}
  ctx.strokeStyle=st.grid;ctx.lineWidth=1;ctx.beginPath();for(const k of GRIDK){ctx.moveTo(a.x+a.w*k,a.y);ctx.lineTo(b.x+b.w*k,b.y)}ctx.stroke();
