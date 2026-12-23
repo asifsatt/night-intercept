@@ -110,6 +110,42 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
 .menu h2{margin:.1em 0 .3em}
 .menu .carc img{height:13cqh;object-fit:contain}.menu .carc small{display:none}.menu .carc .stat{font-size:.62em}
 .menu .armc small{-webkit-line-clamp:2}#armSub{margin:.1em 0 .3em;font-size:.8em}
+
+/* loadout: four swipeable rows, five cards in view */
+#vArms{width:100%}
+#vArms .lo{display:grid;gap:.15em;width:100%;max-width:1180px;margin:.1em auto .35em}
+#vArms .loRow{display:grid;grid-template-columns:4.4em minmax(0,1fr);align-items:center;gap:.45em}
+#vArms .loRow[hidden]{display:none}
+#vArms .loL{font:400 .74em/1.15 Audiowide,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:right;display:grid;gap:.25em}
+#vArms .loL small{font:700 .85em/1 sans-serif;letter-spacing:0;color:#3dffb0;text-transform:none}
+#vArms .loS{display:flex;gap:.5em;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;padding:.25em .15em;margin:0;max-height:none;grid-template-columns:none}
+#vArms .loS::-webkit-scrollbar{display:none}
+#vArms .loS.lsR{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+#vArms .loS.lsL{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%);mask-image:linear-gradient(90deg,transparent,#000 6%)}
+#vArms .loS.lsL.lsR{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent)}
+#vArms .loS>button{flex:1 0 calc((100% - 2em)/5);max-width:none;min-width:0;width:auto;margin:0;scroll-snap-align:start;position:relative;display:grid;align-content:start;text-align:left!important;gap:.12em;padding:.38em .5em!important;transition:transform .15s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+#vArms .loS>button:active:not([disabled]){transform:scale(.96)}
+#vArms .loS>button[disabled]{opacity:.4}
+#vArms .loS>button.on{transform:translateY(-1px)}
+#vArms .loTick{position:absolute;top:.3em;right:.35em;min-width:1.35em;height:1.35em;border-radius:1em;display:grid;place-items:center;background:#3dffb0;color:#05010c;font:800 .7em/1 sans-serif;box-shadow:0 0 10px #3dffb0aa}
+#vArms .armc .loTick{background:var(--c);box-shadow:0 0 10px var(--c)}
+#vArms .carc img{height:8cqh;width:100%;object-fit:contain;border-radius:4px}
+#vArms .carc b{font-size:.62em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vArms .carc small.lk{display:block;font-size:.62em;color:#cdb8f5}
+#vArms .loMini{display:grid;grid-template-columns:repeat(4,1fr);gap:.25em;height:1.4em;align-items:end}
+#vArms .loMini em{position:relative;height:100%;display:flex;align-items:flex-end;background:#ffffff12;border-radius:2px;overflow:hidden}
+#vArms .loMini s{display:block;width:100%;background:linear-gradient(0deg,#29e6ff,#ff2e88);border-radius:2px}
+#vArms .loMini i{position:absolute;inset:auto 0 .05em;text-align:center;font:700 .5em/1 sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 2px #000}
+#vArms .armc b{font-size:.78em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:1.2em}
+#vArms .armc small{font-size:.6em;-webkit-line-clamp:2}
+#vArms .armc i{font-size:.62em}
+#vArms .loC b{font:400 .78em/1.15 Audiowide,sans-serif;color:#fff;padding-right:1.2em}
+#vArms .loC i{font-style:normal;font-weight:700;font-size:.64em;color:#ffd23d;line-height:1.15}
+#vArms .loC small{font-size:.6em;color:#cdb8f5;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vArms .loC.on{border-color:#3dffb0!important;box-shadow:0 0 14px #3dffb066;background:linear-gradient(160deg,#3dffb026,#0b0418 85%)!important}
+#vArms #armSub{display:none}
+#vArms h2{margin:0 0 .15em;font-size:1.25em!important}
+#vArms .row{margin-top:.15em}#vArms .row button{padding-top:.35em;padding-bottom:.35em}
 </style>
 </head>
 <body>
@@ -131,7 +167,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
   <div id="menu" class="menu" hidden>
    <div id="vSlots" class="view"><h2 id="slotHead">Choose a save</h2><div id="slots" class="slots"></div><p class="note" id="slotNote">Saves stay in this browser on this device.</p></div>
    <div id="vLevels" class="view" hidden><h2 id="lvTitle">Choose a stage</h2><p class="note" id="lvStars"></p><div id="lvModes" class="row modes"></div><div id="levels" class="levels"></div><div class="row"><button id="lvBack">Back to saves</button><button id="lvDiff">Difficulty: Normal</button><button id="lvCar">Garage</button><button id="lvMusic">Music</button></div></div>
-   <div id="vArms" class="view" hidden><h2 id="armHead">Choose up to 3 weapons</h2><p id="armSub" class="small">Each weapon works once per stage. Clear the stage to restock it; weapons you leave behind stay ready.</p><div id="arms" class="cars arms"></div><div id="prts" class="row prt"></div><div id="rts" class="row prt"></div><div class="row"><button id="aBack">Back to garage</button><button id="aGo">Start stage</button></div></div>
+   <div id="vArms" class="view" hidden><h2 id="armHead">Choose up to 3 weapons</h2><p id="armSub" class="small">Each weapon works once per stage. Clear the stage to restock it; weapons you leave behind stay ready.</p><div class="lo"><div class="loRow"><div class="loL">Car<small id="loCarN"></small></div><div id="loCars" class="loS"></div></div><div class="loRow"><div class="loL">Weapons<small id="loArmN"></small></div><div id="arms" class="loS"></div></div><div class="loRow"><div class="loL">Partner</div><div id="prts" class="loS"></div></div><div class="loRow" id="rtRow"><div class="loL">Route</div><div id="rts" class="loS"></div></div></div><div class="row"><button id="aBack">Back to stages</button><button id="aGo">Start stage</button></div></div>
    <div id="vCar" class="view" hidden><h2 id="carHead">Garage: choose your car</h2><div id="cars" class="cars"></div><div class="row"><button id="cBack" hidden>Back to stages</button><button id="cDone">Done</button></div></div>
    <div id="vPause" class="view" hidden><h2>Paused</h2><div class="col"><button id="pResume">Resume</button><button id="pRestart">Restart stage</button><button id="pPhoto">Photo mode: save a picture</button><button id="pLevels">Stage select</button><button id="pAuto">Auto accelerate: on</button><button id="pMusic">Music</button></div></div>
    <div id="vTrophy" class="view" hidden><h2 id="trHead">Trophy room</h2><div id="trophy" class="trophy"></div><div class="row"><button id="trBack">Back to stages</button></div></div>
@@ -261,8 +297,8 @@ const ARMS=[
 const ARM=id=>ARMS.find(a=>a.id===id);
 const RANKS=[['Rookie',0],['Officer',3000],['Detective',8000],['Sergeant',15000],['Lieutenant',24000],['Captain',35000],['Commissioner',50000]];
 const CAR_RANK={v8:0,f12:0,fb8:0,w12:0,s9:0,zv:0,r8:0,t6:0,es:0,vs:0},ARM_RANK={emp:0,stinger:0,missile:0,dart:1,bars:1,block:2,shotgun:2,hook:3,heli:4,nitro:5};
-const PARTNERS=[{id:'jax',name:'Jax',perk:'Steady all-rounder',r:0},{id:'reyes',name:'Reyes',perk:'Reloads almost twice as fast',r:1},{id:'kowalski',name:'Kowalski',perk:'Sharpshooter: 20% more hits',r:2},{id:'tanaka',name:'Tanaka',perk:'Turbo lasts 40% longer',r:3},{id:'okafor',name:'Okafor',perk:'Carries 45 rounds, not 30',r:4}];
-const ROUTES=[{id:'std',name:'Standard route',perk:'Normal time and Merit'},{id:'fast',name:'Fast lane',perk:'10s less time, Merit x1.5'},{id:'safe',name:'Safe road',perk:'10s more time'}];
+const PARTNERS=[{id:'jax',name:'Jax',perk:'Steady all-rounder',desc:'Balanced aim, reload and turbo. A safe pick for any stage.',r:0},{id:'reyes',name:'Reyes',perk:'Reloads almost twice as fast',desc:'Reloads in 1.45s instead of 2.6s, so less waiting between bursts.',r:1},{id:'kowalski',name:'Kowalski',perk:'Sharpshooter: 20% more hits',desc:'More shots land on the suspect, so takedowns come faster.',r:2},{id:'tanaka',name:'Tanaka',perk:'Turbo lasts 40% longer',desc:'Each turbo runs 4.5s instead of 3.2s. Best for turbo catch-ups.',r:3},{id:'okafor',name:'Okafor',perk:'Carries 45 rounds, not 30',desc:'Longer bursts before every reload: 45 rounds a magazine.',r:4}];
+const ROUTES=[{id:'std',name:'Standard route',perk:'Normal time and Merit',desc:'The usual clock and the usual Merit reward.'},{id:'fast',name:'Fast lane',perk:'10s less time, Merit x1.5',desc:'Ten seconds less on the clock, but you earn half as much Merit again.'},{id:'safe',name:'Safe road',perk:'10s more time',desc:'Ten extra seconds on the clock. Merit stays normal.'}];
 const ACH=[['first','First Collar','Catch your first suspect'],['clean','Clean Driver','Clear a stage without crashing'],['stars','Gold Shield','Get 3 stars on a stage'],['boss','Boss Breaker','Bring down a boss suspect'],['missile','Fire and Forget','Finish a suspect with a missile'],['hook','Reeled In','Bust a suspect after hooking them'],['jumps','Airtime','Land 10 jumps'],['near','Close Shave','Make 50 near misses'],['ten','Ten Down','Catch 10 suspects'],['all','Most Wanted List','Clear all 31 stages'],['bounty','Bounty Hunter','Complete a daily bounty'],['endless','Night Shift','Catch 5 suspects in one endless run'],['brass','Top Brass','Reach Commissioner']];
 const BMODS=[['noturbo','No turbo'],['traffic','Rush-hour traffic'],['tough','Armoured suspect'],['clock','15 seconds less']];
 let mode='story',bountyMod=null,endCount=0,routeMul=1,trafMul=1,lastReward=null,noHud=false;
@@ -2035,7 +2071,7 @@ function openMenu(v){if(menu.hidden)menuAt=performance.now();screenEl.classList.
  if(v==='slots')renderSlots();if(v==='levels')renderLevels();if(v==='music')syncMusicUI();if(v==='car'){renderCars();syncCarView()}if(v==='arms')renderArms();if(v==='trophy')renderTrophy();if(v==='over'&&mode==='endless'){const P=getArs();P.endBest=Math.max(P.endBest||0,endCount);saveSlots()}if(v==='over'){$('oRetry').textContent=mode==='endless'?'New endless run':`Retry stage ${stage}`;$('overHead').textContent=mode==='endless'?`Endless run over: ${endCount} caught`:wrecked?`Car wrecked after ${WRECK} crashes`:'Suspect escaped'}
  const f=views[v].querySelector('button:not([disabled])');if(f&&!touchMode)f.focus({preventScroll:true})}
 function closeMenu(){menu.hidden=true;menuView=null;screenEl.classList.remove('menuopen')}
-function menuBack(){if(menuView==='pause')resume();else if(menuView==='music')openMenu(musicBack);else if(menuView==='levels')openMenu('slots');else if(menuView==='arms')openMenu('car');else if(menuView==='trophy')openMenu('levels');else if(menuView==='car'){carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')}else if(menuView==='slots')closeMenu()}
+function menuBack(){if(menuView==='pause')resume();else if(menuView==='music')openMenu(musicBack);else if(menuView==='levels')openMenu('slots');else if(menuView==='arms'){carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')}else if(menuView==='trophy')openMenu('levels');else if(menuView==='car'){carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')}else if(menuView==='slots')closeMenu()}
 const NS=STAGES.length;let slots=[null,null,null];
 try{const v=JSON.parse(localStorage.getItem('ni-slots')||'null');if(Array.isArray(v))slots=[0,1,2].map(i=>v[i]&&Array.isArray(v[i].cleared)?v[i]:null);slots.forEach(sl=>{if(sl&&sl.cleared.length===25&&NS===31){const f=sl.cleared[24];sl.cleared[24]=false;for(const k of['stars','best','diff'])if(sl[k]&&sl[k][25]!==undefined){sl[k][31]=sl[k][25];delete sl[k][25]}while(sl.cleared.length<31)sl.cleared.push(false);sl.cleared[30]=f}if(sl)while(sl.cleared.length<NS)sl.cleared.push(false)})}catch(e){}
 function saveSlots(){try{localStorage.setItem('ni-slots',JSON.stringify(slots))}catch(e){}}
@@ -2072,18 +2108,29 @@ function renderCars(){if(!carOpen(carIdx))carIdx=0;$('cars').innerHTML=PCARS.map
 $('cars').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b||b.disabled)return;carIdx=+b.dataset.c;try{localStorage.setItem('ni-car',pcar().id)}catch(e){}renderCars()});
 // every stage starts with a car choice
 let carNext=0;
-function pickCar(n){carNext=n;openMenu('car')}
+function pickCar(n){carNext=n;loFresh=true;openMenu('arms')}
 function syncCarView(){const n=carNext;$('carHead').textContent=n?`Stage ${n} · ${STAGES[(n-1)%NS].name}: choose your car`:'Garage: choose your car';$('cDone').textContent=n?`Start stage ${n}`:'Done';$('cBack').hidden=!n}
 $('cDone').onclick=()=>{if(carNext)openMenu('arms');else openMenu('levels')};
-function renderArms(){const A=getArs(),n=carNext;const rk=rankOf(A.merit),cap=slotCap();$('armHead').textContent=`${mode==='endless'?'Endless':mode==='bounty'?'Bounty · stage '+n:'Stage '+n} · pick ${cap} weapons (${A.load.length}/${cap})`;$('aGo').textContent=mode==='endless'?'Start endless run':`Start stage ${n}`;
+let loFresh=false;const loPrev={};
+function loPrevImg(i){return loPrev[i]||(loPrev[i]=carPreview(i,240,130))}
+const loMini=c=>`<span class="loMini">${[['SPD',c.top],['ACC',c.acc],['GRP',c.grip],['RAM',c.ram]].map(([k,v])=>`<em title="${k}"><s style="height:${Math.round(18+clamp((v-.85)/.3,0,1)*82)}%"></s><i>${k}</i></em>`).join('')}</span>`;
+function loKeep(fn){const ids=['loCars','arms','prts','rts'],sc={};ids.forEach(id=>{const e=$(id);if(e)sc[id]=e.scrollLeft});fn();
+ ids.forEach(id=>{const e=$(id);if(!e)return;if(loFresh){const on=e.querySelector('.on');e.scrollLeft=on?Math.max(0,on.offsetLeft-e.offsetLeft-e.clientWidth*.4):0}else e.scrollLeft=sc[id]||0;loEdge(e)});loFresh=false}
+function loEdge(e){const m=e.scrollWidth-e.clientWidth;e.classList.toggle('lsL',e.scrollLeft>4);e.classList.toggle('lsR',e.scrollLeft<m-4)}
+function renderArms(){loKeep(renderArms0)}
+function renderArms0(){const A=getArs(),n=carNext;const rk=rankOf(A.merit),cap=slotCap();$('armHead').textContent=`${mode==='endless'?'Endless':mode==='bounty'?'Bounty · stage '+n:'Stage '+n} · Loadout`;$('aGo').textContent=mode==='endless'?'Start endless run':`Start stage ${n}`;
+ if(!carOpen(carIdx))carIdx=0;$('loCars').innerHTML=PCARS.map((c,i)=>`<button class="carc${i===carIdx?' on':''}" data-c="${i}" ${carOpen(i)?'':'disabled'}><img alt="" src="${loPrevImg(i)}"><b>${c.name}</b>${carOpen(i)?loMini(c):`<small class="lk">Unlocks at ${RANKS[CAR_RANK[c.id]][0]}</small>`}${i===carIdx?'<span class="loTick">✓</span>':''}</button>`).join('');$('loCarN').textContent=PCARS.length+' ›';$('loArmN').textContent=`${A.load.length}/${cap} ›`;
  $('arms').innerHTML=ARMS.map(a=>{const on=A.load.includes(a.id),cnt=a.passive?'Upgrade':`x${A.ars[a.id]} in stock`,empty=!a.passive&&!A.ars[a.id],lock=ARM_RANK[a.id]>rk;
-  return `<button class="armc${on?' on':''}" data-a="${a.id}" style="--c:${a.col}" ${(empty||lock)&&!on?'disabled':''}><b>${a.name}</b><small>${a.desc}</small><i>${lock?'Unlocks at '+RANKS[ARM_RANK[a.id]][0]:empty?'Used':a.passive?cnt:'Ready'}</i><span class="pick">${on?'Selected '+(A.load.indexOf(a.id)+1):'Choose'}</span></button>`}).join('');
- $('prts').innerHTML='<span>Partner</span>'+PARTNERS.map(q=>`<button data-p="${q.id}" class="${A.partner===q.id?'on':''}" ${q.r>rk?'disabled':''}><b>${q.name}</b><small>${q.r>rk?'Unlocks at '+RANKS[q.r][0]:q.perk}</small></button>`).join('');
- $('rts').innerHTML=mode==='endless'?'':'<span>Route</span>'+ROUTES.map(q=>`<button data-r="${q.id}" class="${(A.route||'std')===q.id?'on':''}"><b>${q.name}</b><small>${q.perk}</small></button>`).join('')}
+  return `<button class="armc${on?' on':''}" data-a="${a.id}" style="--c:${a.col}" ${(empty||lock)&&!on?'disabled':''}><b>${a.name}</b><small>${a.desc}</small><i>${lock?'Unlocks at '+RANKS[ARM_RANK[a.id]][0]:empty?'Used':a.passive?cnt:'Ready'}</i>${on?`<span class="loTick">${A.load.indexOf(a.id)+1}</span>`:''}</button>`}).join('');
+ $('prts').innerHTML=PARTNERS.map(q=>`<button data-p="${q.id}" class="loC${A.partner===q.id?' on':''}" ${q.r>rk?'disabled':''}><b>${q.name}</b><i>${q.r>rk?'Unlocks at '+RANKS[q.r][0]:q.perk}</i><small>${q.desc}</small>${A.partner===q.id?'<span class="loTick">✓</span>':''}</button>`).join('');
+ $('rtRow').hidden=mode==='endless';$('rts').innerHTML=mode==='endless'?'':ROUTES.map(q=>`<button data-r="${q.id}" class="loC${(A.route||'std')===q.id?' on':''}"><b>${q.name}</b><i>${q.perk}</i><small>${q.desc}</small>${(A.route||'std')===q.id?'<span class="loTick">✓</span>':''}</button>`).join('')}
+$('loCars').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b||b.disabled)return;carIdx=+b.dataset.c;try{localStorage.setItem('ni-car',pcar().id)}catch(e){}sfx('beep');renderArms()});
+['loCars','arms','prts','rts'].forEach(id=>{const e=$(id);e.addEventListener('scroll',()=>loEdge(e),{passive:true});
+ e.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&e.scrollWidth>e.clientWidth){e.scrollBy({left:ev.deltaY,behavior:'smooth'});ev.preventDefault()}},{passive:false})});
 $('arms').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;const A=getArs(),id=b.dataset.a,i=A.load.indexOf(id);
- if(i>=0)A.load.splice(i,1);else if(A.load.length<slotCap())A.load.push(id);else{$('armSub').textContent=`You already have ${slotCap()}. Tap a selected weapon to remove it first.`;return}
+ if(i>=0)A.load.splice(i,1);else if(A.load.length<slotCap())A.load.push(id);else{$('armSub').textContent=`You already have ${slotCap()}. Tap a selected weapon to remove it first.`;const L=$('loArmN');L.textContent='Full · tap a numbered one to swap';L.style.color='#ffd23d';sfx('beep');clearTimeout(L._t);L._t=setTimeout(()=>{L.style.color='';renderArms()},1800);return}
  $('armSub').textContent='Each weapon works once per stage. Clear the stage to restock it; weapons you leave behind stay ready.';saveSlots();renderArms()});
-$('aBack').onclick=()=>openMenu('car');
+$('aBack').onclick=()=>{carNext=0;openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')};
 $('prts').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;getArs().partner=b.dataset.p;saveSlots();renderArms()});
 $('rts').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;getArs().route=b.dataset.r;saveSlots();renderArms()});
 $('aGo').onclick=()=>{const n=carNext;carNext=0;closeMenu();setupStage(n)};
