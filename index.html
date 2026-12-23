@@ -473,8 +473,9 @@ function setupStage(n){
 function radioLine(){const c=String(st.car||'vehicle').toLowerCase(),an=/^[aeiou]/.test(c)?'an':'a';return `Unit 7, suspect is in ${an} ${c}. Chase them down and bring them in.`}
 function radioCall(){try{if(!ac||muted)return;const t=ac.currentTime;noise(.32,.35,1900,t);tone(1250,.07,'square',.12,undefined,t+.02);
   const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(radioLine().replace('Unit 7','Unit seven'));
-  const vs=ss.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=vs.find(v=>/Daniel|Alex|Fred|Google UK English Male|Aaron|Arthur|Rishi/i.test(v.name))||vs.find(v=>/en-(US|GB)/i.test(v.lang))||vs[0]||null;
-  u.rate=1.08;u.pitch=.82;u.volume=1;u.onend=()=>{if(ac&&!muted){const t2=ac.currentTime;tone(1250,.06,'square',.1,undefined,t2);noise(.22,.28,1900,t2+.05)}};setTimeout(()=>{if(state==='brief'||state==='count')ss.speak(u)},380)}catch(e){}}
+  const vs=ss.getVoices(),us=vs.filter(v=>/^en[-_]US/i.test(v.lang));u.lang='en-US';u.voice=us.find(v=>/Samantha|Ava|Allison|Susan|Zoe|Nicky|Evan?a|Joelle|Jenny|Aria|Zira|Google US English|Female/i.test(v.name)&&!/Male\b/i.test(v.name))||us.find(v=>!/Alex|Fred|Aaron|Tom|Evan\b|Nathan|Guy|David|Mark|Male/i.test(v.name))||us[0]||null;
+  u.rate=1.05;u.pitch=1.05;u.volume=1;u.onend=()=>{if(ac&&!muted){const t2=ac.currentTime;tone(1250,.06,'square',.1,undefined,t2);noise(.22,.28,1900,t2+.05)}};setTimeout(()=>{if(state==='brief'||state==='count')ss.speak(u)},380)}catch(e){}}
+try{window.speechSynthesis&&speechSynthesis.getVoices();window.speechSynthesis&&speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>speechSynthesis.getVoices())}catch(e){}
 function radioStop(){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
 function setState(s){if(s==='brief')radioCall();else if(s!=='count'&&s!=='chase')radioStop();{const bw=document.getElementById('bw');if(bw){const v=s==='chase'||s==='count'?'':'hidden';bw.style.visibility=v;document.getElementById('bs').style.visibility=v}}state=s;stateT=0}
 function roadYAt(z){const s=findSeg(z),t=pctOf(z);return lerp(s.p1.world.y,s.p2.world.y,t)}
@@ -2105,7 +2106,7 @@ function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;frameDt=dt;
 function boot(d){d=d||{};if(d.best>best)best=d.best;if(Number.isInteger(d.slot)&&d.slot>=0&&d.slot<3&&slots[d.slot])curSlot=d.slot;
  setupStage(1);setState('title');requestAnimationFrame(t=>{last=t;frame(t)})}
 window.claude?.hot?.snapshot?.(()=>({best:Math.floor(best),slot:curSlot}));
-if('serviceWorker' in navigator&&!location.hostname.endsWith('claude.ai')&&location.protocol==='https:')try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+if('serviceWorker' in navigator&&!location.hostname.endsWith('claude.ai')&&location.protocol==='https:')try{const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded&&(state==='title'||!document.hasFocus()||menu&&!menu.hidden)){reloaded=true;location.reload()}})}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
