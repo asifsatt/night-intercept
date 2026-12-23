@@ -1508,8 +1508,8 @@ function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  const wing=()=>poly([[-.49,.782],[.49,.782],[.5,.77],[.485,.73],[-.485,.73],[-.5,.77]]);
  wing();ctx.fillStyle=k.vg(.73,.782,['#ffffff',B[0],B[1],B[2]]);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=lw;ctx.stroke();
  ctx.strokeStyle='#ffffffcc';ctx.lineWidth=Math.max(1,h*.007);k.pth([[-.48,.776],[.48,.776]],false);ctx.stroke();
- // small horizontal tabs on the wing ends
- for(const sg of[-1,1]){poly([[.488,.784],[.545,.784],[.548,.776],[.545,.768],[.488,.768]],sg);ctx.fillStyle=k.vg(.768,.784,['#ffffff',B[0],B[2]]);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=lw;ctx.stroke()}
+ // small vertical endplates on the wing ends
+ for(const sg of[-1,1]){poly([[.488,.715],[.512,.715],[.512,.805],[.488,.8]],sg);ctx.fillStyle=k.vg(.715,.805,['#ffffff',B[0],B[2]]);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=lw;ctx.stroke()}
  ctx.strokeStyle='#00000030';ctx.lineWidth=Math.max(1,h*.01);k.pth([[-.47,.738],[.47,.738]],false);ctx.stroke();
  k.siren(.14,.84,o);
  return{gx:X(-.32)+S(.8),gy:Y(.8)};
