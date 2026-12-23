@@ -534,7 +534,7 @@ function fireW(){if(state!=='chase'||!wList.length)return;const id=wList[wpn],w=
  else if(id==='dart'){if(sus.tracked){banner('ALREADY TRACKED',w.col);return}if(need(4500,-300,'DART OUT OF RANGE'))return;sus.tracked=true;banner('TRACKER DART ON',w.col);sfx('gun')}
  else if(id==='heli'){if(sus.heliT>0){banner('HELICOPTER ALREADY UP',w.col);return}sus.heliT=8;heliX=W/2;banner('AIR SUPPORT INBOUND',w.col);sfx('beep')}
  else if(id==='hook'){if(d>1100||d<-100||Math.abs(px-sus.o)>.7){banner('GET CLOSER TO HOOK',w.col);return}sus.hookT=3;sus.hooked=true;sus.dmg=Math.min(100,sus.dmg+4/sus.hp);banner('HOOKED!',w.col);sfx('ram')}
- wAmmo[wpn]--;if(sus.dmg>=100)arrest();syncW()}
+ wAmmo[wpn]--;if(!wAmmo[wpn]){for(let k=1;k<wList.length;k++){const n=(wpn+k)%wList.length;if(wAmmo[n]>0){wpn=n;setTimeout(()=>{if(state==='chase'&&wList[wpn]===wList[n])banner('NEXT: '+ARM(wList[n]).short,ARM(wList[n]).col)},1300);break}}}if(sus.dmg>=100)arrest();syncW()}
 function susD(){let d=wrap(sus.z-(pos+PZ),trackLen);if(d>trackLen/2)d-=trackLen;return d}
 function spark(x,y,n,cols){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*700,vy:-100-Math.random()*400,life:.4+Math.random()*.5,c:cols[i%cols.length]})}
 
