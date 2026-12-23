@@ -1771,10 +1771,23 @@ function overlays(){
   txt('AIR UNIT 2 · '+(mode==='endless'?'ENDLESS':'STAGE '+stage),vx+vw-8,vy+vh-8,11,'#ffffffcc','right',undefined,0,700);
   ctx.restore();ctx.strokeStyle=st.edge;ctx.lineWidth=2;ctx.strokeRect(vx,vy,vw,vh);
   // radio caption with a live level meter
-  {const line=radioLine(),n=Math.max(0,Math.floor((T-.45)*24)),ry=vy+vh+22,talk=T>.45&&n<line.length+8;
-   for(let k=0;k<12;k++){const h=talk?4+Math.abs(Math.sin(T*17+k*1.7)*Math.cos(T*7+k))*16:3;ctx.fillStyle=k<8?'#3dffb0':k<11?'#ffd23d':'#ff3355';ctx.fillRect(vx+k*7,ry+6-h/2,4,h)}
-   txt('RADIO',vx+92,ry+11,12,'#3dffb0','left',undefined,0,800);
-   wrapText('"'+line.slice(0,n)+(n<line.length?'':'"'),vx,ry+34,vw,18,15,'#ffffff')}
+  {const line=radioLine(),n=Math.max(0,Math.floor((T-.45)*24)),ry=vy+vh+22;let talk=T>.45&&n<line.length+8;try{if(window.speechSynthesis&&speechSynthesis.speaking&&T>.3)talk=true}catch(e){}
+   // handheld police radio: the light flashes and the speaker glows while dispatch talks
+   {const on=talk&&Math.floor(T*8)%2===0;ctx.save();ctx.translate(vx+22,ry+40);ctx.scale(1.3,1.3);const hx=0,hy=0;
+    if(talk){const gl=ctx.createRadialGradient(hx,hy-6,4,hx,hy-6,42);gl.addColorStop(0,on?'#ff3b4fcc':'#3d8bffaa');gl.addColorStop(1,'#00000000');ctx.fillStyle=gl;ctx.fillRect(hx-44,hy-50,88,90)}
+    ctx.fillStyle='#2a2d34';ctx.fillRect(hx+5,hy-50,4,18);ctx.fillStyle='#16181d';ctx.fillRect(hx+4,hy-52,6,4);
+    ctx.fillStyle='#343944';ctx.beginPath();ctx.moveTo(hx-14,hy-30);ctx.lineTo(hx+14,hy-30);ctx.lineTo(hx+16,hy-26);ctx.lineTo(hx+16,hy+30);ctx.lineTo(hx+12,hy+34);ctx.lineTo(hx-12,hy+34);ctx.lineTo(hx-16,hy+30);ctx.lineTo(hx-16,hy-26);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=talk?(on?'#ff6b7c':'#7aa2ff'):'#6a7080';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.fillStyle='#0b0c10';ctx.fillRect(hx-11,hy-22,22,26);ctx.fillStyle=talk?'#5a6070':'#383c46';for(let k=0;k<6;k++)ctx.fillRect(hx-9,hy-19+k*4,18,1.6);
+    ctx.fillStyle=talk?(Math.floor(T*5)%2?'#9fffd8':'#3dffb0'):'#1f5a45';ctx.fillRect(hx-10,hy+8,20,8);
+    ctx.fillStyle='#2e323b';ctx.fillRect(hx-6,hy+20,5,5);ctx.fillRect(hx+1,hy+20,5,5);
+    ctx.fillStyle=talk?(on?'#ff2e4a':'#3d6bff'):'#4a1018';ctx.beginPath();ctx.arc(hx-8,hy-36,4,0,7);ctx.fill();
+    if(on){ctx.globalAlpha=.6;ctx.fillStyle='#ff6070';ctx.beginPath();ctx.arc(hx-8,hy-36,7,0,7);ctx.fill();ctx.globalAlpha=1}
+    if(talk){ctx.strokeStyle='#ffffffaa';ctx.lineWidth=1.5;for(let k=1;k<=2;k++){const a2=(T*3+k*.5)%1;ctx.globalAlpha=1-a2;ctx.beginPath();ctx.arc(hx+14,hy-10,5+k*4+a2*3,-.7,.7);ctx.stroke()}ctx.globalAlpha=1}ctx.restore()}
+   const cx2=vx+66;
+   for(let k=0;k<12;k++){const h=talk?4+Math.abs(Math.sin(T*17+k*1.7)*Math.cos(T*7+k))*16:3;ctx.fillStyle=k<8?'#3dffb0':k<11?'#ffd23d':'#ff3355';ctx.fillRect(cx2+k*7,ry+6-h/2,4,h)}
+   txt(talk?'DISPATCH · TRANSMITTING':'RADIO',cx2+92,ry+11,12,talk?'#ff5a6e':'#3dffb0','left',undefined,0,800);
+   wrapText('"'+line.slice(0,n)+(n<line.length?'':'"'),cx2,ry+34,vw-66,18,15,'#ffffff')}
   // case file
   const rx=PX+384,rw2=PW-384-18;
   txt(dif().name.toUpperCase(),PX+PW-18,PY+30,15,dif().col,'right');
