@@ -224,7 +224,7 @@ const STAGES=[
  {name:'Ultraviolet City',lay:'boulevard',sky:['#030010','#1d0650','#8a3dff'],sun:['#ffd1ff','#a14dff'],ground:'#05000f',grid:'#9a5cff',road:['#0c0420','#100628'],edge:'#3dffb0',lane:'#d7b8ff',mtn:'#1a0640',mtnLine:'#c18cff',city:'#0e0328',win:['#3dffb0','#c18cff','#ffd1ff'],scen:['bldg','bldg','bldg','lamp','bill'],curv:6,hill:25,tunnels:3,
   who:'Dex Okoro',car:'Amber muscle car',type:'muscle',crime:'Hit and run outside the Paradise arcade',col:'#ffb020',tip:'Tight downtown corners and three underpasses.'},
  {name:'Frostline',lay:'switch',sky:['#00040d','#062048','#6fe3ff'],sun:['#ffffff','#6fe3ff'],ground:'#010611',grid:'#7fe8ff',road:['#06101f','#081426'],edge:'#ff5ad9',lane:'#ffffff',mtn:'#0a2244',mtnLine:'#bff4ff',city:'#051430',win:['#bff4ff','#ff5ad9','#ffffff'],scen:['pine','pine','lamp','bill'],curv:5,hill:45,tunnels:1,weather:'snow',
-  who:'Sable Ines',car:'Burnt orange 4x4',type:'suv',crime:'Ran the toll checkpoint with a car full of stolen synthesizers',col:'#ff7a2a',tip:'Snowfall over a mountain pass.'},
+  who:'Sable Ines',car:'Burnt orange SUV',type:'suv',crime:'Ran the toll checkpoint with a car full of stolen synthesizers',col:'#ff7a2a',tip:'Snowfall over a mountain pass.'},
  {name:'Rainline Downtown',lay:'chicane',sky:['#02040c','#0d1f3a','#3a7bd5'],sun:['#cfe8ff','#3a7bd5'],ground:'#02050c',grid:'#3a9bff',road:['#070d1a','#0a1222'],edge:'#ff4f9a',lane:'#cfe8ff',mtn:'#0b1a33',mtnLine:'#5aa8ff',city:'#061026',win:['#5aa8ff','#ff4f9a','#ffffff'],scen:['bldg','bldg','bill','lamp'],curv:5,hill:15,tunnels:2,weather:'storm',
   who:'Juno Park',car:'Red sports sedan',type:'sedan',crime:'Robbed the late-night pawn exchange',col:'#ff3b3b',tip:'Heavy rain and lightning in the financial district.'},
  {name:'Coastal Highway',lay:'coast',sky:['#0a0218','#4a1460','#ff8a5c'],sun:['#fff3a0','#ff6a5c'],ground:'#0a0412',grid:'#ff6aa0',road:['#160a22','#1b0c2a'],edge:'#3dfff0',lane:'#ffd0e0',mtn:'#2a0c3a',mtnLine:'#ff8ab8',city:'#1a0828',win:['#3dfff0','#ff6aa0','#fff3a0'],scen:['palm','palm','bill','palm'],curv:4,hill:25,bridges:2,sea:true,water:'#0a2a4a',
@@ -244,7 +244,7 @@ const STAGES=[
  {name:'Glass Towers',lay:'blocks',sky:['#000208','#081a2e','#6fd0ff'],sun:['#ffffff','#6fd0ff'],ground:'#01030a',grid:'#6fd0ff',road:['#060a16','#080d1c'],edge:'#3dff6a',lane:'#e0f4ff',mtn:'#081830',mtnLine:'#9ae0ff',city:'#06122a',win:['#9ae0ff','#3dff6a','#ffffff'],scen:['bldg','bldg','bldg','bill','lamp'],curv:5,hill:10,tunnels:2,weather:'storm',
   who:'Mina Sato',car:'Acid green coupe',type:'coupe',crime:'Hacked the tower lifts and emptied the penthouse safe',col:'#3dff6a',tip:'Square city blocks in a storm. Short straights and sharp corners.'},
  {name:'Dust Devil Flats',lay:'sweep',sky:['#100604','#4a2008','#ffb03d'],sun:['#fff6c0','#ff8a1a'],ground:'#100604',grid:'#ffb03d',road:['#1a0c06','#200f08'],edge:'#ff3d8b',lane:'#ffe0b0',mtn:'#3a1808',mtnLine:'#ffc07a',city:'#2a1004',win:['#ffd23d','#ff3d8b','#ffffff'],scen:['cactus','bill','cactus','lamp'],curv:2,hill:20,weather:'rain',ramps:3,
-  who:'Rusty Vane',car:'Sky blue sports sedan',type:'sedan',crime:'Robbed the drive-in movie takings and ran for the border',col:'#6fe3ff',tip:'Fast open flats under a desert downpour. Flat out, but watch the spray.'},
+  who:'Rusty Vane',car:'Sky blue sport SUV',type:'suv',crime:'Robbed the drive-in movie takings and ran for the border',col:'#6fe3ff',tip:'Fast open flats under a desert downpour. Flat out, but watch the spray.'},
  {name:'Lagoon Causeway',lay:'coast',sky:['#020818','#0a3a5a','#3dffe0'],sun:['#ffffff','#3dffe0'],ground:'#020a14',grid:'#3dffe0',road:['#081420','#0a1828'],edge:'#ff6ad5',lane:'#d0fff8',mtn:'#06304a',mtnLine:'#7afff0',city:'#04203a',win:['#7afff0','#ff6ad5','#ffffff'],scen:['palm','palm','lamp'],curv:4,hill:15,bridges:4,sea:true,water:'#04305a',
   who:'Coral Diaz',car:'Hot pink sport bike',type:'bike',hp:.9,crime:'Snatched the diamond from the lagoon yacht party',col:'#ff6ad5',tip:'Long sweeping causeway bends over the lagoon.'},
  {name:'Static Heights',lay:'switch',sky:['#020208','#141436','#8a8aff'],sun:['#e8e8ff','#8a8aff'],ground:'#020208',grid:'#8a8aff',road:['#0a0a1a','#0c0c20'],edge:'#ffd23d',lane:'#e0e0ff',mtn:'#141438',mtnLine:'#b0b0ff',city:'#0a0a26',win:['#b0b0ff','#ffd23d','#ffffff'],scen:['pine','tower','pine','lamp'],curv:6,hill:50,tunnels:2,weather:'storm',
@@ -262,11 +262,11 @@ const STAGES=[
  {name:'Hilltop Village',lay:'coaster',sky:['#03060a','#142a24','#8affb0'],sun:['#f0fff4','#5affa0'],ground:'#030805',grid:'#5affa0',road:['#081208','#0a160c'],edge:'#ffb03d',lane:'#e0ffe8',mtn:'#0a2418',mtnLine:'#8affc0',city:'#14201a',win:['#ffd27a','#ffb03d','#ffffff'],scen:['pine','pine','lamp','bill'],curv:4,hill:50,towns:3,ramps:3,
   who:'Bram Kessler',car:'Rust red pickup',type:'pickup',hp:1.1,crime:'Stole the prize-winning racing pigeons from the village fair',col:'#d0482a',tip:'Country hills with three cobbled villages and three jumps. Keep it straight on the ramps.'},
  {name:'Quarry Ramps',lay:'quarry',sky:['#0c0604','#3a2010','#ffc24a'],sun:['#fff6d0','#ffb02a'],ground:'#0c0604',grid:'#ffb02a',road:['#1a1008','#1f140a'],edge:'#3dff9a',lane:'#ffe8b0',mtn:'#3a200c',mtnLine:'#ffc87a',city:'#26160a',win:['#ffd23d','#3dff9a','#ffffff'],scen:['tower','cactus','bill','cactus'],curv:3,hill:35,ramps:6,bridges:1,
-  who:'Dusty Locke',car:'Yellow 4x4',type:'suv',hp:1.2,crime:'Blew open the quarry payroll safe with mining charges',col:'#ffd23d',tip:'Six big jumps across the quarry. Land straight and keep your speed up.'},
+  who:'Dusty Locke',car:'Yellow SUV',type:'suv',hp:1.2,crime:'Blew open the quarry payroll safe with mining charges',col:'#ffd23d',tip:'Six big jumps across the quarry. Land straight and keep your speed up.'},
  {name:'Alpine Switchbacks',lay:'alpine',sky:['#02030e','#121a44','#8ab4ff'],sun:['#ffffff','#8ab4ff'],ground:'#03050f',grid:'#8ab4ff',road:['#0c0f1e','#0f1324'],edge:'#ff5a8a',lane:'#e8f0ff',mtn:'#0e1838',mtnLine:'#d8e8ff',city:'#0a1230',win:['#ffd27a','#8ab4ff','#ffffff'],scen:['pine','pine','chalet','crag','pine'],curv:6,hill:75,tunnels:2,peaks:'alps',
-  who:'Anton Brandt',car:'Silver estate car',type:'sedan',hp:1.1,crime:'Emptied the vault of a private mountain bank',col:'#cfd6e6',tip:'Hairpin after hairpin up the mountain, through two rock tunnels. Brake hard, turn in late.'},
+  who:'Anton Brandt',car:'Silver luxury SUV',type:'suv',hp:1.1,crime:'Emptied the vault of a private mountain bank',col:'#cfd6e6',tip:'Hairpin after hairpin up the mountain, through two rock tunnels. Brake hard, turn in late.'},
  {name:'Highland Glen',lay:'highland',sky:['#04030a','#241a3a','#c08aff'],sun:['#ffe8ff','#c08aff'],ground:'#050308',grid:'#b07aff',road:['#100c16','#140f1c'],edge:'#ffd23d',lane:'#f0e0ff',mtn:'#1c1430',mtnLine:'#c8a0ff',city:'#120c20',win:['#ffd27a','#c08aff','#ffffff'],scen:['wall','wall','crag','pine','wall'],curv:3,hill:60,bridges:1,weather:'rain',peaks:'round',water:'#0a0a2a',
-  who:'Callum Rourke',car:'Moss green 4x4',type:'suv',hp:1.25,crime:'Drove off with a lorry-load of rare single malt',col:'#5a8a3a',tip:'A narrow glen road of endless little kinks and blind crests, in driving rain. One stone bridge.'},
+  who:'Callum Rourke',car:'Moss green SUV',type:'suv',hp:1.25,crime:'Drove off with a lorry-load of rare single malt',col:'#5a8a3a',tip:'A narrow glen road of endless little kinks and blind crests, in driving rain. One stone bridge.'},
  {name:'Pacific Cliffs',lay:'pacific',sky:['#0a0414','#3a1a50','#ff9a6a'],sun:['#fff0b0','#ff7a5a'],ground:'#0a0610',grid:'#ff8a6a',road:['#160c1c','#1a0e22'],edge:'#3dd8ff',lane:'#ffe0d0',mtn:'#2a1236',mtnLine:'#ffa88a',city:'#1a0a24',win:['#3dd8ff','#ff8a6a','#fff0b0'],scen:['cypress','crag','cypress','bill','crag'],curv:4,hill:45,bridges:2,sea:true,water:'#0a2a5a',
   who:'Delilah Cruz',car:'Teal convertible',type:'coupe',crime:"Stole a film star's diamond necklace from a cliff-top party",col:'#2ad8c8',tip:'Pacific on your left, cliffs on your right. Long sweeps round each headland, then a sharp hook back.'},
  {name:'Tokyo Nights',lay:'tokyo',sky:['#06020e','#2a0a3a','#ff3d8b'],sun:['#ffe0f0','#ff3d8b'],ground:'#05020a',grid:'#ff3d8b',road:['#0e0a16','#120c1c'],edge:'#3dfff0',lane:'#ffe8f4',mtn:'#1a0828',mtnLine:'#ff7ab8',city:'#120820',win:['#3dfff0','#ff3d8b','#ffd23d'],scen:['bldg','tsign','tsign','bldg','tsign'],curv:4,hill:15,tunnels:2,weather:'rain',skyline:'dense',
@@ -279,7 +279,7 @@ const STAGES=[
   who:"Marguerite 'Ghost' Lune",car:'Midnight blue muscle car',type:'muscle',hp:1.5,crime:'The getaway queen who drove for every crew in the city, now running for the border',col:'#3d5cff',tip:'The grand finale: five long bridges, two cobbled towns and two jumps.'}
 ];
 const DIMS={coupe:{w:1,h:1},hatch:{w:.95,h:1.12},sedan:{w:1,h:1.05},muscle:{w:1.08,h:.95},pickup:{w:1.05,h:1.15},van:{w:1.02,h:1.55},suv:{w:1.05,h:1.4},truck:{w:1.22,h:2.3},hyper:{w:1.12,h:.8},bike:{w:.32,h:1.05}};
-const TTYPES=['coupe','coupe','hatch','hatch','sedan','sedan','muscle','van','van','suv','pickup','truck','bike','bike','bike'];
+const TTYPES=['coupe','coupe','hatch','hatch','sedan','sedan','muscle','van','van','suv','suv','pickup','truck','bike','bike','bike'];
 const SIGNS=['OPEN 24H','ARCADE','MOTEL','DINER','RADIO 88','VHS','HOTEL','PIZZA','LASER'];
 const TRAFFIC=['#29e6ff','#3dffb0','#ffd23d','#ff8a3d','#c18cff','#7a9cff'];
 
@@ -829,7 +829,11 @@ function drawCar(x,y,p,col,o){
  const L=x-w/2,R=x+w/2,lw=Math.max(1,CAR_W*p*.009);let body=shade(col,.32),glass='#141826';
  if(w>24){body=ctx.createLinearGradient(0,y-h,0,y);body.addColorStop(0,shade(col,.62));body.addColorStop(.55,shade(col,.4));body.addColorStop(1,shade(col,.2))}
  ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.ellipse(x,y-ch*.02,w*.56,Math.max(1,ch*.08),0,0,7);ctx.fill();
- let lights;
+ let lights,bars=[];
+ // softened shapes: rounded polygon (corner radius in px, per corner or one for all) and rounded rect
+ const rp=(pts,r)=>{const n=pts.length;ctx.beginPath();const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],s0=m(pts[n-1],pts[0]);ctx.moveTo(s0[0],s0[1]);for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],rr=Array.isArray(r)?r[i]:r;ctx.arcTo(a[0],a[1],b[0],b[1],Math.max(0,rr))}ctx.closePath()},
+  rb=(x0,y0,ww,hh,rt,rbm)=>rp([[x0,y0],[x0+ww,y0],[x0+ww,y0+hh],[x0,y0+hh]],[rt,rt,rbm??rt,rbm??rt]),
+  rf=(x0,y0,ww,hh,r)=>{rb(x0,y0,ww,hh,Math.min(r,ww/2,hh/2));ctx.fill()};
  if(T==='bike'){
   ctx.fillStyle='#05050a';ctx.fillRect(x-w*.13,y-ch*.32,w*.26,ch*.32);
   if(o.glow){ctx.shadowColor=col;ctx.shadowBlur=o.glow}
@@ -839,7 +843,7 @@ function drawCar(x,y,p,col,o){
   ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y-h*.9,w*.27,0,7);ctx.fill();ctx.fillStyle='#05050a';ctx.fillRect(x-w*.2,y-h*.92,w*.4,h*.05);
   lights=[[x-w*.18,y-ch*.46,w*.36,ch*.07]];
  }else{
-  ctx.fillStyle='#05050a';ctx.fillRect(L+w*.04,y-ch*.24,w*.17,ch*.24);ctx.fillRect(R-w*.21,y-ch*.24,w*.17,ch*.24);
+  ctx.fillStyle='#05050a';rf(L+w*.04,y-ch*.24,w*.17,ch*.24,w*.035);rf(R-w*.21,y-ch*.24,w*.17,ch*.24,w*.035);
   if(o.glow){ctx.shadowColor=col;ctx.shadowBlur=o.glow}
   ctx.fillStyle=body;ctx.strokeStyle=col;ctx.lineWidth=lw*1.6;
   if(T==='van'||T==='truck'){
@@ -853,30 +857,34 @@ function drawCar(x,y,p,col,o){
     ctx.fillStyle='#2a2a38';ctx.fillRect(L+w*.06,y-ch*.12,w*.88,ch*.05);
     lights=[[L+w*.04,bot-ch*.22,w*.14,ch*.1],[R-w*.18,bot-ch*.22,w*.14,ch*.1]]}
   }else if(T==='suv'){
-   ctx.beginPath();ctx.rect(L+w*.05,y-h,w*.9,h*.46);ctx.fill();ctx.stroke();
-   ctx.fillStyle=glass;ctx.fillRect(L+w*.12,y-h*.93,w*.76,h*.3);
-   ctx.fillStyle=body;ctx.beginPath();ctx.rect(L,y-h*.56,w,h*.44);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-   ctx.lineWidth=lw;ctx.fillStyle='#05050a';ctx.beginPath();ctx.arc(x,y-h*.36,h*.13,0,7);ctx.fill();ctx.stroke();
-   lights=[[L+w*.02,y-h*.55,w*.08,h*.32],[R-w*.1,y-h*.55,w*.08,h*.32]];
+   rp([[L+w*.1,y-h],[R-w*.1,y-h],[R-w*.04,y-h*.54],[L+w*.04,y-h*.54]],[w*.1,w*.1,w*.02,w*.02]);ctx.fill();ctx.stroke();
+   if(w>24){const gg=ctx.createLinearGradient(L,y-h*.93,R,y-h*.63);gg.addColorStop(0,'#2c3550');gg.addColorStop(.45,glass);gg.addColorStop(1,'#0a0d16');ctx.fillStyle=gg}else ctx.fillStyle=glass;rp([[L+w*.19,y-h*.9],[R-w*.19,y-h*.9],[R-w*.12,y-h*.62],[L+w*.12,y-h*.62]],w*.05);ctx.fill();
+   ctx.fillStyle=col;rb(L+w*.14,y-h*1.01,w*.72,Math.max(1,h*.05),h*.025);ctx.fill();
+   ctx.fillStyle=body;rp([[L+w*.02,y-h*.56],[R-w*.02,y-h*.56],[R,y-h*.38],[R-w*.01,y-h*.12],[L+w*.01,y-h*.12],[L,y-h*.38]],[w*.06,w*.06,w*.05,w*.05,w*.05,w*.05]);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+   ctx.lineWidth=lw;
+   lights=[[L+w*.03,y-h*.5,w*.2,h*.05],[R-w*.23,y-h*.5,w*.2,h*.05]];bars=[[L+w*.23,y-h*.485,w*.54,Math.max(1,h*.018)]];
+   ctx.fillStyle='#0b0c12';rp([[L+w*.08,y-h*.22],[R-w*.08,y-h*.22],[R-w*.12,y-h*.12],[L+w*.12,y-h*.12]],w*.02);ctx.fill();
   }else if(T==='pickup'){
-   ctx.beginPath();ctx.rect(L+w*.12,y-h,w*.76,h*.5);ctx.fill();ctx.stroke();
-   ctx.fillStyle=glass;ctx.fillRect(L+w*.2,y-h*.92,w*.6,h*.26);
-   ctx.fillStyle=body;ctx.beginPath();ctx.rect(L,y-h*.55,w,h*.43);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-   ctx.strokeStyle=col+'99';ctx.lineWidth=lw;ctx.strokeRect(L+w*.2,y-h*.47,w*.6,h*.2);
-   lights=[[L+w*.02,y-h*.53,w*.08,h*.3],[R-w*.1,y-h*.53,w*.08,h*.3]];
+   rp([[L+w*.17,y-h],[R-w*.17,y-h],[R-w*.11,y-h*.5],[L+w*.11,y-h*.5]],[w*.09,w*.09,w*.02,w*.02]);ctx.fill();ctx.stroke();
+   ctx.fillStyle=glass;rp([[L+w*.23,y-h*.92],[R-w*.23,y-h*.92],[R-w*.19,y-h*.66],[L+w*.19,y-h*.66]],w*.04);ctx.fill();
+   ctx.fillStyle=body;rp([[L+w*.01,y-h*.55],[R-w*.01,y-h*.55],[R,y-h*.38],[R-w*.01,y-h*.12],[L+w*.01,y-h*.12],[L,y-h*.38]],[w*.04,w*.04,w*.04,w*.05,w*.05,w*.04]);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+   ctx.strokeStyle=col+'99';ctx.lineWidth=lw;rb(L+w*.2,y-h*.47,w*.6,h*.2,w*.03);ctx.stroke();
+   lights=[[L+w*.025,y-h*.53,w*.05,h*.3],[R-w*.075,y-h*.53,w*.05,h*.3]];
   }else{
    const ins=T==='hatch'?.16:T==='hyper'?.3:T==='sedan'?.2:.25,deck=T==='sedan'?.66:.62;
-   ctx.beginPath();ctx.moveTo(L+w*.02,y-h*.13);ctx.lineTo(R-w*.02,y-h*.13);ctx.lineTo(R,y-h*.5);ctx.lineTo(R-w*.04,y-h*deck);ctx.lineTo(L+w*.04,y-h*deck);ctx.lineTo(L,y-h*.5);ctx.closePath();ctx.fill();ctx.stroke();
-   ctx.beginPath();ctx.moveTo(L+w*.12,y-h*deck);ctx.lineTo(R-w*.12,y-h*deck);ctx.lineTo(R-w*ins,y-h*.97);ctx.lineTo(L+w*ins,y-h*.97);ctx.closePath();ctx.fillStyle=glass;ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+   ctx.beginPath();ctx.moveTo(x,y-h*.12);ctx.lineTo(R-w*.08,y-h*.12);ctx.quadraticCurveTo(R-w*.01,y-h*.13,R,y-h*.24);ctx.quadraticCurveTo(R+w*.012,y-h*.42,R-w*.005,y-h*.52);ctx.quadraticCurveTo(R-w*.02,y-h*(deck+.02),R-w*.1,y-h*deck);
+   ctx.quadraticCurveTo(x,y-h*(deck+.035),L+w*.1,y-h*deck);ctx.quadraticCurveTo(L+w*.02,y-h*(deck+.02),L+w*.005,y-h*.52);ctx.quadraticCurveTo(L-w*.012,y-h*.42,L,y-h*.24);ctx.quadraticCurveTo(L+w*.01,y-h*.13,L+w*.08,y-h*.12);ctx.closePath();ctx.fill();ctx.stroke();
+   const gb=y-h*(deck+.02),gt=y-h*.97;ctx.beginPath();ctx.moveTo(L+w*.12,gb);ctx.quadraticCurveTo(x,gb-h*.025,R-w*.12,gb);ctx.quadraticCurveTo(R-w*(ins*.5+.06),gb-(gb-gt)*.55,R-w*ins,gt+h*.03);ctx.quadraticCurveTo(R-w*(ins+.01),gt,R-w*(ins+.06),gt-h*.005);ctx.quadraticCurveTo(x,gt-h*.03,L+w*(ins+.06),gt-h*.005);ctx.quadraticCurveTo(L+w*(ins+.01),gt,L+w*ins,gt+h*.03);ctx.quadraticCurveTo(L+w*(ins*.5+.06),gb-(gb-gt)*.55,L+w*.12,gb);ctx.closePath();if(w>24){const gg=ctx.createLinearGradient(L,gt,R,gb);gg.addColorStop(0,'#2c3550');gg.addColorStop(.45,glass);gg.addColorStop(1,'#0a0d16');ctx.fillStyle=gg}else ctx.fillStyle=glass;ctx.fill();ctx.stroke();ctx.shadowBlur=0;
    if(T==='muscle'||T==='hyper'){const wy=y-h*(T==='hyper'?.8:.76),ex=T==='hyper'?w*.04:0;ctx.fillStyle=col;ctx.fillRect(L-ex,wy,w+ex*2,Math.max(1,h*.06));ctx.fillRect(L+w*.2,wy,Math.max(1,w*.02),h*.14);ctx.fillRect(R-w*.22,wy,Math.max(1,w*.02),h*.14)}
    if(T==='muscle'){ctx.fillStyle=col+'aa';ctx.fillRect(x-w*.07,y-h*.62,w*.04,h*.5);ctx.fillRect(x+w*.03,y-h*.62,w*.04,h*.5)}
-   if(T==='sedan'){ctx.strokeStyle=col+'88';ctx.lineWidth=lw;ctx.strokeRect(L+w*.1,y-h*.6,w*.8,h*.08)}
-   lights=T==='hyper'?[[L+w*.04,y-h*.45,w*.92,h*.06]]:[[L+w*.05,y-h*.47,w*.28,h*.08],[R-w*.33,y-h*.47,w*.28,h*.08]];
-   if(T!=='hyper'){ctx.fillStyle=col;ctx.fillRect(L+w*.33,y-h*.45,w*.34,Math.max(1,h*.02))}
+   if(T==='sedan'){ctx.strokeStyle=col+'88';ctx.lineWidth=lw;rb(L+w*.1,y-h*.6,w*.8,h*.08,h*.03);ctx.stroke()}
+   lights=T==='hyper'?[[L+w*.04,y-h*.45,w*.92,h*.06]]:T==='muscle'?[[L+w*.05,y-h*.47,w*.28,h*.08],[R-w*.33,y-h*.47,w*.28,h*.08]]:[[L+w*.03,y-h*.49,w*.25,h*.055],[R-w*.28,y-h*.49,w*.25,h*.055]];
+   if(T==='muscle'){ctx.fillStyle=col;ctx.fillRect(L+w*.33,y-h*.45,w*.34,Math.max(1,h*.02))}else if(T!=='hyper')bars=[[L+w*.28,y-h*.472,w*.44,Math.max(1,h*.02)]];
+   if(T!=='muscle'){ctx.fillStyle='#0b0c12';rp([[L+w*.1,y-h*.25],[R-w*.1,y-h*.25],[R-w*.14,y-h*.12],[L+w*.14,y-h*.12]],w*.02);ctx.fill();if(w>30){ctx.fillStyle='#262a36';for(let i=1;i<6;i++)ctx.fillRect(L+w*(.16+i*.113),y-h*.24,Math.max(1,w*.008),h*.11)}}
   }
-  ctx.fillStyle='#e8e4f5';ctx.fillRect(x-w*.08,y-ch*.32,w*.16,ch*.09);
+  ctx.fillStyle='#e8e4f5';rf(x-w*.08,y-ch*.32,w*.16,ch*.09,ch*.015);
  }
- ctx.fillStyle=o.brake?'#ff5a7a':'#c8103e';for(const l of lights)ctx.fillRect(l[0],l[1],l[2],l[3]);
+ ctx.fillStyle=o.brake?'#ff5a7a':'#c8103e';for(const l of bars)ctx.fillRect(l[0],l[1],l[2],l[3]);for(const l of lights){if(T==='bike'||w<12)ctx.fillRect(l[0],l[1],l[2],l[3]);else{ctx.beginPath();ctx.roundRect(l[0],l[1],l[2],l[3],Math.min(l[2],l[3])*.4);ctx.fill()}}
  if(CAR_W*p>40||o.brake){ctx.globalCompositeOperation='lighter';const gr=Math.max(o.brake?6:0,CAR_W*p*(o.brake?.24:.12));for(const l of lights){if(l[2]>w*.5){glowDot(l[0]+l[2]*.15,l[1]+l[3]/2,gr,'#ff2050');glowDot(l[0]+l[2]*.85,l[1]+l[3]/2,gr,'#ff2050')}else glowDot(l[0]+l[2]/2,l[1]+l[3]/2,T==='bike'?gr*.7:gr,'#ff2050')}ctx.globalCompositeOperation='source-over'}
  if(o.dmg)drawSusDamage(x,y,w,h,ch,p,o.dmg,T);
 }
