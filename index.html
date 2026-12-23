@@ -1455,7 +1455,9 @@ function drawF12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
 }
 // mid-engined V12 wedge (modelled on a period rear view): tall exposed tyres, angular flared tail, big trapezoid lamp housings,
 // flat centre panel, slatted shoulder vents, louvred engine hump, wide flat wing on two struts, four dark pipes and a finned diffuser
-function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004);
+// two strips taken out of the tail: above the plate (.285-.39) and above the lamp blocks (.483-.556); everything higher drops to close the gaps
+const W12_VM=v=>v<=.285?v:v<=.39?v-.04*(v-.285)/.105:v<=.483?v-.04:v<=.556?v-.04-.035*(v-.483)/.073:v-.075;
+function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh,W12_VM),{X,Y,S}=k,lw=Math.max(1,w*.004);
  // rear of the 80s V12 wedge, measured from a reference photo (u: -.5..+.5 across, v: up from the ground)
  const poly=(pts,sg=1)=>k.pth(pts.map(p=>[p[0]*sg,p[1]]));
  ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.06,0,0,7);ctx.fill();
