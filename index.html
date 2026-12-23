@@ -1165,12 +1165,12 @@ function draw959(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  const red=o.brake?'#ff3a50':'#c8141e';
  k.rr(-.49,.38,.49,.48,.015);ctx.fillStyle='#120406';ctx.fill();
  k.rr(-.27,.39,.27,.47,.008);ctx.fillStyle=o.brake?'#a01828':'#5a0a10';ctx.fill();
- ctx.fillStyle='#1a0204';ctx.fillRect(X(-.11),Y(.438),w*.22,Math.max(1,h*.012));
- for(const sg of[-1,1]){const a=sg<0?-.48:.24,bb=sg<0?-.24:.48;k.rr(a,.39,bb,.47,.01);ctx.fillStyle=red;ctx.fill();
-  k.rr(sg<0?-.3:.24,.39,sg<0?-.24:.3,.43,.006);ctx.fillStyle=o.brake?'#ffb040':'#d07010';ctx.fill();
-  k.rr(sg<0?-.3:.24,.43,sg<0?-.24:.3,.47,.006);ctx.fillStyle='#e8e8ee';ctx.fill();
+ ctx.fillStyle='#1a0204';ctx.fillRect(X(-.08),Y(.438),w*.16,Math.max(1,h*.012));
+ for(const sg of[-1,1]){const a=sg<0?-.48:.16,bb=sg<0?-.16:.48;k.rr(a,.39,bb,.47,.01);ctx.fillStyle=red;ctx.fill();
+  k.rr(sg<0?-.22:.16,.39,sg<0?-.16:.22,.43,.006);ctx.fillStyle=o.brake?'#ffb040':'#d07010';ctx.fill();
+  k.rr(sg<0?-.22:.16,.43,sg<0?-.16:.22,.47,.006);ctx.fillStyle='#e8e8ee';ctx.fill();
   ctx.fillStyle='#00000030';for(let i=1;i<4;i++)ctx.fillRect(X(a),Y(.39+i*.02),w*(bb-a),Math.max(.6,h*.003));
-  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.39),Y(.43),w*(o.brake?.16:.06),'#ff2050');ctx.globalCompositeOperation='source-over'}}
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.36),Y(.43),w*(o.brake?.16:.06),'#ff2050');ctx.globalCompositeOperation='source-over'}}
  // plate, black lower valance, twin pipes
  k.plate(0,.24,.33);
  ctx.beginPath();ctx.moveTo(...P(-.33,.17));ctx.lineTo(...P(.33,.17));ctx.lineTo(...P(.31,.1));ctx.lineTo(...P(-.31,.1));ctx.closePath();ctx.fillStyle='#14141a';ctx.fill();
