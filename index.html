@@ -1370,7 +1370,7 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  ctx.fillStyle='#08090c';ctx.fillRect(X(-.39)+S(.67),Y(.67),w*.78,Math.max(1,h*.012));
  // tail lights: two separate rounded lenses at the outer corners, amber top band with a clear reverse block, red below; body colour between
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
- for(const sg of[-1,1]){const a=sg<0?-.48:.21,bb=sg<0?-.21:.48,v0=.38,v1=.515,shape=()=>{k.rr(a,v0,bb,v1,.06)};
+ for(const sg of[-1,1]){const a=sg<0?-.48:.21,bb=sg<0?-.21:.48,v0=.39,v1=.515,shape=()=>{k.rr(a,v0,bb,v1,.06)};
   ctx.save();{const cx=X((a+bb)/2),cy=Y((v0+v1)/2);ctx.translate(cx,cy);ctx.rotate(-sg*.15);ctx.translate(-cx,-cy+h*.02)}
   shape();ctx.fillStyle='#0c0306';ctx.fill();
   ctx.save();shape();ctx.clip();
