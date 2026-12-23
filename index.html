@@ -1503,13 +1503,13 @@ function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  // engine lid: chamfered box with a dark vent recess
  poly([[-.27,.585],[.27,.585],[.25,.64],[-.25,.64]]);ctx.fillStyle=k.vg(.585,.64,['#ffffff',B[0],B[1]]);ctx.fill();ctx.strokeStyle='#00000040';ctx.lineWidth=lw;ctx.stroke();
  k.rr(-.12,.6,.12,.635,.004);ctx.fillStyle='#0a0a0e';ctx.fill();ctx.fillStyle='#2a2c34';for(let i=1;i<3;i++)ctx.fillRect(X(-.11),Y(.6+i*.012),w*.22,Math.max(1,h*.005));
- // big curved wing on two tall struts
- for(const sg of[-1,1]){poly([[.235,.585],[.27,.585],[.3,.79],[.275,.79]],sg);ctx.fillStyle=k.vg(.585,.8,['#f4f4f8',B[1],B[2]]);ctx.fill();ctx.strokeStyle='#00000040';ctx.lineWidth=lw;ctx.stroke()}
- const wing=()=>{ctx.beginPath();ctx.moveTo(X(-.49)+S(.9),Y(.9));ctx.quadraticCurveTo(X(0)+S(.83),Y(.83),X(.49)+S(.9),Y(.9));ctx.lineTo(X(.5)+S(.88),Y(.88));ctx.lineTo(X(.48)+S(.84),Y(.84));ctx.quadraticCurveTo(X(0)+S(.68),Y(.68),X(-.48)+S(.84),Y(.84));ctx.lineTo(X(-.5)+S(.88),Y(.88));ctx.closePath()};
- wing();ctx.fillStyle=k.vg(.76,.9,['#ffffff',B[0],B[1],B[2]]);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=lw;ctx.stroke();
- ctx.strokeStyle='#ffffffcc';ctx.lineWidth=Math.max(1,h*.007);ctx.beginPath();ctx.moveTo(X(-.48)+S(.892),Y(.892));ctx.quadraticCurveTo(X(0)+S(.822),Y(.822),X(.48)+S(.892),Y(.892));ctx.stroke();
- ctx.strokeStyle='#00000030';ctx.lineWidth=Math.max(1,h*.01);ctx.beginPath();ctx.moveTo(X(-.47)+S(.845),Y(.845));ctx.quadraticCurveTo(X(0)+S(.7),Y(.7),X(.47)+S(.845),Y(.845));ctx.stroke();
- k.siren(.14,.9,o);
+ // straight flat wing, set lower on two struts
+ for(const sg of[-1,1]){poly([[.235,.585],[.27,.585],[.29,.735],[.265,.735]],sg);ctx.fillStyle=k.vg(.585,.74,['#f4f4f8',B[1],B[2]]);ctx.fill();ctx.strokeStyle='#00000040';ctx.lineWidth=lw;ctx.stroke()}
+ const wing=()=>poly([[-.49,.782],[.49,.782],[.5,.77],[.485,.73],[-.485,.73],[-.5,.77]]);
+ wing();ctx.fillStyle=k.vg(.73,.782,['#ffffff',B[0],B[1],B[2]]);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=lw;ctx.stroke();
+ ctx.strokeStyle='#ffffffcc';ctx.lineWidth=Math.max(1,h*.007);k.pth([[-.48,.776],[.48,.776]],false);ctx.stroke();
+ ctx.strokeStyle='#00000030';ctx.lineWidth=Math.max(1,h*.01);k.pth([[-.47,.738],[.47,.738]],false);ctx.stroke();
+ k.siren(.14,.84,o);
  return{gx:X(-.32)+S(.8),gy:Y(.8)};
 }
 // 60s American fastback muscle car: sloping fastback glass, ducktail, twin racing stripes, three-bar tail lamps, chrome bumper, round fuel cap
