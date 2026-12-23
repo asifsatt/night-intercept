@@ -1472,7 +1472,7 @@ function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  poly([[-.27,.6],[-.24,.7],[.24,.7],[.27,.6]]);ctx.fillStyle=k.vg(.6,.7,[B[2],B[1]]);ctx.fill();
  for(const sg of[-1,1]){poly([[.28,.55],[.47,.535],[.44,.6],[.29,.66]],sg);ctx.fillStyle=k.vg(.535,.66,['#1a1e28','#07080c']);ctx.fill()}
  // tail body: wide at the lamps, flaring skirts tucking in to the base
- const body=()=>poly([[-.43,.15],[-.235,.145],[-.225,.19],[.225,.19],[.235,.145],[.43,.15],[.458,.268],[.503,.392],[.5,.52],[.47,.535],[.3,.545],[.285,.585],[-.285,.585],[-.3,.545],[-.47,.535],[-.5,.52],[-.503,.392],[-.458,.268]]);
+ const body=()=>poly([[-.43,.15],[-.235,.145],[-.225,.19],[.225,.19],[.235,.145],[.43,.15],[.458,.268],[.503,.392],[.5,.575],[.47,.582],[.3,.548],[.285,.59],[-.285,.59],[-.3,.548],[-.47,.582],[-.5,.575],[-.503,.392],[-.458,.268]]);
  body();ctx.fillStyle=k.vg(.145,.585,['#ffffff',B[0],B[1],B[1],B[2]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
  ctx.save();body();ctx.clip();
  // skirt flanks fall away below the crease: shaded, with horizontal grooves
@@ -1482,7 +1482,7 @@ function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  // deck-lid lip shadow across the top of the lamps
  let g=ctx.createLinearGradient(0,Y(.545),0,Y(.5));g.addColorStop(0,'#00000045');g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.545),w*1.1,h*.045);
  ctx.restore();body();k.edge(col,o);
- ctx.strokeStyle='#00000050';ctx.lineWidth=lw;poly([[-.47,.533],[.47,.533]]);ctx.stroke();
+ ctx.strokeStyle='#00000050';ctx.lineWidth=lw;k.pth([[-.47,.578],[-.3,.536],[.3,.536],[.47,.578]],false);ctx.stroke();
  // centre panel: plain, a couple of faint badge marks, plate in the bumper and a red fog lamp on the left
  ctx.fillStyle='#00000030';ctx.fillRect(X(-.2),Y(.47),w*.08,Math.max(1,h*.009));ctx.fillRect(X(.1),Y(.44),w*.1,Math.max(1,h*.012));ctx.fillRect(X(.12),Y(.41),w*.08,Math.max(1,h*.006));
  k.rr(-.16,.15,.16,.285,.006);ctx.fillStyle='#0b0b0f';ctx.fill();k.rr(-.145,.165,.145,.27,.004);ctx.fillStyle=k.vg(.165,.27,['#f2f2f6','#c8cad2']);ctx.fill();
@@ -1491,14 +1491,14 @@ function drawW12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(-.198),Y(.235),w*(o.brake?.07:.025),'#ff2020');glowDot(X(0),Y(.285),w*.02,'#fff6e0');ctx.globalCompositeOperation='source-over'}
  // lamp housings: deep red, taller at the outside, bottom edge sloping down to the centre; amber, red, clear-over-red blocks and a small red reflector
  const red=o.brake?'#ff3040':'#9a101c',redL=o.brake?'#ff7080':'#c8242e';
- for(const sg of[-1,1]){const hs=()=>poly([[.253,.527],[.497,.522],[.5,.405],[.481,.398],[.285,.32],[.253,.33]],sg);
-  hs();ctx.fillStyle=k.vg(.32,.527,['#4a0610','#36040c','#240208']);ctx.fill();ctx.strokeStyle='#1a0206';ctx.lineWidth=lw;ctx.stroke();
-  ctx.save();hs();ctx.clip();g=ctx.createLinearGradient(0,Y(.527),0,Y(.47));g.addColorStop(0,'#ffffff30');g.addColorStop(1,'#ffffff00');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.527),w*1.1,h*.06);ctx.restore();
-  const blk=(u0,u1,v0,v1,stops)=>{k.rr(Math.min(sg*u0,sg*u1),v0,Math.max(sg*u0,sg*u1),v1,.005);ctx.fillStyle=k.vg(v0,v1,stops);ctx.fill();ctx.strokeStyle='#00000080';ctx.lineWidth=Math.max(.6,lw*.8);ctx.stroke()};
+ for(const sg of[-1,1]){const hs=()=>poly([[.253,.53],[.497,.572],[.5,.405],[.481,.398],[.285,.32],[.253,.33]],sg);
+  hs();ctx.fillStyle=k.vg(.32,.572,['#4a0610','#36040c','#240208']);ctx.fill();ctx.strokeStyle='#1a0206';ctx.lineWidth=lw;ctx.stroke();
+  ctx.save();hs();ctx.clip();g=ctx.createLinearGradient(0,Y(.572),0,Y(.47));g.addColorStop(0,'#ffffff30');g.addColorStop(1,'#ffffff00');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.572),w*1.1,h*.1);ctx.restore();
+  const tl=u=>(u-.265)*.17,blk=(u0,u1,v0,v1,stops,top=true)=>{const t0=top?tl(u0):0,t1=top?tl(u1):0;poly([[u0,v0],[u1,v0],[u1,v1+t1],[u0,v1+t0]],sg);ctx.fillStyle=k.vg(v0,v1+Math.max(t0,t1),stops);ctx.fill();ctx.strokeStyle='#00000080';ctx.lineWidth=Math.max(.6,lw*.8);ctx.stroke()};
   blk(.413,.477,.392,.483,['#ff8a30','#e85a14','#b8400c']);
   blk(.336,.405,.392,.483,[redL,red,'#6a0810']);
-  blk(.265,.33,.425,.48,['#f6f2f2','#ddd4d6','#b8aaae']);blk(.265,.33,.39,.425,[redL,red,'#8a0c18']);
-  blk(.348,.397,.336,.372,[redL,red,'#7a0a14']);
+  blk(.265,.33,.425,.48,['#f6f2f2','#ddd4d6','#b8aaae']);blk(.265,.33,.39,.425,[redL,red,'#8a0c18'],false);
+  blk(.348,.397,.336,.372,[redL,red,'#7a0a14'],false);
   if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.37),Y(.44),w*(o.brake?.18:.045),'#ff2030');ctx.globalCompositeOperation='source-over'}}
  // engine lid: chamfered box with a dark vent recess
  poly([[-.27,.585],[.27,.585],[.25,.64],[-.25,.64]]);ctx.fillStyle=k.vg(.585,.64,['#ffffff',B[0],B[1]]);ctx.fill();ctx.strokeStyle='#00000040';ctx.lineWidth=lw;ctx.stroke();
