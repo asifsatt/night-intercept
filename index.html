@@ -37,14 +37,14 @@ canvas{display:block;width:100%;height:100%}
 .touch button.dn{background:#29e6ff55;box-shadow:0 0 18px #29e6ff}
 .touch svg{width:46%;height:46%;fill:#fff}
  /* invisible steering zone: put a thumb down anywhere on the left and slide */
-#joy{position:absolute;left:0;top:32%;width:42%;bottom:0;pointer-events:auto;touch-action:none;background:none;border:0}
+#joy{position:absolute;left:0;top:56%;width:42%;bottom:0;pointer-events:auto;touch-action:none;background:none;border:0}
 #knob{display:none}
 #bb{right:3%;border-color:#ff2e88aa}#bt{right:3%;bottom:57%;border-color:#ffd23daa}#bf{right:3%;bottom:30%;border-color:#ff8a3daa}
 #lvModes{margin:.2em 0 .5em}#lvModes button{display:grid;gap:.1em;text-align:left;padding:.4em .7em}#lvModes b{font:400 .95em/1.1 Audiowide,sans-serif}#lvModes small{font-size:.75em;color:#cdb8f5}
 .trophy{max-height:62cqh;overflow-y:auto;text-align:left}.trophy h3{font:400 1em Audiowide,sans-serif;margin:.6em 0 .3em}.tbar{height:.6em;background:#ffffff1a;border-radius:1em;overflow:hidden}.tbar span{display:block;height:100%;background:linear-gradient(90deg,#29e6ff,#3dffb0)}.achs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4em}.ach{padding:.4em .55em;border:1px solid #ffffff22;border-radius:8px;opacity:.45}.ach.on{opacity:1;border-color:var(--c,#ffd23d)}.ach b{display:block;font-size:.85em}.ach small{font-size:.7em;color:#cdb8f5}
 .row.prt{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:.3em;margin-top:.3em;padding-bottom:.15em}.row.prt button{min-width:0;padding:.2em .5em;font-size:.72em;display:grid;text-align:left;flex:0 0 auto;line-height:1.15}.prt button small{font-size:.8em;color:#cdb8f5}.prt button.on{border-color:#3dffb0!important;box-shadow:0 0 10px #3dffb066}.prt span{align-self:center;font-weight:700;font-size:.8em;margin-right:.3em}
-#bw{right:auto;left:19%;bottom:57%;border-color:#3dd8ffaa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;line-height:1}#bw span{font-size:.78em}#bw small{font-size:.8em;opacity:.85}#bw.out{opacity:.35}
-.touch #bs{right:auto;left:23.6%;bottom:44%;width:7%;min-width:34px;max-width:56px;font-size:1.1em;border-color:#ffffff77}
+#bw{right:auto;left:calc(2.5% + env(safe-area-inset-left));bottom:45%;border-color:#3dd8ffaa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;line-height:1}#bw span{font-size:.78em}#bw small{font-size:.8em;opacity:.85}#bw.out{opacity:.35}
+.touch #bs{right:auto;left:calc(18.5% + env(safe-area-inset-left));bottom:49%;width:7%;min-width:34px;max-width:56px;font-size:1.1em;border-color:#ffffff77}
 .help{max-width:1100px;margin:0 auto;padding:16px 16px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .help div{padding:12px 14px;border-left:3px solid var(--pink);background:#ffffff08}
 .help b{display:block;color:#fff;font-size:17px}
@@ -152,7 +152,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
 </main>
 <div class="rotate" aria-live="polite"><svg viewBox="0 0 64 64" width="84" height="84" fill="none" stroke="#29e6ff" stroke-width="3"><rect x="20" y="6" width="24" height="42" rx="4"/><path d="M10 40a24 24 0 0 0 24 18" stroke="#ff2e88"/><path d="M30 54l4 4-5 3" stroke="#ff2e88"/></svg><p>Turn your phone sideways to play</p></div>
 <section class="help">
- <div><b>On iPhone</b><span>Hold the phone sideways. The car accelerates by itself (you can switch this off in the pause menu). Put your thumb anywhere on the left half and slide it left or right to steer (slide down to brake). There is no stick drawn on screen. Brake, Turbo and Shoot are on the right; hold Shoot and your partner leans out of the window and opens fire. Tap the screen to go on to the next screen.</span></div>
+ <div><b>On iPhone</b><span>Hold the phone sideways. The car accelerates by itself (you can switch this off in the pause menu). Put your thumb anywhere on the left half and slide it left or right to steer (slide down to brake). There is no stick drawn on screen. Brake, Turbo and Shoot are on the right; the special weapon and its swap button sit on the left, above the steering area. Hold Shoot and your partner leans out of the window and opens fire. Tap the screen to go on to the next screen.</span></div>
  <div><b>On a keyboard</b><span><kbd>←</kbd><kbd>→</kbd> steer, <kbd>↓</kbd> brake (the car accelerates by itself; switch it off in the pause menu and use <kbd>↑</kbd>), <kbd>Space</kbd> turbo, hold <kbd>X</kbd> to shoot, <kbd>P</kbd> pause, <kbd>M</kbd> sound.</span></div>
  <div><b>The chase</b><span>Close the distance before the timer hits zero. Catching up adds 35 seconds. Then ram them and let your partner shoot until their damage bar is full: it takes a lot of hits. A magazine holds 30 rounds.</span></div>
  <div><b>Saves and stages</b><span>Three save slots keep which of the 31 stages you have cleared and your best score on each. Clear a stage to unlock the next one in stage select. All 25 stages are free. Pick Rookie, Normal or Pursuit difficulty in stage select, and earn up to three stars per stage: catch the suspect, finish with 30 seconds left, and drive a clean run with no crashes. Every crash damages your car; 20 crashes and it is wrecked. Music settings live in the pause menu.</span></div>
@@ -470,7 +470,13 @@ function setupStage(n){
  air={y:roadYAt(PZ),vy:0,air:false};sus.y=roadYAt(sus.z);sus.vy=0;sus.air=false;
  setState('brief');
 }
-function setState(s){{const bw=document.getElementById('bw');if(bw){const v=s==='chase'||s==='count'?'':'hidden';bw.style.visibility=v;document.getElementById('bs').style.visibility=v}}state=s;stateT=0}
+function radioLine(){const c=String(st.car||'vehicle').toLowerCase(),an=/^[aeiou]/.test(c)?'an':'a';return `Unit 7, suspect is in ${an} ${c}. Chase them down and bring them in.`}
+function radioCall(){try{if(!ac||muted)return;const t=ac.currentTime;noise(.32,.35,1900,t);tone(1250,.07,'square',.12,undefined,t+.02);
+  const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(radioLine().replace('Unit 7','Unit seven'));
+  const vs=ss.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=vs.find(v=>/Daniel|Alex|Fred|Google UK English Male|Aaron|Arthur|Rishi/i.test(v.name))||vs.find(v=>/en-(US|GB)/i.test(v.lang))||vs[0]||null;
+  u.rate=1.08;u.pitch=.82;u.volume=1;u.onend=()=>{if(ac&&!muted){const t2=ac.currentTime;tone(1250,.06,'square',.1,undefined,t2);noise(.22,.28,1900,t2+.05)}};setTimeout(()=>{if(state==='brief'||state==='count')ss.speak(u)},380)}catch(e){}}
+function radioStop(){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
+function setState(s){if(s==='brief')radioCall();else if(s!=='count'&&s!=='chase')radioStop();{const bw=document.getElementById('bw');if(bw){const v=s==='chase'||s==='count'?'':'hidden';bw.style.visibility=v;document.getElementById('bs').style.visibility=v}}state=s;stateT=0}
 function roadYAt(z){const s=findSeg(z),t=pctOf(z);return lerp(s.p1.world.y,s.p2.world.y,t)}
 // simple ballistic hop: leave the road when it falls away faster than gravity can follow, land when we meet it again
 function airSim(o,z,dt){const ry=roadYAt(z);
@@ -1736,17 +1742,47 @@ function overlays(){
   if(blink&&menu.hidden)txt(`${tap} to choose a save`,W/2,H*.68,24,'#fff');
   txt('High score '+String(Math.floor(best)).padStart(7,'0'),W/2,H*.9,15,'#cdb8f5');
  }else if(state==='brief'){
-  panel(W/2-330,H/2-150,660,300,st.edge);
-  txt('DISPATCH TO UNIT 7',W/2-300,H/2-108,15,st.edge,'left');
-  txt(mode==='endless'?`Endless · suspect ${endCount+1}`:`Stage ${stage}: ${st.name}`,W/2-300,H/2-72,30,'#fff','left','Audiowide',0,400);
-  {const tag=sus&&sus.boss?'BOSS CHASE · ARMOURED, ENRAGES AT HALF DAMAGE':mode==='bounty'&&bountyMod?'DAILY BOUNTY · '+bountyMod[1].toUpperCase()+' · DOUBLE MERIT':'';if(tag)txt(tag,W/2+300,H/2-72-34,13,sus&&sus.boss?'#ff3355':'#ffd23d','right',undefined,0,700)}
-  let y=H/2-34;
-  [['Suspect',st.who],['Vehicle',st.car],['Wanted for',st.crime]].forEach(([k,v])=>{txt(k,W/2-300,y,14,'#cdb8f5','left',undefined,0,500);y=wrapText(v,W/2-190,y,280,20,16,'#fff')+4});
-  txt(dif().name.toUpperCase(),W/2+300,H/2-108,15,dif().col,'right');
-  txt(`★ Catch them   ★ ${STAR_TIME}s left on the clock   ★ No crashes`,W/2-300,H/2+100,15,'#ffd23d','left',undefined,0,600);
-  drawCar(W/2+200,H/2+40,.17*(st.type==='truck'?.75:1),st.col,{glow:0,type:st.type});
-  txt(st.tip,W/2-300,H/2+130,14,st.edge,'left',undefined,0,500);
-  if(blink)txt(`${tap} to roll`,W/2,H/2+190,20,'#fff');
+  // dispatch cutscene: live air-unit view of the suspect on the left, case file on the right
+  const T=stateT,PX=W/2-372,PY=H/2-190,PW=744,PH=380;panel(PX,PY,PW,PH,st.edge);
+  const vx=PX+18,vy=PY+44,vw=344,vh=208;
+  txt('DISPATCH TO UNIT 7',PX+18,PY+30,15,st.edge,'left');
+  if(Math.floor(T*2)%2===0){ctx.fillStyle='#ff2e4a';ctx.beginPath();ctx.arc(vx+vw-58,PY+25,5,0,7);ctx.fill()}txt('LIVE',vx+vw,PY+30,13,'#ff2e4a','right',undefined,0,700);
+  ctx.save();ctx.beginPath();ctx.rect(vx,vy,vw,vh);ctx.clip();
+  {const sk=st.sky||['#0b0220','#3a0b62','#ff3d8b'],hz=vy+vh*.36,g1=ctx.createLinearGradient(0,vy,0,hz);g1.addColorStop(0,sk[0]);g1.addColorStop(.6,sk[1]);g1.addColorStop(1,sk[2]);ctx.fillStyle=g1;ctx.fillRect(vx,vy,vw,hz-vy);
+   ctx.fillStyle=st.ground;ctx.fillRect(vx,hz,vw,vy+vh-hz);
+   const cx=vx+vw/2+Math.sin(T*.7)*18,rw=vw*.62;ctx.fillStyle=st.road[1];ctx.beginPath();ctx.moveTo(cx-6,hz);ctx.lineTo(cx+6,hz);ctx.lineTo(cx+rw,vy+vh);ctx.lineTo(cx-rw,vy+vh);ctx.fill();
+   ctx.strokeStyle=st.edge;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-6,hz);ctx.lineTo(cx-rw,vy+vh);ctx.moveTo(cx+6,hz);ctx.lineTo(cx+rw,vy+vh);ctx.stroke();
+   ctx.fillStyle=st.lane||'#ffffff';for(let k=0;k<7;k++){const z=((k/7+T*.9)%1),z2=Math.min(1,z+.06),y1=hz+(vy+vh-hz)*z*z,y2=hz+(vy+vh-hz)*z2*z2,w1=1+z*z*7,w2=1+z2*z2*7;ctx.beginPath();ctx.moveTo(cx-w1,y1);ctx.lineTo(cx+w1,y1);ctx.lineTo(cx+w2,y2);ctx.lineTo(cx-w2,y2);ctx.fill()}
+   // suspect pulls away and weaves
+   const away=Math.min(1,T/6),sc=.15*(1-away*.45)*(st.type==='truck'?.78:1),sy=vy+vh*(.9-away*.22),sx=cx+Math.sin(T*2.3)*rw*.28*(1-away*.4);
+   ctx.globalAlpha=.35;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(sx,sy+2,sc*420,sc*70,0,0,7);ctx.fill();ctx.globalAlpha=1;
+   drawCar(sx,sy,sc,st.col,{glow:0,type:st.type});
+   // pursuit lights washing the frame
+   const ph=Math.floor(T*6)%2;ctx.globalAlpha=.22+.12*Math.sin(T*24);const lg=ctx.createLinearGradient(vx,0,vx+vw,0);lg.addColorStop(0,ph?'#ff2040':'#00000000');lg.addColorStop(.25,'#00000000');lg.addColorStop(.75,'#00000000');lg.addColorStop(1,ph?'#00000000':'#2060ff');ctx.fillStyle=lg;ctx.fillRect(vx,vy,vw,vh);ctx.globalAlpha=1;
+   ctx.fillStyle='rgba(0,0,0,.18)';for(let yy=vy;yy<vy+vh;yy+=3)ctx.fillRect(vx,yy,vw,1);
+   // camera crosshair on the suspect
+   ctx.strokeStyle='#ffffffaa';ctx.lineWidth=1.5;const bx=sc*330,by=sc*230;for(const[ax,ay]of[[-1,-1],[1,-1],[-1,1],[1,1]]){ctx.beginPath();ctx.moveTo(sx+ax*bx,sy-by*.6+ay*by*.7-ay*10);ctx.lineTo(sx+ax*bx,sy-by*.6+ay*by*.7);ctx.lineTo(sx+ax*bx-ax*12,sy-by*.6+ay*by*.7);ctx.stroke()}
+  }
+  // mugshot inset
+  {const mx=vx+8,my=vy+8,mw=70,mh=78;ctx.fillStyle='#cfd3dc';ctx.fillRect(mx,my,mw,mh);ctx.save();ctx.beginPath();ctx.rect(mx,my,mw,mh);ctx.clip();const fm=FEM.test(st.who),tw=/twins|brothers/i.test(st.who);
+   if(tw){drawFace(mx+mw*.32,my+mh*.66,.26,stage*7+1,st.col,fm);drawFace(mx+mw*.7,my+mh*.66,.26,stage*7+1+(/twins/i.test(st.who)?0:3),st.col,fm)}else drawFace(mx+mw/2,my+mh*.68,.31,stage*7+1,st.col,fm);ctx.restore();
+   ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.strokeRect(mx,my,mw,mh);txt('WANTED',mx+mw/2,my+mh+14,11,'#ffd23d','center',undefined,0,800)}
+  txt('AIR UNIT 2 · '+(mode==='endless'?'ENDLESS':'STAGE '+stage),vx+vw-8,vy+vh-8,11,'#ffffffcc','right',undefined,0,700);
+  ctx.restore();ctx.strokeStyle=st.edge;ctx.lineWidth=2;ctx.strokeRect(vx,vy,vw,vh);
+  // radio caption with a live level meter
+  {const line=radioLine(),n=Math.max(0,Math.floor((T-.45)*24)),ry=vy+vh+22,talk=T>.45&&n<line.length+8;
+   for(let k=0;k<12;k++){const h=talk?4+Math.abs(Math.sin(T*17+k*1.7)*Math.cos(T*7+k))*16:3;ctx.fillStyle=k<8?'#3dffb0':k<11?'#ffd23d':'#ff3355';ctx.fillRect(vx+k*7,ry+6-h/2,4,h)}
+   txt('RADIO',vx+92,ry+11,12,'#3dffb0','left',undefined,0,800);
+   wrapText('"'+line.slice(0,n)+(n<line.length?'':'"'),vx,ry+34,vw,18,15,'#ffffff')}
+  // case file
+  const rx=PX+384,rw2=PW-384-18;
+  txt(dif().name.toUpperCase(),PX+PW-18,PY+30,15,dif().col,'right');
+  {const tag=sus&&sus.boss?'BOSS · ARMOURED, ENRAGES AT HALF DAMAGE':mode==='bounty'&&bountyMod?'DAILY BOUNTY · '+bountyMod[1].toUpperCase()+' · DOUBLE MERIT':'';if(tag)txt(tag,PX+PW-18,PY+50,11,sus&&sus.boss?'#ff3355':'#ffd23d','right',undefined,0,700)}
+  let y=wrapText(mode==='endless'?`Endless · suspect ${endCount+1}`:`Stage ${stage}: ${st.name}`,rx,PY+80,rw2,30,26,'#fff')+8;
+  [['Suspect',st.who],['Vehicle',st.car],['Wanted for',st.crime]].forEach(([k,v])=>{txt(k,rx,y,13,'#cdb8f5','left',undefined,0,500);y=wrapText(v,rx,y+19,rw2,19,15,'#fff')+8});
+  y=wrapText(st.tip,rx,y+4,rw2,18,13,st.edge)+10;
+  wrapText(`★ Catch them  ★ ${STAR_TIME}s left  ★ No crashes`,rx,Math.max(y,PY+PH-64),rw2,18,13,'#ffd23d');
+  if(blink)txt(`${tap} to roll`,W/2,PY+PH+28,20,'#fff');
  }else if(state==='count'){
   const n=3-Math.floor(stateT);if(n>0)txt(String(n),W/2,H*.42,110,'#fff','center','Audiowide',30,400);
  }else if(state==='busted'){
