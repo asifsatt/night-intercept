@@ -179,7 +179,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
      <label class="opt"><input type="radio" name="mm" value="off"><span><b>Game music off</b>Start your Spotify playlist first, then play over it</span></label>
     </div>
     <div class="row"><label for="mfiles" class="fbtn">Choose music files</label><input type="file" id="mfiles" accept="audio/*" multiple class="vh"><span id="mnow" class="small"></span></div>
-    <div class="row"><label for="mvol">Music volume</label><input type="range" id="mvol" min="0" max="100" value="70"></div>
+    <div class="row"><label for="mvol">Music volume</label><input type="range" id="mvol" min="0" max="100" value="40"></div>
     <p class="note">Spotify can't play inside the game itself. Files you pick play only on this device and need choosing again after the game reloads.</p>
     <div class="row"><button id="mDone">Done</button></div>
    </div>
@@ -2098,8 +2098,9 @@ function overlays(){
 }
 
 /* ---------- audio ---------- */
-let engLope=null,ac=null,mg,musG,engO,eng2,engS,engLfo,roarF,roarG,turbO,turb2,turbG,turbF,rpmCur=850,lastTurbo=0,windG,skidO,skidG,nb0,lastGear=0,engG,engF,sirO,sirG,nb,nextT=0,stepN=0;
-const music={mode:'synth',vol:70};try{Object.assign(music,JSON.parse(localStorage.getItem('ni-music')||'{}'))}catch(e){}
+let engLope=null,ac=null,mg,musG,engO,eng2,engS,engLfo,roarF,roarG,turbO,turb2,turbG,turbF,rpmCur=850,lastTurbo=0,windG,skidO,skidG,nb0,lastGear=0,engG,engF,sirO,sirG,sirO2,sirF,sirG2,nb,nextT=0,stepN=0;
+const music={mode:'synth',vol:40};try{Object.assign(music,JSON.parse(localStorage.getItem('ni-music')||'{}'))}catch(e){}
+if(!music.vd){if(music.vol===70)music.vol=40;music.vd=2}
 const mus=new Audio();mus.preload='auto';let playlist=[],plIdx=0;
 mus.addEventListener('ended',()=>{if(playlist.length){plIdx=(plIdx+1)%playlist.length;mus.src=playlist[plIdx].url;mus.play().catch(()=>{});updNow()}});
 function setSession(){try{if(navigator.audioSession)navigator.audioSession.type=music.mode==='off'?'ambient':'playback'}catch(e){}}
@@ -2132,7 +2133,7 @@ function audioInit(){
  const ws=ac.createBufferSource(),wf=ac.createBiquadFilter();windG=ac.createGain();windG.gain.value=0;
  ws.buffer=nb0;ws.loop=true;wf.type='bandpass';wf.frequency.value=700;wf.Q.value=.6;ws.connect(wf);wf.connect(windG);windG.connect(mg);ws.start();
  skidO=ac.createOscillator();skidO.type='sawtooth';const skf=ac.createBiquadFilter();skf.type='bandpass';skf.frequency.value=1400;skf.Q.value=8;skidG=ac.createGain();skidG.gain.value=0;skidO.connect(skf);skf.connect(skidG);skidG.connect(mg);skidO.start();
- sirO=ac.createOscillator();sirO.type='triangle';sirG=ac.createGain();sirG.gain.value=0;sirO.connect(sirG);sirG.connect(mg);sirO.start();
+ sirO=ac.createOscillator();sirO.type='triangle';sirG=ac.createGain();sirG.gain.value=0;sirO.connect(sirG);sirG.connect(mg);sirO.start();sirO2=ac.createOscillator();sirO2.type='sawtooth';sirF=ac.createBiquadFilter();sirF.type='bandpass';sirF.frequency.value=1500;sirF.Q.value=.8;sirG2=ac.createGain();sirG2.gain.value=.55;sirO2.connect(sirF);sirF.connect(sirG2);sirG2.connect(sirG);sirO2.start();
  nb=ac.createBuffer(1,ac.sampleRate*1.5,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  nextT=ac.currentTime+.1;
  const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0); // iOS unlock
@@ -2249,7 +2250,7 @@ function audioTick(){if(!ac)return;const t=ac.currentTime,sp=speed/MAXS,hush=pau
  windG.gain.setTargetAtTime(hush?0:sp*sp*.05,t,.2);
  const cv=findSeg(pos+PZ).curve,sk=state==='chase'&&sp>.55&&Math.abs(steerVis)>.55&&(Math.abs(cv)>2||Math.abs(steerVis)>.9)?.035*Math.min(1,sp):0;
  skidO.frequency.setTargetAtTime(380+Math.random()*90,t,.03);skidG.gain.setTargetAtTime(hush?0:sk,t,.06);
- const siren=(state==='chase'&&sus&&(sus.caught||susD()<20000))||state==='arrest';sirO.frequency.setTargetAtTime(Math.floor(totalT*2.4)%2?960:720,t,.02);sirG.gain.setTargetAtTime(siren&&!hush?.03:0,t,.05);
+ const close=state==='chase'&&sus&&sus.caught||state==='arrest',siren=close||(state==='chase'&&sus&&susD()<20000);const sf=close?600+340*(.5-.5*Math.cos(totalT*Math.PI*2/1.6)):(Math.floor(totalT*2.4)%2?960:720);sirO.frequency.setTargetAtTime(sf,t,.02);sirO2.frequency.setTargetAtTime(sf,t,.02);sirG.gain.setTargetAtTime(siren&&!hush?(close?.1:.05):0,t,.05);if(musG&&music.mode==='synth')musG.gain.setTargetAtTime(music.vol/100*.9*(close&&!hush?.55:1),t,.25);
  if(nextT<t-.3)nextT=t+.05;
  const on=!hush&&state!=='over'&&music.mode==='synth';
  while(nextT<t+.12){if(on)playStep(stepN,nextT);stepN++;nextT+=60/curTrack().bpm/4}
@@ -2397,7 +2398,7 @@ $('oLevels').onclick=()=>{setState('title');openMenu(curSlot>=0&&slots[curSlot]?
 function recordClear(){if(curSlot<0||!slots[curSlot])return;const sl=slots[curSlot],i=(stage-1)%NS;sl.cleared[i]=true;sl.stars=sl.stars||{};sl.diff=sl.diff||{};const nS=starsNow.filter(Boolean).length;sl.stars[i+1]=Math.max(Number(sl.stars[i+1])||0,nS);sl.diff[i+1]=Math.max(Number(sl.diff[i+1]??-1),diffIdx);sl.best[i+1]=Math.max(Number(sl.best[i+1])||0,Math.floor(score-stageScore));sl.hi=Math.max(Number(sl.hi)||0,Math.floor(score));saveSlots()}
 function syncMusicUI(){for(const r of document.querySelectorAll('input[name=mm]'))r.checked=r.value===music.mode;$('mvol').value=music.vol;updNow()}
 function updNow(){$('mnow').textContent=music.mode==='synth'?`Built-in soundtrack: ${TRACKS.length} original tracks. Now: ${curTrack().name}`:playlist.length?`${playlist.length} file${playlist.length>1?'s':''} loaded. Playing: ${playlist[plIdx].name}`:'No files chosen yet'}
-function saveMusic(){try{localStorage.setItem('ni-music',JSON.stringify({mode:music.mode,vol:music.vol}))}catch(e){}}
+function saveMusic(){try{localStorage.setItem('ni-music',JSON.stringify({mode:music.mode,vol:music.vol,vd:2}))}catch(e){}}
 document.querySelectorAll('input[name=mm]').forEach(r=>r.addEventListener('change',()=>{music.mode=r.value;saveMusic();setSession();syncMusic()}));
 $('mvol').addEventListener('input',e=>{music.vol=+e.target.value;saveMusic();syncMusic()});
 $('mfiles').addEventListener('change',e=>{const f=[...e.target.files].filter(x=>x.type.startsWith('audio')||/\.(mp3|m4a|aac|wav|ogg|flac)$/i.test(x.name));if(!f.length)return;
