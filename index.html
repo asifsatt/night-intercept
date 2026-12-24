@@ -174,7 +174,7 @@ kbd{font:700 13px "Chakra Petch",sans-serif;padding:1px 6px;border:1px solid #6b
    <div id="vOver" class="view" hidden><h2 id="overHead">Suspect escaped</h2><div class="col"><button id="oRetry">Retry stage</button><button id="oLevels">Stage select</button></div></div>
    <div id="vMusic" class="view" hidden><h2>Music</h2>
     <div class="opts">
-     <label class="opt"><input type="radio" name="mm" value="synth"><span><b>Built-in synthwave</b>A different track on every stage</span></label>
+     <label class="opt"><input type="radio" name="mm" value="synth"><span><b>Built-in synthwave</b>18 original fast tracks, a different one on each stage</span></label>
      <label class="opt"><input type="radio" name="mm" value="files"><span><b>My music files</b>MP3, AAC or WAV files saved on your phone or computer</span></label>
      <label class="opt"><input type="radio" name="mm" value="off"><span><b>Game music off</b>Start your Spotify playlist first, then play over it</span></label>
     </div>
@@ -296,7 +296,7 @@ const ARMS=[
  {id:'nitro',name:'Nitro Ram',passive:1,col:'#ffb03d',desc:'Upgrade for the whole stage: rams while turbo is on do triple damage.'}];
 const ARM=id=>ARMS.find(a=>a.id===id);
 const RANKS=[['Rookie',0],['Officer',3000],['Detective',8000],['Sergeant',15000],['Lieutenant',24000],['Captain',35000],['Commissioner',50000]];
-const CAR_RANK={v8:0,f12:0,fb8:0,w12:0,s9:0,zv:0,r8:0,t6:0,es:0,vs:0},ARM_RANK={emp:0,stinger:0,missile:0,dart:1,bars:1,block:2,shotgun:2,hook:3,heli:4,nitro:5};
+const CAR_RANK={v8:0,f12:0,fb8:0,w12:0,s9:0,zv:0,r8:0,t6:0,es:0,vs:0,hy:0,hv:0},ARM_RANK={emp:0,stinger:0,missile:0,dart:1,bars:1,block:2,shotgun:2,hook:3,heli:4,nitro:5};
 const PARTNERS=[{id:'jax',name:'Jax',perk:'Steady all-rounder',desc:'Balanced aim, reload and turbo. A safe pick for any stage.',r:0},{id:'reyes',name:'Reyes',perk:'Reloads almost twice as fast',desc:'Reloads in 1.45s instead of 2.6s, so less waiting between bursts.',r:1},{id:'kowalski',name:'Kowalski',perk:'Sharpshooter: 20% more hits',desc:'More shots land on the suspect, so takedowns come faster.',r:2},{id:'tanaka',name:'Tanaka',perk:'Turbo lasts 40% longer',desc:'Each turbo runs 4.5s instead of 3.2s. Best for turbo catch-ups.',r:3},{id:'okafor',name:'Okafor',perk:'Carries 45 rounds, not 30',desc:'Longer bursts before every reload: 45 rounds a magazine.',r:4}];
 const ROUTES=[{id:'std',name:'Standard route',perk:'Normal time and Merit',desc:'The usual clock and the usual Merit reward.'},{id:'fast',name:'Fast lane',perk:'10s less time, Merit x1.5',desc:'Ten seconds less on the clock, but you earn half as much Merit again.'},{id:'safe',name:'Safe road',perk:'10s more time',desc:'Ten extra seconds on the clock. Merit stays normal.'}];
 const ACH=[['first','First Collar','Catch your first suspect'],['clean','Clean Driver','Clear a stage without crashing'],['stars','Gold Shield','Get 3 stars on a stage'],['boss','Boss Breaker','Bring down a boss suspect'],['missile','Fire and Forget','Finish a suspect with a missile'],['hook','Reeled In','Bust a suspect after hooking them'],['jumps','Airtime','Land 10 jumps'],['near','Close Shave','Make 50 near misses'],['ten','Ten Down','Catch 10 suspects'],['all','Most Wanted List','Clear all 31 stages'],['bounty','Bounty Hunter','Complete a daily bounty'],['endless','Night Shift','Catch 5 suspects in one endless run'],['brass','Top Brass','Reach Commissioner']];
@@ -488,7 +488,7 @@ function setupStage(n){
  buildTrack(1009+n*7919);buildBg();
  pos=0;speed=0;px=0;turbos=3;turboT=0;ammo=partner()==='okafor'?45:30;reloadT=0;fireCD=0;gunUp=0;gunHold=0;tracers=[];ramCD=0;hazards=[];oilT=0;loadArms();missiles=[];booms=[];empFx=0;shots=[];parts=[];banners=[];
  const lap=Math.floor((n-1)/STAGES.length);
- promoSeen=false;stRamp=idx/Math.max(1,STAGES.length-1);const D=dif();crashes=0;wrecked=false;smoke=[];susFx=[];starsNow=[false,false,false];nearN=0;nearPop=0;
+ promoSeen=false;stepN=0;stRamp=idx/Math.max(1,STAGES.length-1);const D=dif();crashes=0;wrecked=false;smoke=[];susFx=[];starsNow=[false,false,false];nearN=0;nearPop=0;
  time=85+D.time-Math.min(10,lap*4);
  // suspect pace and head start are worked out from the clock, so every stage can be caught:
  // flat out without turbo you reach them at 50/60/68% of the time limit (Rookie/Normal/Pursuit); turbo and near misses buy the rest
@@ -1134,6 +1134,91 @@ function drawF355(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  k.flames([-.33,-.25,.25,.33],.14,o);
  k.siren(0,.9,o);
  return{gx:X(-.3)+S(.75),gy:Y(.75)}}
+// hybrid V6 mid-engine (296-style tail): slim smoked lamps either side of a full-width black spoiler bar, perforated vents, mesh band and one split centre exhaust
+function drawHy(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
+ ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.07,0,0,7);ctx.fill();
+ k.tyre(-.5,-.31,.25);k.tyre(.31,.5,.25);
+ for(const sg of[-1,1]){k.rr(sg<0?-.53:.45,.63,sg<0?-.45:.53,.685,.015);ctx.fillStyle=k.vg(.63,.685,[B[2],B[0]]);ctx.fill()}
+ // low cabin with buttresses sweeping into the haunches
+ const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.47,.58));ctx.bezierCurveTo(...P(-.42,.7),...P(-.36,.79),...P(-.26,.8));ctx.lineTo(...P(.26,.8));ctx.bezierCurveTo(...P(.36,.79),...P(.42,.7),...P(.47,.58));ctx.closePath()};
+ cab();ctx.fillStyle=k.vg(.58,.8,[B[3],B[2],B[1],B[0]]);ctx.fill();
+ ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.24),Y(.8),w*.48,Math.max(1,h*.012));
+ // dark visor around the rear screen
+ const vis=()=>{ctx.beginPath();ctx.moveTo(...P(-.36,.6));ctx.bezierCurveTo(...P(-.34,.7),...P(-.3,.75),...P(-.22,.77));ctx.lineTo(...P(.22,.77));ctx.bezierCurveTo(...P(.3,.75),...P(.34,.7),...P(.36,.6));ctx.closePath()};
+ vis();ctx.fillStyle=k.vg(.6,.77,['#07080c','#12141c','#1c2030']);ctx.fill();
+ k.rr(-.18,.69,.18,.755,.01);ctx.fillStyle=k.vg(.69,.755,['#2a3448','#5a6a86']);ctx.fill();ctx.fillStyle='#0a0c12';ctx.fillRect(X(-.04),Y(.745),w*.08,h*.012);
+ // body: wide haunches, rounded tail
+ const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.38,.1));ctx.lineTo(...P(.38,.1));ctx.quadraticCurveTo(...P(.5,.11),...P(.51,.26));ctx.bezierCurveTo(...P(.54,.42),...P(.54,.55),...P(.49,.62));ctx.quadraticCurveTo(...P(.43,.65),...P(.36,.62));
+  ctx.quadraticCurveTo(...P(0,.6),...P(-.36,.62));ctx.quadraticCurveTo(...P(-.43,.65),...P(-.49,.62));ctx.bezierCurveTo(...P(-.54,.55),...P(-.54,.42),...P(-.51,.26));ctx.quadraticCurveTo(...P(-.5,.11),...P(-.38,.1));ctx.closePath()};
+ body();ctx.fillStyle=k.vg(.1,.65,[B[3],B[2],B[1],B[0],B[1]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
+ ctx.save();body();ctx.clip();
+ let g=ctx.createLinearGradient(0,Y(.65),0,Y(.1));g.addColorStop(0,'#ffffff00');g.addColorStop(.1,'#ffffff55');g.addColorStop(.22,'#ffffff00');g.addColorStop(.55,'#ffffff00');g.addColorStop(.6,'#ffffff35');g.addColorStop(.68,'#ffffff00');g.addColorStop(1,'#00000055');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
+ g=ctx.createLinearGradient(X(-.54),0,X(.54),0);g.addColorStop(0,'#00000090');g.addColorStop(.16,'#00000000');g.addColorStop(.84,'#00000000');g.addColorStop(1,'#00000090');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
+ ctx.restore();body();k.edge(col,o);
+ // full-width black spoiler bar
+ k.rr(-.27,.5,.27,.53,.012);ctx.fillStyle=k.vg(.5,.53,['#050507','#24262e']);ctx.fill();ctx.fillStyle='#ffffff30';ctx.fillRect(X(-.25),Y(.528),w*.5,Math.max(1,h*.005));
+ // slim smoked lamps, two segments with a notch
+ const red=o.brake?'#ff3a4a':'#b8121c';
+ for(const sg of[-1,1]){for(const[a,b2,v0,v1]of[[.285,.36,.492,.532],[.37,.47,.494,.53]]){k.rr(Math.min(sg*a,sg*b2),v0,Math.max(sg*a,sg*b2),v1,.012);ctx.fillStyle='#2a1216';ctx.fill();
+   k.rr(Math.min(sg*(a+.008),sg*(b2-.008)),v0+.012,Math.max(sg*(a+.008),sg*(b2-.008)),v0+.022,.005);ctx.fillStyle=red;ctx.fill()}
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.38),Y(.51),w*(o.brake?.15:.045),'#ff2030');ctx.globalCompositeOperation='source-over'}
+  // perforated vent below each lamp
+  const pv=()=>k.pth([[sg*.14,.455],[sg*.46,.46],[sg*.44,.42],[sg*.2,.405]]);pv();ctx.fillStyle='#1a0608';ctx.fill();
+  if(w>40){ctx.save();pv();ctx.clip();ctx.fillStyle='#5a1a1e';const ds=Math.max(1,w*.0045);for(let u=.14;u<.47;u+=.012)for(let v=.405;v<.46;v+=.011)ctx.fillRect(X(sg*u)+S(v),Y(v),ds,ds);ctx.restore()}}
+ // black mesh band with the centre exhaust
+ const mb=()=>k.pth([[-.46,.39],[.46,.39],[.44,.33],[.36,.27],[-.36,.27],[-.44,.33]]);mb();ctx.fillStyle='#0c0d10';ctx.fill();
+ if(w>40){ctx.save();mb();ctx.clip();ctx.fillStyle='#2a2c34';const ds=Math.max(1,w*.004);for(let u=-.46;u<.46;u+=.011)for(let v=.27;v<.39;v+=.011)ctx.fillRect(X(u+(Math.round(v*90)%2)*.0055)+S(v),Y(v),ds,ds);ctx.restore()}
+ k.pth([[-.11,.375],[.11,.375],[.09,.315],[-.09,.315]]);ctx.fillStyle=k.vg(.315,.375,['#7a808e','#e8ecf4','#a8aebc']);ctx.fill();
+ for(const u of[-.038,.038]){ctx.fillStyle='#050506';ctx.beginPath();ctx.ellipse(X(u)+S(.345),Y(.345),w*.042,h*.042,0,0,7);ctx.fill()}
+ k.flames([-.038,.038],.345,o);
+ // plate panel and carbon diffuser with fins and small reflectors
+ k.rr(-.14,.17,.14,.255,.008);ctx.fillStyle='#16171c';ctx.fill();ctx.fillStyle='#e8e8ee';ctx.fillRect(X(-.1),Y(.22),w*.2,Math.max(1,h*.014));
+ ctx.beginPath();ctx.moveTo(...P(-.46,.2));ctx.lineTo(...P(-.15,.2));ctx.lineTo(...P(-.15,.16));ctx.lineTo(...P(.15,.16));ctx.lineTo(...P(.15,.2));ctx.lineTo(...P(.46,.2));ctx.lineTo(...P(.4,.05));ctx.lineTo(...P(-.4,.05));ctx.closePath();ctx.fillStyle=k.vg(.05,.2,['#050507','#1e2028']);ctx.fill();
+ ctx.fillStyle='#34363e';for(const u of[-.3,-.18,-.06,.06,.18,.3]){k.pth([[u-.008,.16],[u+.008,.16],[u+.004,.04],[u-.004,.04]]);ctx.fill()}
+ for(const sg of[-1,1]){k.rr(Math.min(sg*.27,sg*.37),.165,Math.max(sg*.27,sg*.37),.18,.004);ctx.fillStyle=o.brake?'#ff5060':'#6a1018';ctx.fill()}
+ k.siren(0,.82,o);
+ return{gx:X(-.3)+S(.75),gy:Y(.75)}}
+// twin-turbo V8 mid-engine (F8-style tail): four round ring lamps, clear louvred engine window between buttresses, lip spoiler with a duct, twin pipes, finned diffuser
+function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
+ ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.07,0,0,7);ctx.fill();
+ k.tyre(-.5,-.31,.25);k.tyre(.31,.5,.25);
+ for(const sg of[-1,1]){k.rr(sg<0?-.52:.43,.72,sg<0?-.43:.52,.79,.015);ctx.fillStyle=k.vg(.72,.79,[B[2],B[0]]);ctx.fill();ctx.fillStyle='#0a0a10';ctx.fillRect(X(sg<0?-.44:.4),Y(.745),w*.04,h*.02)}
+ // engine cover between flying buttresses
+ const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.45,.58));ctx.bezierCurveTo(...P(-.4,.72),...P(-.33,.88),...P(-.22,.9));ctx.lineTo(...P(.22,.9));ctx.bezierCurveTo(...P(.33,.88),...P(.4,.72),...P(.45,.58));ctx.closePath()};
+ cab();ctx.fillStyle=k.vg(.58,.9,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.2),Y(.9),w*.4,Math.max(1,h*.012));
+ for(const sg of[-1,1]){k.pth([[sg*.25,.62],[sg*.31,.62],[sg*.255,.86],[sg*.225,.86]]);ctx.fillStyle='#050608';ctx.fill()}
+ const win=()=>k.pth([[-.24,.62],[.24,.62],[.21,.86],[-.21,.86]]);win();ctx.fillStyle=k.vg(.62,.86,['#0a1418','#1a3038','#3a5a66']);ctx.fill();
+ ctx.save();win();ctx.clip();ctx.fillStyle='#8ab0bc40';ctx.fillRect(X(-.14),Y(.76),w*.28,h*.05);ctx.strokeStyle='#5a7a86';ctx.lineWidth=Math.max(.6,w*.003);ctx.strokeRect(X(-.14),Y(.76),w*.28,h*.05);
+  ctx.fillStyle='#050608';for(const v of[.66,.73,.8])ctx.fillRect(X(-.17),Y(v),w*.34,Math.max(1,h*.012));ctx.restore();
+ // body
+ const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.38,.1));ctx.lineTo(...P(.38,.1));ctx.quadraticCurveTo(...P(.5,.11),...P(.51,.26));ctx.bezierCurveTo(...P(.54,.42),...P(.53,.56),...P(.48,.62));ctx.quadraticCurveTo(...P(.42,.64),...P(.34,.62));
+  ctx.lineTo(...P(-.34,.62));ctx.quadraticCurveTo(...P(-.42,.64),...P(-.48,.62));ctx.bezierCurveTo(...P(-.53,.56),...P(-.54,.42),...P(-.51,.26));ctx.quadraticCurveTo(...P(-.5,.11),...P(-.38,.1));ctx.closePath()};
+ body();ctx.fillStyle=k.vg(.1,.64,[B[3],B[2],B[1],B[0],B[1]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
+ ctx.save();body();ctx.clip();
+ let g=ctx.createLinearGradient(0,Y(.64),0,Y(.1));g.addColorStop(0,'#ffffff00');g.addColorStop(.06,'#ffffff60');g.addColorStop(.16,'#ffffff00');g.addColorStop(.5,'#ffffff00');g.addColorStop(.58,'#ffffff30');g.addColorStop(.66,'#ffffff00');g.addColorStop(1,'#00000055');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
+ g=ctx.createLinearGradient(X(-.54),0,X(.54),0);g.addColorStop(0,'#00000090');g.addColorStop(.16,'#00000000');g.addColorStop(.84,'#00000000');g.addColorStop(1,'#00000090');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
+ ctx.restore();body();k.edge(col,o);
+ // lip spoiler and the duct below it with the high brake light
+ ctx.strokeStyle='#00000055';ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(...P(-.44,.57));ctx.quadraticCurveTo(...P(0,.6),...P(.44,.57));ctx.stroke();
+ k.rr(-.15,.535,.15,.565,.012);ctx.fillStyle='#08080b';ctx.fill();k.rr(-.1,.55,.1,.558,.003);ctx.fillStyle=o.brake?'#ff4a5a':'#5a0a10';ctx.fill();
+ // four ring lamps
+ for(const sg of[-1,1])for(const u of[.29,.4]){const cx=X(sg*u)+S(.49),cy=Y(.49),r=w*.043;
+  ctx.fillStyle='#0a0406';ctx.beginPath();ctx.arc(cx,cy,r*1.12,0,7);ctx.fill();
+  ctx.fillStyle=o.brake?'#7a1810':'#2a0608';ctx.beginPath();ctx.arc(cx,cy,r*.82,0,7);ctx.fill();
+  ctx.strokeStyle=o.brake?'#ffd0b0':'#ff5a30';ctx.lineWidth=Math.max(1.2,r*.24);ctx.shadowColor='#ff3a1a';ctx.shadowBlur=w>40?r*.8:0;ctx.beginPath();ctx.arc(cx,cy,r*.84,0,7);ctx.stroke();ctx.shadowBlur=0;
+  ctx.fillStyle='#ff6a4a40';ctx.beginPath();ctx.arc(cx-r*.2,cy-r*.2,r*.25,0,7);ctx.fill();
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(cx,cy,w*(o.brake?.12:.05),'#ff3a1a');ctx.globalCompositeOperation='source-over'}}
+ // dark angled vents on the outer corners
+ for(const sg of[-1,1]){k.pth([[sg*.47,.45],[sg*.515,.42],[sg*.49,.26],[sg*.43,.29]]);ctx.fillStyle=k.vg(.26,.45,['#050507','#1a1c22']);ctx.fill()}
+ // lower bumper, red reflectors, twin pipes, finned diffuser
+ ctx.beginPath();ctx.moveTo(...P(-.45,.25));ctx.quadraticCurveTo(...P(0,.27),...P(.45,.25));ctx.lineTo(...P(.42,.12));ctx.lineTo(...P(-.42,.12));ctx.closePath();ctx.fillStyle=k.vg(.12,.27,['#050507','#18191e']);ctx.fill();
+ for(const sg of[-1,1]){k.rr(Math.min(sg*.3,sg*.42),.255,Math.max(sg*.3,sg*.42),.268,.004);ctx.fillStyle=o.brake?'#ff5060':'#8a1018';ctx.fill()}
+ k.rr(-.12,.29,.12,.36,.008);ctx.fillStyle='#e9e6f2';ctx.fill();ctx.fillStyle='#6d7084';ctx.fillRect(X(-.08),Y(.33),w*.16,Math.max(1,h*.016));
+ for(const u of[-.15,.15])k.pipe(u,.18,.042);
+ k.flames([-.15,.15],.18,o);
+ ctx.fillStyle='#2a2c34';for(const u of[-.34,-.24,-.05,.05,.24,.34]){k.pth([[u-.012,.13],[u+.012,.13],[u+.004,.02],[u-.004,.02]]);ctx.fill()}
+ k.siren(0,.92,o);
+ return{gx:X(-.3)+S(.76),gy:Y(.76)}}
 // 959-style turbo AWD: rounded roof, hoop wing hip to hip, full-width light band, bumper intakes
 function draw959(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
  ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.07,0,0,7);ctx.fill();
@@ -1308,7 +1393,9 @@ const PCARS=[
  {id:'r8',name:'Rosso V8',desc:'Racing-red 90s mid-engined V8 with four ring tail lamps and a shrieking flat-plane crank. Light and nimble, with the best grip in the garage.',body:['#ff7a5a','#e0180e','#9a0a06','#420404'],wm:1.15,hm:.5,top:1.02,acc:1.06,grip:1.1,ram:.95,ord:4,lope:.03,bright:1.6,draw:drawF355},
  {id:'t6',name:'Turbo Six',desc:'White 80s twin-turbo all-wheel-drive supercar with a hoop wing. Punchy turbo surge and sure-footed grip in every corner.',body:['#ffffff','#e2e4ea','#a8acb8','#4a4e5a'],wm:1.13,hm:.5,top:1.03,acc:1.08,grip:1.08,ram:1.02,ord:6,lope:.08,bright:1.1,draw:draw959},
  {id:'es',name:'Ion S',desc:'White electric concept hypercar with blade tail lights and a floating deck. Instant acceleration, a near-silent whine and electric-blue boost.',body:['#ffffff','#eceef3','#b4b8c4','#565a66'],wm:1,hm:.56,top:1.06,acc:1.15,grip:1.05,ram:.92,ord:14,lope:0,bright:2.2,draw:drawMX},
- {id:'vs',name:'Verde Strike',desc:'Acid-green V12 with a towering wing, arrow tail lamps and twin high pipes. Huge top end and downforce grip, a little heavy off the line.',body:['#d4ff6a','#86dc1c','#4e9e0e','#1e4806'],wm:1.22,hm:.47,top:1.07,acc:1.05,grip:1.09,ram:1.02,ord:6,lope:.04,bright:1.7,draw:drawAv}
+ {id:'vs',name:'Verde Strike',desc:'Acid-green V12 with a towering wing, arrow tail lamps and twin high pipes. Huge top end and downforce grip, a little heavy off the line.',body:['#d4ff6a','#86dc1c','#4e9e0e','#1e4806'],wm:1.22,hm:.47,top:1.07,acc:1.05,grip:1.09,ram:1.02,ord:6,lope:.04,bright:1.7,draw:drawAv},
+ {id:'hy',name:'Rosso Ibrido',desc:'Red hybrid V6 mid-engined coupe with slim smoked tail lamps, a full-width spoiler bar and one split centre exhaust. Electric shove off the line and sharp, eager handling.',body:['#ff8a7a','#e0141e','#9a0a12','#440408'],wm:1.2,hm:.43,top:1.05,acc:1.12,grip:1.06,ram:.95,ord:3,lope:.02,bright:1.5,draw:drawHy},
+ {id:'hv',name:'Halo V8',desc:'Red twin-turbo V8 mid-engined coupe with four ring tail lamps and a louvred glass engine cover. Savage mid-range and planted at speed.',body:['#ff9a7a','#f02a14','#a8100a','#4a0604'],wm:1.18,hm:.49,top:1.06,acc:1.09,grip:1.07,ram:.97,ord:4,lope:.03,bright:1.4,draw:drawHalo}
 ];
 let carIdx=0;try{carIdx=clamp(PCARS.findIndex(c=>c.id===localStorage.getItem('ni-car')),0,PCARS.length-1)}catch(e){}
 const pcar=()=>PCARS[carIdx];
@@ -2071,26 +2158,57 @@ function bustTune(){if(!ac)return;const r=rng(stage*131+7),t0=ac.currentTime+.05
  for(let i=0;i<n;i++){const d=[.09,.12,.12,.18][Math.floor(r()*4)],k=sc[Math.floor(r()*sc.length)]+(r()<.25?12:0);tone(root*2*2**(k/12),d*.95,lead,.07,undefined,t,3200);if(i%2===0)tone(root/2*2**(sc[Math.floor(r()*3)]/12),d*1.8,'triangle',.12,undefined,t);noise(.03,.15,i%2?6000:200,t,i%2?'highpass':'lowpass');t+=d}
  [0,sc[2],12].forEach(k=>tone(root*2**(k/12),.6,lead,.05,undefined,t,2400));tone(root/2,.6,'triangle',.14,undefined,t);
  setTimeout(()=>sfx('stamp'),550)}
-// one original synthwave loop per stage
+// built-in soundtrack: 18 original fast synthwave tracks, composed live by the synth.
+// Each track: key, chord loop (semitone root + quality per bar), bass/arp/drum styles, and a seeded lead motif fitted to the chords.
 const TRACKS=[
- {bpm:118,key:0,prog:[0,0,-4,-4,3,3,-2,-2],arp:[0,3,7,12,15,12,7,3],wave:'triangle'},
- {bpm:124,key:2,prog:[0,0,5,5,3,3,-2,-2],arp:[0,7,12,7,15,7,12,7],wave:'square'},
- {bpm:100,key:-3,prog:[0,-2,-4,-5,0,-2,-4,-5],arp:[0,3,7,10,12,10,7,3],wave:'triangle'},
- {bpm:132,key:5,prog:[0,0,0,0,-4,-4,-2,-2],arp:[12,7,3,0,12,7,3,0],wave:'sawtooth'},
- {bpm:110,key:-1,prog:[0,3,-4,-2,0,3,5,-2],arp:[0,7,12,15,19,15,12,7],wave:'sine'},
- {bpm:128,key:3,prog:[0,0,-5,-5,-4,-4,-2,-2],arp:[0,12,3,12,7,12,3,12],wave:'square'},
- {bpm:115,key:-5,prog:[0,5,3,-2,0,5,7,5],arp:[0,4,7,11,12,11,7,4],wave:'triangle'},
- {bpm:96,key:1,prog:[0,0,-2,-2,-4,-4,-5,-7],arp:[0,3,7,3,10,7,3,7],wave:'sine'},
- {bpm:138,key:-2,prog:[0,0,1,1,0,0,-2,-2],arp:[0,0,12,0,7,0,12,3],wave:'sawtooth'},
- {bpm:126,key:4,prog:[0,-4,3,-2,0,-4,5,7],arp:[0,7,12,19,24,19,12,7],wave:'square'}
+ {name:'Neon Pursuit',bpm:132,key:0,ch:[[0,'m'],[-4,'M'],[3,'M'],[-2,'M']],bass:'pulse',arp:'up',drum:'four',lead:'square',seed:11},
+ {name:'Midnight Interceptor',bpm:138,key:2,ch:[[0,'m'],[0,'m'],[-4,'M'],[-2,'M']],bass:'oct',arp:'bounce',drum:'four',lead:'sawtooth',seed:23},
+ {name:'Chrome Horizon',bpm:128,key:-3,ch:[[0,'M'],[7,'M'],[9,'m'],[5,'M']],bass:'roll',arp:'up',drum:'four',lead:'triangle',seed:37},
+ {name:'Afterburn Avenue',bpm:144,key:5,ch:[[0,'m'],[-2,'M'],[-4,'M'],[-5,'M']],bass:'gallop',arp:'down',drum:'drive',lead:'sawtooth',seed:41},
+ {name:'Laser Grid',bpm:136,key:-1,ch:[[0,'m'],[3,'M'],[-2,'M'],[5,'m']],bass:'pulse',arp:'skip',drum:'four',lead:'square',seed:53},
+ {name:'Redline Runner',bpm:150,key:3,ch:[[0,'m'],[0,'m'],[1,'M'],[-2,'M']],bass:'gallop',arp:'up',drum:'drive',lead:'sawtooth',seed:67},
+ {name:'Sunset Overdrive',bpm:130,key:-5,ch:[[0,'M'],[5,'M'],[9,'m'],[7,'M']],bass:'oct',arp:'bounce',drum:'four',lead:'triangle',seed:71},
+ {name:'Static Skyline',bpm:140,key:1,ch:[[0,'m'],[-4,'M'],[-7,'M'],[-2,'M']],bass:'roll',arp:'down',drum:'break',lead:'square',seed:83},
+ {name:'Black Tide Rising',bpm:146,key:-2,ch:[[0,'m'],[1,'M'],[0,'m'],[-2,'M']],bass:'gallop',arp:'skip',drum:'drive',lead:'sawtooth',seed:97},
+ {name:'Hyperdrive Heat',bpm:152,key:4,ch:[[0,'m'],[-4,'M'],[-2,'M'],[3,'M']],bass:'pulse',arp:'up',drum:'drive',lead:'square',seed:101},
+ {name:'Causeway Chase',bpm:134,key:-4,ch:[[0,'M'],[-3,'m'],[5,'M'],[7,'M']],bass:'oct',arp:'up',drum:'four',lead:'triangle',seed:113},
+ {name:'Turbo Nights',bpm:142,key:2,ch:[[0,'m'],[5,'m'],[-2,'M'],[3,'M']],bass:'roll',arp:'bounce',drum:'break',lead:'sawtooth',seed:127},
+ {name:'Vapor Trail',bpm:128,key:-1,ch:[[0,'M'],[4,'m'],[5,'M'],[7,'M']],bass:'oct',arp:'down',drum:'four',lead:'triangle',seed:131},
+ {name:'Pulse Racer',bpm:156,key:0,ch:[[0,'m'],[-2,'M'],[-4,'M'],[-2,'M']],bass:'gallop',arp:'up',drum:'drive',lead:'square',seed:149},
+ {name:'Electric Dusk',bpm:136,key:-3,ch:[[0,'m'],[-4,'M'],[0,'m'],[-5,'M']],bass:'pulse',arp:'skip',drum:'break',lead:'sawtooth',seed:157},
+ {name:'Night Shift Heat',bpm:144,key:5,ch:[[0,'m'],[3,'M'],[5,'m'],[-2,'M']],bass:'roll',arp:'up',drum:'drive',lead:'square',seed:163},
+ {name:'Glass Tower Run',bpm:138,key:1,ch:[[0,'M'],[-5,'M'],[-3,'m'],[-7,'M']],bass:'oct',arp:'bounce',drum:'four',lead:'triangle',seed:179},
+ {name:'Ghost Lune',bpm:148,key:-2,ch:[[0,'m'],[1,'M'],[-2,'M'],[-4,'M'],[0,'m'],[1,'M'],[3,'M'],[-1,'dim']],bass:'gallop',arp:'skip',drum:'drive',lead:'sawtooth',seed:191,boss:true}
 ];
-const curTrack=()=>TRACKS[(stage-1)%TRACKS.length];
-function playStep(n,t){const T=curTrack(),root=T.key+T.prog[Math.floor(n/8)%8],s=n%8;
- tone(55*2**((root+(s%4===2?12:0))/12),.17,'sawtooth',.08,undefined,t,520,musG);
- if(s%4===0)tone(160,.16,'sine',.35,40,t,undefined,musG);
- if(s===4)noise(.12,.12,1800,t,'bandpass',musG);
- if(s%2===1)noise(.04,.05,8000,t,'highpass',musG);
- if(n%2===0){const sq=T.wave==='sawtooth'||T.wave==='square';tone(220*2**((root+T.arp[(n/2)%8])/12),.13,T.wave,sq?.022:.035,undefined,t,sq?2400:undefined,musG)}
+const curTrack=()=>{const sn=(stage-1)%STAGES.length;return sn===STAGES.length-1?TRACKS[TRACKS.length-1]:TRACKS[sn%(TRACKS.length-1)]};
+const QUAL={m:[0,3,7],M:[0,4,7],dim:[0,3,6]};
+// lead motif per track: a one-bar rhythm and chord-tone contour, re-fitted to each bar's chord, with an answer variant every other bar
+const MOTIFS={};function motif(T){if(MOTIFS[T.name])return MOTIFS[T.name];const r=rng(T.seed*977+5),RH=[[0,3,6,8,10,12,14],[0,2,4,6,8,11,14],[0,3,4,7,8,10,12,15],[0,4,6,8,12,14],[0,2,3,6,8,10,11,14]],rh=RH[Math.floor(r()*RH.length)];
+ const mk=()=>{let d=Math.floor(r()*3);return rh.map(s=>{d=Math.max(0,Math.min(5,d+[-1,0,1,1,-1,2,-2][Math.floor(r()*7)]));return[s,d]})};return MOTIFS[T.name]={a:mk(),b:mk(),len:rh.map((s,i)=>(rh[i+1]??16)-s)}}
+function padTone(f,dur,vol,at,dest){const o1=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();o1.type=o2.type='sawtooth';o1.frequency.value=f;o2.frequency.value=f*1.006;fl.type='lowpass';fl.frequency.value=1300;
+ g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(vol,at+.12);g.gain.setValueAtTime(vol,at+dur-.12);g.gain.linearRampToValueAtTime(.0001,at+dur);o1.connect(fl);o2.connect(fl);fl.connect(g);g.connect(dest);o1.start(at);o2.start(at);o1.stop(at+dur+.05);o2.stop(at+dur+.05)}
+function playStep(n,t){const T=curTrack(),s=n%16,bar=Math.floor(n/16),nb=T.ch.length,[cr,cq]=T.ch[bar%nb],ct=QUAL[cq],root=T.key+cr,st16=60/T.bpm/4;
+ // 32-bar form: 4 intro bars (no lead), 20 full, 4 breakdown (no kick, pads + arp), 4 full; the boss theme never lets up
+ const ph=bar%32,intro=ph<4&&!T.boss,brk=ph>=24&&ph<28&&!T.boss,lead=!intro&&!brk,M=musG;
+ const hz=k=>55*2**((root+k)/12);
+ // drums
+ const kick=T.drum==='break'?[0,10]:T.drum==='drive'?[0,4,8,12,14]:[0,4,8,12];
+ if(!brk&&kick.includes(s))tone(155,.2,'sine',.42,42,t,undefined,M);
+ if(!intro&&!brk&&(s===4||s===12)){noise(.17,.2,1700,t,'bandpass',M);noise(.09,.1,5200,t,'highpass',M);tone(185,.07,'triangle',.06,undefined,t,undefined,M)}
+ if(T.drum==='break'&&!brk&&(s===7||s===14))noise(.06,.07,1900,t,'bandpass',M);
+ if(T.drum==='drive'?true:s%2===1)noise(T.drum==='drive'&&s%2===0?.025:.045,s%4===2?.07:.045,8500,t,'highpass',M);
+ if(!brk&&ph%8===7&&s>=12)noise(.08,.06+(s-12)*.02,2200+(s-12)*700,t,'bandpass',M);
+ // bass
+ const bp=T.bass==='pulse'?[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]:T.bass==='oct'?[1,0,2,0,1,0,2,0,1,0,2,0,1,0,2,0]:T.bass==='roll'?[1,1,1,2,1,1,1,2,1,1,1,2,1,1,3,2]:[1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1];
+ const b=bp[s];if(b&&!intro||intro&&b&&s%4===0){const k=b===2?12:b===3?7:0;tone(hz(k),st16*.95,'sawtooth',.09,undefined,t,brk?380:700,M);tone(hz(k)/2,st16*.95,'square',.035,undefined,t,300,M)}
+ // pads on each bar
+ if(s===0)for(const k of ct)padTone(hz(k+24),st16*16,brk?.022:.014,t,M);
+ // arpeggio
+ const ext=[ct[0],ct[1],ct[2],ct[0]+12,ct[1]+12,ct[2]+12],ap=T.arp==='up'?[0,1,2,3,4,5,4,3]:T.arp==='down'?[5,4,3,2,1,0,1,2]:T.arp==='bounce'?[0,3,1,4,2,5,2,4]:[0,2,4,2,1,3,5,3];
+ if(!intro||s%2===0){const k=ext[ap[s%8]];tone(hz(k+36),st16*.9,'square',brk?.03:.018,undefined,t,brk?3200:2200,M)}
+ // lead motif
+ if(lead){const mo=motif(T),line=Math.floor(bar/2)%2?mo.b:mo.a,i=line.findIndex(q=>q[0]===s);if(i>=0){const k=ext[line[i][1]],d=st16*mo.len[i]*.92,f=hz(k+36);
+  tone(f,d,T.lead,T.lead==='triangle'?.09:.045,undefined,t,T.lead==='triangle'?undefined:3000,M);tone(f*1.005,d,T.lead==='triangle'?'sine':T.lead,T.lead==='triangle'?.03:.02,undefined,t+.012,2400,M)}}
 }
 function audioTick(){if(!ac)return;const t=ac.currentTime,sp=speed/MAXS,hush=paused||document.hidden;
  // 5-speed box: rpm climbs through each gear and drops on the shift
@@ -2261,7 +2379,7 @@ $('oRetry').onclick=()=>{closeMenu();if(mode==='endless'){score=0;endCount=0;set
 $('oLevels').onclick=()=>{setState('title');openMenu(curSlot>=0&&slots[curSlot]?'levels':'slots')};
 function recordClear(){if(curSlot<0||!slots[curSlot])return;const sl=slots[curSlot],i=(stage-1)%NS;sl.cleared[i]=true;sl.stars=sl.stars||{};sl.diff=sl.diff||{};const nS=starsNow.filter(Boolean).length;sl.stars[i+1]=Math.max(Number(sl.stars[i+1])||0,nS);sl.diff[i+1]=Math.max(Number(sl.diff[i+1]??-1),diffIdx);sl.best[i+1]=Math.max(Number(sl.best[i+1])||0,Math.floor(score-stageScore));sl.hi=Math.max(Number(sl.hi)||0,Math.floor(score));saveSlots()}
 function syncMusicUI(){for(const r of document.querySelectorAll('input[name=mm]'))r.checked=r.value===music.mode;$('mvol').value=music.vol;updNow()}
-function updNow(){$('mnow').textContent=playlist.length?`${playlist.length} file${playlist.length>1?'s':''} loaded. Playing: ${playlist[plIdx].name}`:'No files chosen yet'}
+function updNow(){$('mnow').textContent=music.mode==='synth'?`Built-in soundtrack: ${TRACKS.length} original tracks. Now: ${curTrack().name}`:playlist.length?`${playlist.length} file${playlist.length>1?'s':''} loaded. Playing: ${playlist[plIdx].name}`:'No files chosen yet'}
 function saveMusic(){try{localStorage.setItem('ni-music',JSON.stringify({mode:music.mode,vol:music.vol}))}catch(e){}}
 document.querySelectorAll('input[name=mm]').forEach(r=>r.addEventListener('change',()=>{music.mode=r.value;saveMusic();setSession();syncMusic()}));
 $('mvol').addEventListener('input',e=>{music.vol=+e.target.value;saveMusic();syncMusic()});
