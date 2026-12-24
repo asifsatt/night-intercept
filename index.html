@@ -1189,15 +1189,19 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  // roof and buttresses
  const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.47,.6));ctx.bezierCurveTo(...P(-.42,.7),...P(-.34,.85),...P(-.2,.865));ctx.quadraticCurveTo(...P(0,.88),...P(.2,.865));ctx.bezierCurveTo(...P(.34,.85),...P(.42,.7),...P(.47,.6));ctx.closePath()};
  cab();ctx.fillStyle=k.vg(.6,.88,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.18),Y(.872),w*.36,Math.max(1,h*.01));
- // dark scoops behind the buttresses
- for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.2,.64));ctx.lineTo(...P(sg*.4,.64));ctx.quadraticCurveTo(...P(sg*.36,.75),...P(sg*.25,.8));ctx.lineTo(...P(sg*.2,.78));ctx.closePath();ctx.fillStyle=k.vg(.64,.8,['#020203','#0a0b10']);ctx.fill()}
- // small louvred engine window
- const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.19,.64));ctx.lineTo(...P(.19,.64));ctx.lineTo(...P(.165,.8));ctx.quadraticCurveTo(...P(.15,.835),...P(.11,.835));ctx.lineTo(...P(-.11,.835));ctx.quadraticCurveTo(...P(-.15,.835),...P(-.165,.8));ctx.closePath()};
- win();ctx.fillStyle=k.vg(.64,.835,['#14120e','#3a3428','#7a7262','#b0a890']);ctx.fill();
+ // slim black gaps between the glass and the buttresses
+ for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.3,.625));ctx.lineTo(...P(sg*.4,.625));ctx.quadraticCurveTo(...P(sg*.36,.74),...P(sg*.26,.835));ctx.lineTo(...P(sg*.235,.835));ctx.closePath();ctx.fillStyle=k.vg(.625,.835,['#020203','#0c0d12']);ctx.fill()}
+ // wide glossy louvred engine cover
+ const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.31,.625));ctx.lineTo(...P(.31,.625));ctx.quadraticCurveTo(...P(.28,.76),...P(.23,.84));ctx.quadraticCurveTo(...P(.2,.858),...P(.15,.86));ctx.lineTo(...P(-.15,.86));ctx.quadraticCurveTo(...P(-.2,.858),...P(-.23,.84));ctx.quadraticCurveTo(...P(-.28,.76),...P(-.31,.625));ctx.closePath()};
+ win();ctx.fillStyle=k.vg(.625,.86,['#0e0e12','#2a2a30','#56565e','#2a2a30']);ctx.fill();
  ctx.save();win();ctx.clip();
-  ctx.fillStyle='#d8d0b850';k.rr(-.12,.67,.12,.79,.02);ctx.fill();
-  for(const v of[.68,.72,.76,.8]){const hw=.19-(v-.64)*.16;ctx.fillStyle='#08070a';ctx.fillRect(X(-hw)+S(v),Y(v),w*hw*2,Math.max(1,h*.012));ctx.fillStyle='#f0e8d060';ctx.fillRect(X(-hw)+S(v),Y(v)+Math.max(1,h*.012),w*hw*2,Math.max(.6,h*.004))}
- ctx.restore();win();ctx.strokeStyle='#00000090';ctx.lineWidth=lw;ctx.stroke();
+  // sky reflection sweeping across the glass
+  let rg=ctx.createLinearGradient(X(-.3),Y(.86),X(.3),Y(.62));rg.addColorStop(0,'#ffffff00');rg.addColorStop(.35,'#ffffff00');rg.addColorStop(.45,'#e8e4d880');rg.addColorStop(.55,'#ffffff20');rg.addColorStop(.7,'#ffffff00');rg.addColorStop(1,'#ffffff10');ctx.fillStyle=rg;ctx.fillRect(X(-.35),Y(.87),w*.7,h*.26);
+  // louvres: thin dark slats with bright top edges
+  for(let v=.645;v<.85;v+=.028){ctx.fillStyle='#050507b0';ctx.fillRect(X(-.33),Y(v),w*.66,Math.max(1,h*.009));ctx.fillStyle='#ffffff30';ctx.fillRect(X(-.33),Y(v)-Math.max(.6,h*.004),w*.66,Math.max(.6,h*.004))}
+  // centre spine
+  ctx.fillStyle='#00000060';ctx.fillRect(X(-.006),Y(.86),w*.012,h*.235);
+ ctx.restore();win();ctx.strokeStyle='#000000a0';ctx.lineWidth=lw;ctx.stroke();
  // body with ducktail rising at the corners
  const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.4,.08));ctx.lineTo(...P(.4,.08));ctx.quadraticCurveTo(...P(.5,.09),...P(.51,.22));ctx.bezierCurveTo(...P(.54,.36),...P(.55,.5),...P(.53,.6));
   ctx.quadraticCurveTo(...P(.52,.665),...P(.44,.66));ctx.bezierCurveTo(...P(.3,.64),...P(.15,.615),...P(0,.615));ctx.bezierCurveTo(...P(-.15,.615),...P(-.3,.64),...P(-.44,.66));ctx.quadraticCurveTo(...P(-.52,.665),...P(-.53,.6));
@@ -1214,7 +1218,7 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  // boomerang vents under the lamps
  for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.515,.5));ctx.quadraticCurveTo(...P(sg*.52,.4),...P(sg*.44,.36));ctx.quadraticCurveTo(...P(sg*.3,.3),...P(sg*.19,.33));ctx.lineTo(...P(sg*.19,.37));ctx.quadraticCurveTo(...P(sg*.31,.39),...P(sg*.4,.44));ctx.quadraticCurveTo(...P(sg*.46,.47),...P(sg*.47,.5));ctx.closePath();ctx.fillStyle=k.vg(.31,.5,['#020203','#121318']);ctx.fill()}
  // four thin ring lamps
- for(const sg of[-1,1])for(const u of[.27,.39]){const cx=X(sg*u)+S(.53),cy=Y(.53),r=w*.042;
+ for(const sg of[-1,1])for(const u of[.29,.39]){const cx=X(sg*u)+S(.53),cy=Y(.53),r=w*.032;
   ctx.fillStyle='#0a0406';ctx.beginPath();ctx.arc(cx,cy,r*1.08,0,7);ctx.fill();
   ctx.fillStyle=o.brake?'#5a0c10':'#1c0608';ctx.beginPath();ctx.arc(cx,cy,r*.8,0,7);ctx.fill();
   ctx.strokeStyle=o.brake?'#ffb0b0':'#ffe0dc';ctx.lineWidth=Math.max(1.1,r*.17);ctx.shadowColor='#ff2a2a';ctx.shadowBlur=w>40?r*.9:0;ctx.beginPath();ctx.arc(cx,cy,r*.86,0,7);ctx.stroke();ctx.shadowBlur=0;
