@@ -1187,36 +1187,36 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  k.tyre(-.5,-.31,.25);k.tyre(.31,.5,.25);
  for(const sg of[-1,1]){k.rr(sg<0?-.55:.47,.66,sg<0?-.47:.55,.72,.015);ctx.fillStyle=k.vg(.66,.72,[B[2],B[0]]);ctx.fill();ctx.fillStyle='#0a0a10';ctx.fillRect(X(sg<0?-.48:.44),Y(.69),w*.04,h*.02)}
  // roof and buttresses
- const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.47,.6));ctx.bezierCurveTo(...P(-.42,.7),...P(-.34,.775),...P(-.2,.785));ctx.quadraticCurveTo(...P(0,.795),...P(.2,.785));ctx.bezierCurveTo(...P(.34,.775),...P(.42,.7),...P(.47,.6));ctx.closePath()};
- cab();ctx.fillStyle=k.vg(.6,.795,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.18),Y(.788),w*.36,Math.max(1,h*.01));
+ const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.47,.58));ctx.bezierCurveTo(...P(-.42,.7),...P(-.34,.82),...P(-.2,.83));ctx.quadraticCurveTo(...P(0,.84),...P(.2,.83));ctx.bezierCurveTo(...P(.34,.82),...P(.42,.7),...P(.47,.6));ctx.closePath()};
+ cab();ctx.fillStyle=k.vg(.58,.84,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.18),Y(.833),w*.36,Math.max(1,h*.01));
  // slim black gaps between the glass and the buttresses
- for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.3,.625));ctx.lineTo(...P(sg*.4,.625));ctx.quadraticCurveTo(...P(sg*.36,.7),...P(sg*.26,.765));ctx.lineTo(...P(sg*.235,.765));ctx.closePath();ctx.fillStyle=k.vg(.625,.835,['#020203','#0c0d12']);ctx.fill()}
+ for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.31,.59));ctx.lineTo(...P(sg*.42,.59));ctx.quadraticCurveTo(...P(sg*.37,.72),...P(sg*.26,.81));ctx.lineTo(...P(sg*.235,.81));ctx.closePath();ctx.fillStyle=k.vg(.59,.81,['#020203','#0c0d12']);ctx.fill()}
  // wide glossy louvred engine cover
- const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.31,.625));ctx.lineTo(...P(.31,.625));ctx.quadraticCurveTo(...P(.28,.71),...P(.23,.765));ctx.quadraticCurveTo(...P(.2,.778),...P(.15,.78));ctx.lineTo(...P(-.15,.78));ctx.quadraticCurveTo(...P(-.2,.778),...P(-.23,.765));ctx.quadraticCurveTo(...P(-.28,.71),...P(-.31,.625));ctx.closePath()};
- win();ctx.fillStyle=k.vg(.625,.78,['#0e0e12','#2a2a30','#56565e','#2a2a30']);ctx.fill();
+ const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.32,.59));ctx.lineTo(...P(.32,.59));ctx.quadraticCurveTo(...P(.29,.73),...P(.23,.81));ctx.quadraticCurveTo(...P(.2,.823),...P(.15,.825));ctx.lineTo(...P(-.15,.825));ctx.quadraticCurveTo(...P(-.2,.823),...P(-.23,.81));ctx.quadraticCurveTo(...P(-.29,.73),...P(-.32,.59));ctx.closePath()};
+ win();ctx.fillStyle=k.vg(.59,.825,['#0e0e12','#2a2a30','#56565e','#2a2a30']);ctx.fill();
  ctx.save();win();ctx.clip();
   // sky reflection sweeping across the glass
   let rg=ctx.createLinearGradient(X(-.3),Y(.86),X(.3),Y(.62));rg.addColorStop(0,'#ffffff00');rg.addColorStop(.35,'#ffffff00');rg.addColorStop(.45,'#e8e4d880');rg.addColorStop(.55,'#ffffff20');rg.addColorStop(.7,'#ffffff00');rg.addColorStop(1,'#ffffff10');ctx.fillStyle=rg;ctx.fillRect(X(-.35),Y(.87),w*.7,h*.26);
   // louvres: thin dark slats with bright top edges
-  for(let v=.645;v<.775;v+=.024){ctx.fillStyle='#050507b0';ctx.fillRect(X(-.33),Y(v),w*.66,Math.max(1,h*.009));ctx.fillStyle='#ffffff30';ctx.fillRect(X(-.33),Y(v)-Math.max(.6,h*.004),w*.66,Math.max(.6,h*.004))}
+  for(let v=.655;v<.82;v+=.026){ctx.fillStyle='#050507b0';ctx.fillRect(X(-.33),Y(v),w*.66,Math.max(1,h*.009));ctx.fillStyle='#ffffff30';ctx.fillRect(X(-.33),Y(v)-Math.max(.6,h*.004),w*.66,Math.max(.6,h*.004))}
   // centre spine
-  ctx.fillStyle='#00000060';ctx.fillRect(X(-.006),Y(.78),w*.012,h*.155);
+  ctx.fillStyle='#00000060';ctx.fillRect(X(-.006),Y(.825),w*.012,h*.235);
  ctx.restore();win();ctx.strokeStyle='#000000a0';ctx.lineWidth=lw;ctx.stroke();
  // body with ducktail rising at the corners
  const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.4,.08));ctx.lineTo(...P(.4,.08));ctx.quadraticCurveTo(...P(.5,.09),...P(.51,.22));ctx.bezierCurveTo(...P(.54,.36),...P(.55,.5),...P(.53,.6));
-  ctx.quadraticCurveTo(...P(.525,.645),...P(.48,.66));ctx.bezierCurveTo(...P(.36,.685),...P(.18,.69),...P(0,.69));ctx.bezierCurveTo(...P(-.18,.69),...P(-.36,.685),...P(-.48,.66));ctx.quadraticCurveTo(...P(-.525,.645),...P(-.53,.6));
+  ctx.quadraticCurveTo(...P(.525,.615),...P(.48,.628));ctx.bezierCurveTo(...P(.36,.65),...P(.18,.655),...P(0,.655));ctx.bezierCurveTo(...P(-.18,.655),...P(-.36,.65),...P(-.48,.628));ctx.quadraticCurveTo(...P(-.525,.615),...P(-.53,.6));
   ctx.bezierCurveTo(...P(-.55,.5),...P(-.54,.36),...P(-.51,.22));ctx.quadraticCurveTo(...P(-.5,.09),...P(-.4,.08));ctx.closePath()};
  body();ctx.fillStyle=k.vg(.08,.715,[B[3],B[2],B[1],B[0],B[1]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
  ctx.save();body();ctx.clip();
  let g=ctx.createLinearGradient(0,Y(.715),0,Y(.08));g.addColorStop(0,'#ffffff00');g.addColorStop(.04,'#ffffff70');g.addColorStop(.12,'#ffffff00');g.addColorStop(.45,'#ffffff00');g.addColorStop(.52,'#ffffff30');g.addColorStop(.6,'#ffffff00');g.addColorStop(1,'#00000060');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
  g=ctx.createLinearGradient(X(-.55),0,X(.55),0);g.addColorStop(0,'#00000090');g.addColorStop(.15,'#00000000');g.addColorStop(.85,'#00000000');g.addColorStop(1,'#00000090');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
  // ducktail underside shadow line
- ctx.strokeStyle='#00000060';ctx.lineWidth=Math.max(1,h*.012);ctx.beginPath();ctx.moveTo(...P(-.5,.6));ctx.bezierCurveTo(...P(-.38,.63),...P(-.2,.64),...P(0,.64));ctx.bezierCurveTo(...P(.2,.64),...P(.38,.63),...P(.5,.6));ctx.stroke();
+ ctx.strokeStyle='#00000060';ctx.lineWidth=Math.max(1,h*.012);ctx.beginPath();ctx.moveTo(...P(-.5,.585));ctx.bezierCurveTo(...P(-.38,.605),...P(-.2,.615),...P(0,.615));ctx.bezierCurveTo(...P(.2,.615),...P(.38,.605),...P(.5,.585));ctx.stroke();
  ctx.restore();body();k.edge(col,o);
  // high brake strip in the ducktail
- k.rr(-.09,.61,.09,.62,.003);ctx.fillStyle=o.brake?'#ff4a5a':'#4a0a10';ctx.fill();
+ k.rr(-.09,.628,.09,.636,.003);ctx.fillStyle=o.brake?'#ff4a5a':'#4a0a10';ctx.fill();
  // boomerang vents under the lamps
- for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.515,.5));ctx.quadraticCurveTo(...P(sg*.52,.42),...P(sg*.44,.39));ctx.quadraticCurveTo(...P(sg*.3,.35),...P(sg*.19,.37));ctx.lineTo(...P(sg*.19,.4));ctx.quadraticCurveTo(...P(sg*.31,.415),...P(sg*.4,.45));ctx.quadraticCurveTo(...P(sg*.46,.47),...P(sg*.47,.5));ctx.closePath();ctx.fillStyle=k.vg(.35,.5,['#020203','#121318']);ctx.fill()}
+ for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.515,.5));ctx.quadraticCurveTo(...P(sg*.52,.43),...P(sg*.44,.405));ctx.quadraticCurveTo(...P(sg*.3,.38),...P(sg*.17,.395));ctx.lineTo(...P(sg*.17,.42));ctx.quadraticCurveTo(...P(sg*.31,.425),...P(sg*.4,.455));ctx.quadraticCurveTo(...P(sg*.46,.47),...P(sg*.47,.5));ctx.closePath();ctx.fillStyle=k.vg(.38,.5,['#020203','#121318']);ctx.fill()}
  // four thin ring lamps
  for(const sg of[-1,1])for(const u of[.29,.39]){const cx=X(sg*u)+S(.53),cy=Y(.53),r=w*.032;
   ctx.fillStyle='#0a0406';ctx.beginPath();ctx.arc(cx,cy,r*1.08,0,7);ctx.fill();
@@ -1224,17 +1224,17 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
   ctx.strokeStyle=o.brake?'#ffb0b0':'#ffe0dc';ctx.lineWidth=Math.max(1.1,r*.17);ctx.shadowColor='#ff2a2a';ctx.shadowBlur=w>40?r*.9:0;ctx.beginPath();ctx.arc(cx,cy,r*.86,0,7);ctx.stroke();ctx.shadowBlur=0;
   if(w>40){ctx.globalCompositeOperation='lighter';glowDot(cx,cy,w*(o.brake?.12:.045),'#ff2a2a');ctx.globalCompositeOperation='source-over'}}
  // black plate in the centre
- k.rr(-.16,.36,.16,.445,.01);ctx.fillStyle='#16171c';ctx.fill();ctx.fillStyle='#e8e8ee';ctx.fillRect(X(-.1),Y(.405),w*.2,Math.max(1,h*.014));
+ k.rr(-.15,.375,.15,.45,.01);ctx.fillStyle='#16171c';ctx.fill();ctx.fillStyle='#e8e8ee';ctx.fillRect(X(-.095),Y(.415),w*.19,Math.max(1,h*.014));
  // thin red reflectors
- for(const sg of[-1,1]){k.rr(Math.min(sg*.3,sg*.47),.335,Math.max(sg*.3,sg*.47),.348,.004);ctx.fillStyle=o.brake?'#ff5060':'#9a1018';ctx.fill()}
+ for(const sg of[-1,1]){k.rr(Math.min(sg*.3,sg*.47),.365,Math.max(sg*.3,sg*.47),.376,.004);ctx.fillStyle=o.brake?'#ff5060':'#9a1018';ctx.fill()}
  // black lower band with pipes and a V centre fin
- ctx.beginPath();ctx.moveTo(...P(-.49,.315));ctx.quadraticCurveTo(...P(0,.325),...P(.49,.315));ctx.lineTo(...P(.44,.06));ctx.lineTo(...P(-.44,.06));ctx.closePath();ctx.fillStyle=k.vg(.06,.325,['#030304','#16171c']);ctx.fill();
+ ctx.beginPath();ctx.moveTo(...P(-.5,.35));ctx.quadraticCurveTo(...P(0,.36),...P(.5,.35));ctx.lineTo(...P(.44,.06));ctx.lineTo(...P(-.44,.06));ctx.closePath();ctx.fillStyle=k.vg(.06,.36,['#030304','#16171c']);ctx.fill();
  ctx.strokeStyle='#2c2e36';ctx.lineWidth=Math.max(1,h*.008);ctx.beginPath();ctx.moveTo(...P(-.45,.15));ctx.lineTo(...P(.45,.15));ctx.stroke();
- for(const u of[-.2,.2]){const cx=X(u)+S(.225),cy=Y(.225),r=w*.048;ctx.fillStyle='#3a3c44';ctx.beginPath();ctx.ellipse(cx,cy,r,r*.9,0,0,7);ctx.fill();ctx.fillStyle='#020203';ctx.beginPath();ctx.ellipse(cx,cy,r*.75,r*.68,0,0,7);ctx.fill()}
- k.flames([-.2,.2],.225,o);
- ctx.beginPath();ctx.moveTo(...P(-.08,.32));ctx.quadraticCurveTo(...P(-.03,.24),...P(-.025,.02));ctx.lineTo(...P(.025,.02));ctx.quadraticCurveTo(...P(.03,.24),...P(.08,.32));ctx.closePath();ctx.fillStyle=k.vg(.02,.32,['#202128','#40424c']);ctx.fill();
+ for(const u of[-.2,.2]){const cx=X(u)+S(.245),cy=Y(.245),r=w*.048;ctx.fillStyle='#3a3c44';ctx.beginPath();ctx.ellipse(cx,cy,r,r*.9,0,0,7);ctx.fill();ctx.fillStyle='#020203';ctx.beginPath();ctx.ellipse(cx,cy,r*.75,r*.68,0,0,7);ctx.fill()}
+ k.flames([-.2,.2],.245,o);
+ ctx.beginPath();ctx.moveTo(...P(-.08,.355));ctx.quadraticCurveTo(...P(-.03,.26),...P(-.025,.02));ctx.lineTo(...P(.025,.02));ctx.quadraticCurveTo(...P(.03,.26),...P(.08,.355));ctx.closePath();ctx.fillStyle=k.vg(.02,.355,['#202128','#40424c']);ctx.fill();
  ctx.fillStyle='#24262c';for(const[u,dx]of[[-.38,-.03],[-.3,-.02],[.3,.02],[.38,.03]]){k.pth([[u-.01,.13],[u+.01,.13],[u+dx+.004,.03],[u+dx-.004,.03]]);ctx.fill()}
- k.siren(0,.8,o);
+ k.siren(0,.845,o);
  return{gx:X(-.3)+S(.76),gy:Y(.76)}}
 // 959-style turbo AWD: rounded roof, hoop wing hip to hip, full-width light band, bumper intakes
 function draw959(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
