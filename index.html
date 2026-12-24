@@ -301,7 +301,7 @@ const PARTNERS=[{id:'jax',name:'Jax',perk:'Steady all-rounder',desc:'Balanced ai
 const ROUTES=[{id:'std',name:'Standard route',perk:'Normal time and Merit',desc:'The usual clock and the usual Merit reward.'},{id:'fast',name:'Fast lane',perk:'10s less time, Merit x1.5',desc:'Ten seconds less on the clock, but you earn half as much Merit again.'},{id:'safe',name:'Safe road',perk:'10s more time',desc:'Ten extra seconds on the clock. Merit stays normal.'}];
 const ACH=[['first','First Collar','Catch your first suspect'],['clean','Clean Driver','Clear a stage without crashing'],['stars','Gold Shield','Get 3 stars on a stage'],['boss','Boss Breaker','Bring down a boss suspect'],['missile','Fire and Forget','Finish a suspect with a missile'],['hook','Reeled In','Bust a suspect after hooking them'],['jumps','Airtime','Land 10 jumps'],['near','Close Shave','Make 50 near misses'],['ten','Ten Down','Catch 10 suspects'],['all','Most Wanted List','Clear all 31 stages'],['bounty','Bounty Hunter','Complete a daily bounty'],['endless','Night Shift','Catch 5 suspects in one endless run'],['brass','Top Brass','Reach Commissioner']];
 const BMODS=[['noturbo','No turbo'],['traffic','Rush-hour traffic'],['tough','Armoured suspect'],['clock','15 seconds less']];
-let stRamp=0,mode='story',bountyMod=null,endCount=0,routeMul=1,trafMul=1,lastReward=null,noHud=false;
+let promoSeen=false,stRamp=0,mode='story',bountyMod=null,endCount=0,routeMul=1,trafMul=1,lastReward=null,noHud=false;
 const rankOf=m=>{let r=0;RANKS.forEach((q,i)=>{if(m>=q[1])r=i});return r};
 const myRank=()=>rankOf(getArs().merit||0);
 const slotCap=()=>myRank()>=2?3:2;
@@ -488,7 +488,7 @@ function setupStage(n){
  buildTrack(1009+n*7919);buildBg();
  pos=0;speed=0;px=0;turbos=3;turboT=0;ammo=partner()==='okafor'?45:30;reloadT=0;fireCD=0;gunUp=0;gunHold=0;tracers=[];ramCD=0;hazards=[];oilT=0;loadArms();missiles=[];booms=[];empFx=0;shots=[];parts=[];banners=[];
  const lap=Math.floor((n-1)/STAGES.length);
- stRamp=idx/Math.max(1,STAGES.length-1);const D=dif();crashes=0;wrecked=false;smoke=[];susFx=[];starsNow=[false,false,false];nearN=0;nearPop=0;
+ promoSeen=false;stRamp=idx/Math.max(1,STAGES.length-1);const D=dif();crashes=0;wrecked=false;smoke=[];susFx=[];starsNow=[false,false,false];nearN=0;nearPop=0;
  time=85+D.time-Math.min(10,lap*4);
  // suspect pace and head start are worked out from the clock, so every stage can be caught:
  // flat out without turbo you reach them at 50/60/68% of the time limit (Rookie/Normal/Pursuit); turbo and near misses buy the rest
@@ -526,6 +526,8 @@ function advance(){
  if(state==='title'){if(menu.hidden)openMenu('slots')}
  else if(state==='brief'){setState('count');sfx('beep')}
  else if(state==='busted'&&stateT>1)setState('clear');
+ else if(state==='clear'&&stateT>1&&lastReward&&lastReward.up&&!promoSeen){promoSeen=true;setState('promo');sfx('finale')}
+ else if(state==='promo'&&stateT>1.5){state='clear';stateT=9;advance()}
  else if(state==='clear'&&stateT>1&&stage%STAGES.length===0&&mode==='story'){const sl=curSlot>=0&&slots[curSlot];if(sl){sl.expert=sl.expert||{};sl.expert[dif().id]=true;saveSlots()}setState('finale');sfx('finale')}
  else if(state==='finale'&&stateT>3){setState('title');openMenu('levels')}
  else if(state==='clear'&&stateT>1){if(stage%STAGES.length===0||mode!=='story'){setState('title');openMenu('levels')}else{setState('title');pickCar(stage+1)}}
@@ -1804,6 +1806,46 @@ function hud(){
  {const L0=34,hp=WRECK-crashes;txt('CAR',L0,H-96,12,hp<=5?'#ff3355':st.lane,'left',undefined,0,700);for(let i=0;i<WRECK;i++){ctx.fillStyle=i<hp?(hp<=5?'#ff3355':hp<=10?'#ffd23d':'#3dffb0'):'#ffffff1a';ctx.fillRect(L0+34+i*8,H-104,6,9)}}
  txt(reloadT>0?'RELOADING':'AMMO',W-34,H-30,13,reloadT>0?'#ff8a3d':st.lane,'right');for(let i=0;i<30;i++){ctx.fillStyle=reloadT>0?(i/30<1-reloadT/2.6?'#ff8a3d88':'#ffffff22'):(i<ammo?'#ff8a3d':'#ffffff22');ctx.fillRect(W-38-(i+1)*6,H-22,4,10)}
 }
+// one medal per rank above Rookie: ribbon colours, metal and insignia rise with the rank
+const MEDALS=[null,
+ {name:'Patrol Medal',metal:['#ffd9b0','#c8803a','#6a3a12'],rib:['#1a4aff','#ffffff','#1a4aff'],ins:'chev1'},
+ {name:"Detective's Cross",metal:['#ffd9b0','#c8803a','#6a3a12'],rib:['#0e7a3a','#ffd23d','#0e7a3a'],ins:'chev2'},
+ {name:"Sergeant's Star",metal:['#ffffff','#b8c0cc','#5a6270'],rib:['#c8142e','#ffffff','#c8142e'],ins:'chev3'},
+ {name:'Medal of Valor',metal:['#ffffff','#b8c0cc','#5a6270'],rib:['#6a2aa8','#ffd23d','#6a2aa8'],ins:'bar1'},
+ {name:"Captain's Gold Cross",metal:['#fff6c0','#ffc22a','#8a5a06'],rib:['#0a1a4a','#ffd23d','#0a1a4a'],ins:'bar2'},
+ {name:'Medal of Honor',metal:['#fff6c0','#ffc22a','#8a5a06'],rib:['#c8142e','#ffffff','#1a4aff'],ins:'star',gem:true}];
+function drawMedal(cx,cy,r,k,on=true){const M=MEDALS[k];if(!M)return;ctx.save();if(!on)ctx.globalAlpha=.28;
+ // ribbon
+ const rt=cy-r*2.3,rw=r*.95;ctx.beginPath();ctx.moveTo(cx-rw,rt);ctx.lineTo(cx+rw,rt);ctx.lineTo(cx+rw*.55,cy-r*.7);ctx.lineTo(cx-rw*.55,cy-r*.7);ctx.closePath();ctx.save();ctx.clip();
+ const st=on?M.rib:['#555','#888','#555'];for(let i=0;i<5;i++){ctx.fillStyle=st[[0,1,2,1,0][i]];ctx.fillRect(cx-rw+i*rw*.4,rt,rw*.4+1,r*1.7)}
+ ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(cx-rw,rt,rw*2,r*.18);ctx.restore();
+ ctx.fillStyle=on?M.metal[1]:'#777';ctx.fillRect(cx-r*.5,cy-r*.82,r,r*.18);
+ // medal body: scalloped edge for gold, plain disc otherwise
+ const g=ctx.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r*1.05),m=on?M.metal:['#ccc','#888','#444'];g.addColorStop(0,m[0]);g.addColorStop(.55,m[1]);g.addColorStop(1,m[2]);
+ if(on){ctx.shadowColor=m[1];ctx.shadowBlur=r*.45}ctx.fillStyle=g;ctx.beginPath();
+ if(k>=5){for(let i=0;i<=32;i++){const a=i/32*Math.PI*2,rr=i%2?r*.9:r;ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}}else ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.shadowBlur=0;
+ ctx.strokeStyle=m[2];ctx.lineWidth=Math.max(1,r*.06);ctx.beginPath();ctx.arc(cx,cy,r*.78,0,7);ctx.stroke();
+ // insignia
+ ctx.fillStyle=m[2];ctx.strokeStyle=m[2];ctx.lineCap='round';ctx.lineJoin='round';const u=r*.32;
+ if(M.ins.startsWith('chev')){const n=+M.ins[4];ctx.lineWidth=r*.13;for(let i=0;i<n;i++){const y=cy+r*.22-i*r*.24+(n-1)*r*.12;ctx.beginPath();ctx.moveTo(cx-u,y);ctx.lineTo(cx,y-u*.75);ctx.lineTo(cx+u,y);ctx.stroke()}}
+ else if(M.ins.startsWith('bar')){const n=+M.ins[3];for(let i=0;i<n;i++){const x=cx-(n-1)*r*.17+i*r*.34;ctx.fillRect(x-r*.1,cy-r*.38,r*.2,r*.76)}}
+ else{drawStar(cx,cy,r*.5,m[2],0);drawStar(cx,cy,r*.34,m[0],0)}
+ if(M.gem&&on){for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;glowDot(cx+Math.cos(a)*r*.62,cy+Math.sin(a)*r*.62,r*.14,i%2?'#3d8bff':'#ff3355')}}
+ ctx.restore()}
+const medalImg=(()=>{const cache={};return(k,on)=>{const key=k+':'+on;if(cache[key])return cache[key];const c=document.createElement('canvas');c.width=120;c.height=170;const old=ctx;ctx=c.getContext('2d');try{drawMedal(60,112,44,k,on)}finally{ctx=old}return cache[key]=c.toDataURL()}})();
+// promotion screen: the new medal swings in, then the medal case
+function drawPromo(){const t=stateT,L=lastReward||{rank:myRank()},k=L.rank,M=MEDALS[k],ease=(a,d=.6)=>{const q=clamp((t-a)/d,0,1);return 1-(1-q)**3};
+ ctx.fillStyle='rgba(4,0,12,.84)';ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.translate(W/2,200);ctx.globalCompositeOperation='lighter';for(let i=0;i<10;i++){const a=t*.3+i*Math.PI/5;ctx.fillStyle='rgba(255,210,61,.06)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,700,a,a+.18);ctx.closePath();ctx.fill()}ctx.restore();
+ txt('PROMOTED!',W/2,62,40,'#3dffb0','center','Audiowide',18,400);
+ {const d=ease(.15,.9),sw=Math.sin(t*3.2)*Math.exp(-t*1.4)*.25;ctx.save();ctx.translate(W/2,92);ctx.rotate(sw);ctx.translate(-W/2,-92);ctx.translate(0,(1-d)*-260);if(M)drawMedal(W/2,232,62,k,true);ctx.restore()}
+ ctx.globalAlpha=ease(.8);txt(`You are now ${/^[AEIOU]/.test(RANKS[k][0])?'an':'a'} ${RANKS[k][0].toUpperCase()}`,W/2,334,26,'#fff','center','Audiowide',8,400);
+ if(M)txt(`Awarded the ${M.name}`,W/2,362,18,'#ffd23d');
+ if(L.unlocks&&L.unlocks.length){const s='Unlocked: '+L.unlocks.join(', ');txt(s.length>96?s.slice(0,94)+'…':s,W/2,388,14,'#ff9ccf')}ctx.globalAlpha=1;
+ // medal case
+ {const a=ease(1.3);ctx.globalAlpha=a;const n=MEDALS.length-1;for(let i=1;i<=n;i++){const x=W/2+(i-(n+1)/2)*96,on=i<=k;drawMedal(x,466,17,i,on);if(i===k){ctx.strokeStyle='#3dffb0';ctx.lineWidth=2;ctx.shadowColor='#3dffb0';ctx.shadowBlur=10;ctx.strokeRect(x-36,410,72,92);ctx.shadowBlur=0}txt(RANKS[i][0],x,500,11,on?'#fff':'#6a6088')}ctx.globalAlpha=1}
+ if(t>1.5&&totalT%1<.65)txt(`${touchMode?'Tap':'Press Enter'} to continue`,W/2,H-12,15,'#fff');
+}
 // campaign finale: shown once the last story stage is cleared
 function drawFinale(){const t=stateT,ease=(a,d=.6)=>{const k=clamp((t-a)/d,0,1);return 1-(1-k)**3},sl=curSlot>=0&&slots[curSlot],P=getArs();
  ctx.fillStyle='rgba(4,0,12,.82)';ctx.fillRect(0,0,W,H);
@@ -1837,6 +1879,7 @@ function overlays(){
  if(nearPop>0&&state==='chase'){const t=1.3-nearPop,sc=t<.12?.6+t/.12*.4:1;ctx.globalAlpha=Math.min(1,nearPop*2.5);txt(nearMsg,W/2,H*.31,Math.round(24*sc),nearMsg.startsWith('TURBO')?'#ffd23d':'#29e6ff','center','Audiowide',12,400);ctx.globalAlpha=1}
  const blink=totalT%1<.65,tap=touchMode?'Tap':'Press Enter';
  if(state==='finale'){drawFinale();return}
+ if(state==='promo'){drawPromo();return}
  if(state==='title'){
   ctx.fillStyle='rgba(5,0,14,.35)';ctx.fillRect(0,0,W,H);
   txt('NIGHT',W/2+3,H*.3,76,'#29e6ff','center','Audiowide',0,400);txt('NIGHT',W/2,H*.3,76,'#ffffff','center','Audiowide',22,400);
@@ -2160,6 +2203,7 @@ function renderTrophy(){const P=getArs(),sl=slots[curSlot],rk=rankOf(P.merit),nx
  $('trHead').textContent=`${RANKS[rk][0]} · ${P.merit} Merit`;
  const got=ACH.filter(a=>P.ach&&P.ach[a[0]]).length;
  $('trophy').innerHTML=`<div class="tbar"><span style="width:${Math.round(pr*100)}%"></span></div><p class="small">${nx?`${nx[1]-P.merit} Merit to ${nx[0]}`:'Highest rank reached'} · Endless best: ${P.endBest||0} caught · Suspects caught: ${P.caught||0}</p>
+  <h3>Medals ${rk} of ${MEDALS.length-1}</h3><div style="display:flex;flex-wrap:wrap;gap:.4em;justify-content:center">${MEDALS.slice(1).map((M,i)=>`<figure style="margin:0;width:6.2em;text-align:center;opacity:${i+1<=rk?1:.55}"><img alt="" src="${medalImg(i+1,i+1<=rk)}" style="width:4.4em;display:block;margin:0 auto"><figcaption style="font-size:.72em;line-height:1.2"><b>${RANKS[i+1][0]}</b><br>${i+1<=rk?M.name:'Locked'}</figcaption></figure>`).join('')}</div>
   <h3>Achievements ${got} of ${ACH.length}</h3><div class="achs">${ACH.map(a=>`<div class="ach${P.ach&&P.ach[a[0]]?' on':''}"><b>${a[1]}</b><small>${a[2]}</small></div>`).join('')}</div>
   <h3>Most wanted: in custody</h3><div class="achs">${STAGES.map((g,i)=>sl&&sl.cleared[i]?`<div class="ach on" style="--c:${g.col}"><b>${g.who}</b><small>${g.crime}</small></div>`:`<div class="ach"><b>Still at large</b><small>Stage ${i+1}</small></div>`).join('')}</div>`}
 $('trBack').onclick=()=>openMenu('levels');
