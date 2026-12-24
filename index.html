@@ -1218,7 +1218,7 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  // boomerang vents under the lamps
  for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.515,.5));ctx.quadraticCurveTo(...P(sg*.52,.44),...P(sg*.44,.418));ctx.quadraticCurveTo(...P(sg*.3,.395),...P(sg*.165,.41));ctx.lineTo(...P(sg*.165,.432));ctx.quadraticCurveTo(...P(sg*.31,.435),...P(sg*.4,.462));ctx.quadraticCurveTo(...P(sg*.46,.47),...P(sg*.47,.5));ctx.closePath();ctx.fillStyle=k.vg(.395,.5,['#020203','#121318']);ctx.fill()}
  // four thin ring lamps
- for(const sg of[-1,1])for(const u of[.29,.39]){const cx=X(sg*u)+S(.53),cy=Y(.53),r=w*.032;
+ for(const sg of[-1,1])for(const u of[.305,.39]){const cx=X(sg*u)+S(.53),cy=Y(.53),r=w*.026;
   ctx.fillStyle='#0a0406';ctx.beginPath();ctx.arc(cx,cy,r*1.08,0,7);ctx.fill();
   ctx.fillStyle=o.brake?'#5a0c10':'#1c0608';ctx.beginPath();ctx.arc(cx,cy,r*.8,0,7);ctx.fill();
   ctx.strokeStyle=o.brake?'#ffb0b0':'#ffe0dc';ctx.lineWidth=Math.max(1.1,r*.17);ctx.shadowColor='#ff2a2a';ctx.shadowBlur=w>40?r*.9:0;ctx.beginPath();ctx.arc(cx,cy,r*.86,0,7);ctx.stroke();ctx.shadowBlur=0;
