@@ -1187,34 +1187,34 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  k.tyre(-.5,-.31,.25);k.tyre(.31,.5,.25);
  for(const sg of[-1,1]){k.rr(sg<0?-.55:.47,.66,sg<0?-.47:.55,.72,.015);ctx.fillStyle=k.vg(.66,.72,[B[2],B[0]]);ctx.fill();ctx.fillStyle='#0a0a10';ctx.fillRect(X(sg<0?-.48:.44),Y(.69),w*.04,h*.02)}
  // roof and buttresses
- const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.47,.6));ctx.bezierCurveTo(...P(-.42,.7),...P(-.34,.85),...P(-.2,.865));ctx.quadraticCurveTo(...P(0,.88),...P(.2,.865));ctx.bezierCurveTo(...P(.34,.85),...P(.42,.7),...P(.47,.6));ctx.closePath()};
- cab();ctx.fillStyle=k.vg(.6,.88,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.18),Y(.872),w*.36,Math.max(1,h*.01));
+ const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.47,.6));ctx.bezierCurveTo(...P(-.42,.7),...P(-.34,.775),...P(-.2,.785));ctx.quadraticCurveTo(...P(0,.795),...P(.2,.785));ctx.bezierCurveTo(...P(.34,.775),...P(.42,.7),...P(.47,.6));ctx.closePath()};
+ cab();ctx.fillStyle=k.vg(.6,.795,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.18),Y(.788),w*.36,Math.max(1,h*.01));
  // slim black gaps between the glass and the buttresses
- for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.3,.625));ctx.lineTo(...P(sg*.4,.625));ctx.quadraticCurveTo(...P(sg*.36,.74),...P(sg*.26,.835));ctx.lineTo(...P(sg*.235,.835));ctx.closePath();ctx.fillStyle=k.vg(.625,.835,['#020203','#0c0d12']);ctx.fill()}
+ for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.3,.625));ctx.lineTo(...P(sg*.4,.625));ctx.quadraticCurveTo(...P(sg*.36,.7),...P(sg*.26,.765));ctx.lineTo(...P(sg*.235,.765));ctx.closePath();ctx.fillStyle=k.vg(.625,.835,['#020203','#0c0d12']);ctx.fill()}
  // wide glossy louvred engine cover
- const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.31,.625));ctx.lineTo(...P(.31,.625));ctx.quadraticCurveTo(...P(.28,.76),...P(.23,.84));ctx.quadraticCurveTo(...P(.2,.858),...P(.15,.86));ctx.lineTo(...P(-.15,.86));ctx.quadraticCurveTo(...P(-.2,.858),...P(-.23,.84));ctx.quadraticCurveTo(...P(-.28,.76),...P(-.31,.625));ctx.closePath()};
- win();ctx.fillStyle=k.vg(.625,.86,['#0e0e12','#2a2a30','#56565e','#2a2a30']);ctx.fill();
+ const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.31,.625));ctx.lineTo(...P(.31,.625));ctx.quadraticCurveTo(...P(.28,.71),...P(.23,.765));ctx.quadraticCurveTo(...P(.2,.778),...P(.15,.78));ctx.lineTo(...P(-.15,.78));ctx.quadraticCurveTo(...P(-.2,.778),...P(-.23,.765));ctx.quadraticCurveTo(...P(-.28,.71),...P(-.31,.625));ctx.closePath()};
+ win();ctx.fillStyle=k.vg(.625,.78,['#0e0e12','#2a2a30','#56565e','#2a2a30']);ctx.fill();
  ctx.save();win();ctx.clip();
   // sky reflection sweeping across the glass
   let rg=ctx.createLinearGradient(X(-.3),Y(.86),X(.3),Y(.62));rg.addColorStop(0,'#ffffff00');rg.addColorStop(.35,'#ffffff00');rg.addColorStop(.45,'#e8e4d880');rg.addColorStop(.55,'#ffffff20');rg.addColorStop(.7,'#ffffff00');rg.addColorStop(1,'#ffffff10');ctx.fillStyle=rg;ctx.fillRect(X(-.35),Y(.87),w*.7,h*.26);
   // louvres: thin dark slats with bright top edges
-  for(let v=.645;v<.85;v+=.028){ctx.fillStyle='#050507b0';ctx.fillRect(X(-.33),Y(v),w*.66,Math.max(1,h*.009));ctx.fillStyle='#ffffff30';ctx.fillRect(X(-.33),Y(v)-Math.max(.6,h*.004),w*.66,Math.max(.6,h*.004))}
+  for(let v=.645;v<.775;v+=.024){ctx.fillStyle='#050507b0';ctx.fillRect(X(-.33),Y(v),w*.66,Math.max(1,h*.009));ctx.fillStyle='#ffffff30';ctx.fillRect(X(-.33),Y(v)-Math.max(.6,h*.004),w*.66,Math.max(.6,h*.004))}
   // centre spine
-  ctx.fillStyle='#00000060';ctx.fillRect(X(-.006),Y(.86),w*.012,h*.235);
+  ctx.fillStyle='#00000060';ctx.fillRect(X(-.006),Y(.78),w*.012,h*.155);
  ctx.restore();win();ctx.strokeStyle='#000000a0';ctx.lineWidth=lw;ctx.stroke();
  // body with ducktail rising at the corners
  const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.4,.08));ctx.lineTo(...P(.4,.08));ctx.quadraticCurveTo(...P(.5,.09),...P(.51,.22));ctx.bezierCurveTo(...P(.54,.36),...P(.55,.5),...P(.53,.6));
-  ctx.quadraticCurveTo(...P(.525,.645),...P(.48,.66));ctx.bezierCurveTo(...P(.36,.7),...P(.18,.715),...P(0,.715));ctx.bezierCurveTo(...P(-.18,.715),...P(-.36,.7),...P(-.48,.66));ctx.quadraticCurveTo(...P(-.525,.645),...P(-.53,.6));
+  ctx.quadraticCurveTo(...P(.525,.645),...P(.48,.66));ctx.bezierCurveTo(...P(.36,.685),...P(.18,.69),...P(0,.69));ctx.bezierCurveTo(...P(-.18,.69),...P(-.36,.685),...P(-.48,.66));ctx.quadraticCurveTo(...P(-.525,.645),...P(-.53,.6));
   ctx.bezierCurveTo(...P(-.55,.5),...P(-.54,.36),...P(-.51,.22));ctx.quadraticCurveTo(...P(-.5,.09),...P(-.4,.08));ctx.closePath()};
  body();ctx.fillStyle=k.vg(.08,.715,[B[3],B[2],B[1],B[0],B[1]]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
  ctx.save();body();ctx.clip();
  let g=ctx.createLinearGradient(0,Y(.715),0,Y(.08));g.addColorStop(0,'#ffffff00');g.addColorStop(.04,'#ffffff70');g.addColorStop(.12,'#ffffff00');g.addColorStop(.45,'#ffffff00');g.addColorStop(.52,'#ffffff30');g.addColorStop(.6,'#ffffff00');g.addColorStop(1,'#00000060');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
  g=ctx.createLinearGradient(X(-.55),0,X(.55),0);g.addColorStop(0,'#00000090');g.addColorStop(.15,'#00000000');g.addColorStop(.85,'#00000000');g.addColorStop(1,'#00000090');ctx.fillStyle=g;ctx.fillRect(X(-.6),Y(.7),w*1.2,h*.7);
  // ducktail underside shadow line
- ctx.strokeStyle='#00000060';ctx.lineWidth=Math.max(1,h*.012);ctx.beginPath();ctx.moveTo(...P(-.5,.6));ctx.bezierCurveTo(...P(-.38,.64),...P(-.2,.655),...P(0,.655));ctx.bezierCurveTo(...P(.2,.655),...P(.38,.64),...P(.5,.6));ctx.stroke();
+ ctx.strokeStyle='#00000060';ctx.lineWidth=Math.max(1,h*.012);ctx.beginPath();ctx.moveTo(...P(-.5,.6));ctx.bezierCurveTo(...P(-.38,.63),...P(-.2,.64),...P(0,.64));ctx.bezierCurveTo(...P(.2,.64),...P(.38,.63),...P(.5,.6));ctx.stroke();
  ctx.restore();body();k.edge(col,o);
  // high brake strip in the ducktail
- k.rr(-.09,.625,.09,.635,.003);ctx.fillStyle=o.brake?'#ff4a5a':'#4a0a10';ctx.fill();
+ k.rr(-.09,.61,.09,.62,.003);ctx.fillStyle=o.brake?'#ff4a5a':'#4a0a10';ctx.fill();
  // boomerang vents under the lamps
  for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.515,.5));ctx.quadraticCurveTo(...P(sg*.52,.4),...P(sg*.44,.36));ctx.quadraticCurveTo(...P(sg*.3,.3),...P(sg*.19,.33));ctx.lineTo(...P(sg*.19,.37));ctx.quadraticCurveTo(...P(sg*.31,.39),...P(sg*.4,.44));ctx.quadraticCurveTo(...P(sg*.46,.47),...P(sg*.47,.5));ctx.closePath();ctx.fillStyle=k.vg(.31,.5,['#020203','#121318']);ctx.fill()}
  // four thin ring lamps
@@ -1234,7 +1234,7 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  k.flames([-.2,.2],.18,o);
  ctx.beginPath();ctx.moveTo(...P(-.08,.26));ctx.quadraticCurveTo(...P(-.03,.2),...P(-.025,.02));ctx.lineTo(...P(.025,.02));ctx.quadraticCurveTo(...P(.03,.2),...P(.08,.26));ctx.closePath();ctx.fillStyle=k.vg(.02,.26,['#202128','#40424c']);ctx.fill();
  ctx.fillStyle='#24262c';for(const[u,dx]of[[-.38,-.03],[-.3,-.02],[.3,.02],[.38,.03]]){k.pth([[u-.01,.13],[u+.01,.13],[u+dx+.004,.03],[u+dx-.004,.03]]);ctx.fill()}
- k.siren(0,.88,o);
+ k.siren(0,.8,o);
  return{gx:X(-.3)+S(.76),gy:Y(.76)}}
 // 959-style turbo AWD: rounded roof, hoop wing hip to hip, full-width light band, bumper intakes
 function draw959(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
@@ -1412,7 +1412,7 @@ const PCARS=[
  {id:'es',name:'Ion S',desc:'White electric concept hypercar with blade tail lights and a floating deck. Instant acceleration, a near-silent whine and electric-blue boost.',body:['#ffffff','#eceef3','#b4b8c4','#565a66'],wm:1,hm:.56,top:1.06,acc:1.15,grip:1.05,ram:.92,ord:14,lope:0,bright:2.2,draw:drawMX},
  {id:'vs',name:'Verde Strike',desc:'Acid-green V12 with a towering wing, arrow tail lamps and twin high pipes. Huge top end and downforce grip, a little heavy off the line.',body:['#d4ff6a','#86dc1c','#4e9e0e','#1e4806'],wm:1.22,hm:.47,top:1.07,acc:1.05,grip:1.09,ram:1.02,ord:6,lope:.04,bright:1.7,draw:drawAv},
  {id:'hy',name:'Rosso Ibrido',desc:'Red hybrid V6 mid-engined coupe with slim smoked tail lamps, a full-width spoiler bar and one split centre exhaust. Electric shove off the line and sharp, eager handling.',body:['#ff8a7a','#e0141e','#9a0a12','#440408'],wm:1.2,hm:.46,top:1.05,acc:1.12,grip:1.06,ram:.95,ord:3,lope:.02,bright:1.5,draw:drawHy},
- {id:'hv',name:'Halo V8',desc:'Red twin-turbo V8 mid-engined coupe with four ring tail lamps and a louvred glass engine cover. Savage mid-range and planted at speed.',body:['#ff9a7a','#f02a14','#a8100a','#4a0604'],wm:1.18,hm:.49,top:1.06,acc:1.09,grip:1.07,ram:.97,ord:4,lope:.03,bright:1.4,draw:drawHalo}
+ {id:'hv',name:'Halo V8',desc:'Red twin-turbo V8 mid-engined coupe with four ring tail lamps and a louvred glass engine cover. Savage mid-range and planted at speed.',body:['#ff9a7a','#f02a14','#a8100a','#4a0604'],wm:1.2,hm:.47,top:1.06,acc:1.09,grip:1.07,ram:.97,ord:4,lope:.03,bright:1.4,draw:drawHalo}
 ];
 let carIdx=0;try{carIdx=clamp(PCARS.findIndex(c=>c.id===localStorage.getItem('ni-car')),0,PCARS.length-1)}catch(e){}
 const pcar=()=>PCARS[carIdx];
