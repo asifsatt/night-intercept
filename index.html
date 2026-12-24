@@ -1189,10 +1189,17 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  // engine cover between flying buttresses
  const cab=()=>{ctx.beginPath();ctx.moveTo(...P(-.45,.58));ctx.bezierCurveTo(...P(-.4,.72),...P(-.33,.88),...P(-.22,.9));ctx.lineTo(...P(.22,.9));ctx.bezierCurveTo(...P(.33,.88),...P(.4,.72),...P(.45,.58));ctx.closePath()};
  cab();ctx.fillStyle=k.vg(.58,.9,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.fillStyle='#ffffff50';ctx.fillRect(X(-.2),Y(.9),w*.4,Math.max(1,h*.012));
- for(const sg of[-1,1]){k.pth([[sg*.25,.62],[sg*.31,.62],[sg*.255,.86],[sg*.225,.86]]);ctx.fillStyle='#050608';ctx.fill()}
- const win=()=>k.pth([[-.24,.62],[.24,.62],[.21,.86],[-.21,.86]]);win();ctx.fillStyle=k.vg(.62,.86,['#0a1418','#1a3038','#3a5a66']);ctx.fill();
- ctx.save();win();ctx.clip();ctx.fillStyle='#8ab0bc40';ctx.fillRect(X(-.14),Y(.76),w*.28,h*.05);ctx.strokeStyle='#5a7a86';ctx.lineWidth=Math.max(.6,w*.003);ctx.strokeRect(X(-.14),Y(.76),w*.28,h*.05);
-  ctx.fillStyle='#050608';for(const v of[.66,.73,.8])ctx.fillRect(X(-.17),Y(v),w*.34,Math.max(1,h*.012));ctx.restore();
+ for(const sg of[-1,1]){k.pth([[sg*.265,.615],[sg*.34,.615],[sg*.27,.86],[sg*.225,.86]]);ctx.fillStyle=k.vg(.615,.86,['#020203','#0c0d12']);ctx.fill()}
+ const win=()=>{ctx.beginPath();ctx.moveTo(...P(-.27,.62));ctx.lineTo(...P(.27,.62));ctx.lineTo(...P(.225,.835));ctx.quadraticCurveTo(...P(.215,.86),...P(.19,.862));ctx.lineTo(...P(-.19,.862));ctx.quadraticCurveTo(...P(-.215,.86),...P(-.225,.835));ctx.closePath()};
+ win();ctx.fillStyle=k.vg(.62,.862,['#0c1418','#1e3038','#3a5662','#5a7a86']);ctx.fill();
+ ctx.save();win();ctx.clip();
+  // engine under the glass: plenum, cam covers, intake runners
+  ctx.fillStyle='#7a96a240';k.rr(-.15,.66,.15,.8,.02);ctx.fill();ctx.fillStyle='#9ab6c230';for(const u of[-.11,.07])ctx.fillRect(X(u),Y(.79),w*.04,h*.12);
+  ctx.strokeStyle='#a8c4d040';ctx.lineWidth=Math.max(.6,w*.003);for(let q=-3;q<=3;q++){ctx.beginPath();ctx.moveTo(X(q*.035),Y(.66));ctx.lineTo(X(q*.03),Y(.79));ctx.stroke()}
+  // three slats right across the cover
+  for(const v of[.675,.745,.815]){const hw=.27-(v-.62)*.2;ctx.fillStyle='#04060a';ctx.fillRect(X(-hw)+S(v),Y(v),w*hw*2,Math.max(1.2,h*.016));ctx.fillStyle='#b8d0da50';ctx.fillRect(X(-hw)+S(v),Y(v)+Math.max(1.2,h*.016),w*hw*2,Math.max(.6,h*.005))}
+  ctx.globalAlpha=.16;ctx.fillStyle='#e0f4ff';ctx.beginPath();ctx.moveTo(...P(-.12,.862));ctx.lineTo(...P(-.02,.862));ctx.lineTo(...P(-.14,.62));ctx.lineTo(...P(-.24,.62));ctx.fill();ctx.globalAlpha=1;
+ ctx.restore();win();ctx.strokeStyle='#00000080';ctx.lineWidth=lw;ctx.stroke();
  // body
  const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.38,.1));ctx.lineTo(...P(.38,.1));ctx.quadraticCurveTo(...P(.5,.11),...P(.51,.26));ctx.bezierCurveTo(...P(.54,.42),...P(.53,.56),...P(.48,.62));ctx.quadraticCurveTo(...P(.42,.64),...P(.34,.62));
   ctx.lineTo(...P(-.34,.62));ctx.quadraticCurveTo(...P(-.42,.64),...P(-.48,.62));ctx.bezierCurveTo(...P(-.53,.56),...P(-.54,.42),...P(-.51,.26));ctx.quadraticCurveTo(...P(-.5,.11),...P(-.38,.1));ctx.closePath()};
@@ -1217,9 +1224,12 @@ function drawHalo(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Ma
  ctx.beginPath();ctx.moveTo(...P(-.45,.25));ctx.quadraticCurveTo(...P(0,.27),...P(.45,.25));ctx.lineTo(...P(.42,.12));ctx.lineTo(...P(-.42,.12));ctx.closePath();ctx.fillStyle=k.vg(.12,.27,['#050507','#18191e']);ctx.fill();
  for(const sg of[-1,1]){k.rr(Math.min(sg*.3,sg*.42),.255,Math.max(sg*.3,sg*.42),.268,.004);ctx.fillStyle=o.brake?'#ff5060':'#8a1018';ctx.fill()}
  k.rr(-.12,.29,.12,.36,.008);ctx.fillStyle='#e9e6f2';ctx.fill();ctx.fillStyle='#6d7084';ctx.fillRect(X(-.08),Y(.33),w*.16,Math.max(1,h*.016));
- for(const u of[-.15,.15])k.pipe(u,.18,.042);
- k.flames([-.15,.15],.18,o);
- ctx.fillStyle='#2a2c34';for(const u of[-.34,-.24,-.05,.05,.24,.34]){k.pth([[u-.012,.13],[u+.012,.13],[u+.004,.02],[u-.004,.02]]);ctx.fill()}
+ for(const sg of[-1,1]){ctx.strokeStyle='#3a3c46';ctx.lineWidth=Math.max(1,h*.012);ctx.beginPath();ctx.moveTo(...P(sg*.21,.2));ctx.quadraticCurveTo(...P(sg*.34,.215),...P(sg*.43,.245));ctx.stroke()}
+ ctx.beginPath();ctx.moveTo(...P(-.15,.215));ctx.quadraticCurveTo(...P(0,.235),...P(.15,.215));ctx.lineTo(...P(.15,.175));ctx.quadraticCurveTo(...P(0,.19),...P(-.15,.175));ctx.closePath();ctx.fillStyle=k.vg(.175,.235,['#2a2c34','#6a6e7a','#3a3c46']);ctx.fill();
+ k.pth([[-.05,.19],[.05,.19],[.012,.03],[-.012,.03]]);ctx.fillStyle=k.vg(.03,.19,['#16171c','#3a3c46']);ctx.fill();ctx.strokeStyle='#5a5e6a';ctx.lineWidth=Math.max(.6,w*.002);ctx.stroke();
+ for(const u of[-.16,.16]){const cx=X(u)+S(.195),cy=Y(.195),r=w*.05;ctx.fillStyle='#c8ccd6';ctx.beginPath();ctx.ellipse(cx,cy,r,r*.85,0,0,7);ctx.fill();ctx.fillStyle='#6a6e7a';ctx.beginPath();ctx.ellipse(cx,cy,r*.84,r*.72,0,0,7);ctx.fill();ctx.fillStyle='#050506';ctx.beginPath();ctx.ellipse(cx,cy,r*.68,r*.58,0,0,7);ctx.fill()}
+ k.flames([-.16,.16],.195,o);
+ ctx.fillStyle='#2a2c34';for(const[u,dx]of[[-.36,-.03],[-.27,-.02],[-.09,0],[.09,0],[.27,.02],[.36,.03]]){k.pth([[u-.011,.13],[u+.011,.13],[u+dx+.004,.025],[u+dx-.004,.025]]);ctx.fill()}
  k.siren(0,.92,o);
  return{gx:X(-.3)+S(.76),gy:Y(.76)}}
 // 959-style turbo AWD: rounded roof, hoop wing hip to hip, full-width light band, bumper intakes
