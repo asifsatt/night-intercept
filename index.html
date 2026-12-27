@@ -1473,10 +1473,9 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh,v=>v<=.56?v:.56+(
  // hatch surround in body colour, thick black pillar lines running from the roof corners down to the wing ends
  const fr=()=>{ctx.beginPath();ctx.moveTo(...P(-.45,.53));ctx.lineTo(...P(.45,.53));ctx.bezierCurveTo(...P(.39,.68),...P(.31,.83),...P(.258,.9));ctx.quadraticCurveTo(...P(.248,.925),...P(.212,.925));ctx.lineTo(...P(-.212,.925));ctx.quadraticCurveTo(...P(-.248,.925),...P(-.258,.9));ctx.bezierCurveTo(...P(-.31,.83),...P(-.39,.68),...P(-.45,.53));ctx.closePath()};
  fr();ctx.fillStyle=k.vg(.53,.925,[B[1],B[0],shade(B[0],1.15)]);ctx.fill();
- ctx.strokeStyle='#040508';ctx.lineWidth=Math.max(1.5,w*.016);ctx.lineJoin='round';fr();ctx.stroke();
- for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.243,.9));ctx.bezierCurveTo(...P(sg*.295,.79),...P(sg*.37,.65),...P(sg*.405,.54));ctx.stroke()}
- const gl=()=>{ctx.beginPath();ctx.moveTo(...P(-.37,.525));ctx.lineTo(...P(.37,.525));ctx.bezierCurveTo(...P(.31,.67),...P(.24,.79),...P(.212,.84));ctx.quadraticCurveTo(...P(.18,.855),...P(.18,.855));ctx.lineTo(...P(-.18,.855));ctx.quadraticCurveTo(...P(-.18,.855),...P(-.212,.84));ctx.bezierCurveTo(...P(-.24,.79),...P(-.31,.67),...P(-.37,.525));ctx.closePath()};
- gl();ctx.fillStyle=k.vg(.525,.855,['#0c0e14','#1a1f2c','#2c3448','#3c465e']);ctx.fill();ctx.strokeStyle='#040508';ctx.lineWidth=Math.max(1.2,w*.012);gl();ctx.stroke();
+  ctx.lineJoin='round';
+ const gl=()=>{ctx.beginPath();ctx.moveTo(...P(-.37,.525));ctx.lineTo(...P(.37,.525));ctx.lineTo(...P(.212,.84));ctx.quadraticCurveTo(...P(.18,.855),...P(.18,.855));ctx.lineTo(...P(-.18,.855));ctx.quadraticCurveTo(...P(-.18,.855),...P(-.212,.84));ctx.lineTo(...P(-.37,.525));ctx.closePath()};
+ gl();ctx.fillStyle=k.vg(.525,.855,['#0c0e14','#1a1f2c','#2c3448','#3c465e']);ctx.fill();ctx.strokeStyle='#040508';ctx.lineWidth=Math.max(1.8,w*.024);gl();ctx.stroke();
  ctx.save();gl();ctx.clip();
  ctx.globalAlpha=.14;ctx.fillStyle='#ff2e88';ctx.fillRect(X(-.3),Y(.71),w*.6,h*.05);ctx.fillStyle='#29e6ff';ctx.fillRect(X(-.3),Y(.8),w*.6,h*.02);
  ctx.globalAlpha=.18;ctx.strokeStyle='#9aa2bc';ctx.lineWidth=Math.max(.6,w*.0018);ctx.beginPath();for(let i=0;i<5;i++){const v=.66+i*.04;ctx.moveTo(X(-.28)+S(v),Y(v));ctx.lineTo(X(.28)+S(v),Y(v))}ctx.stroke();
