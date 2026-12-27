@@ -1470,11 +1470,13 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh,v=>v<=.56?v:.56+(
  let g=ctx.createLinearGradient(X(-.5),0,X(.5),0);g.addColorStop(0,'#00000070');g.addColorStop(.14,'#00000000');g.addColorStop(.86,'#00000000');g.addColorStop(1,'#00000070');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(1),w*1.1,h);
  g=ctx.createLinearGradient(0,Y(.18),0,Y(.02));g.addColorStop(0,'#00000000');g.addColorStop(1,'#00000088');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.18),w*1.1,h*.17);
  ctx.restore();body();k.edge(col,o);
- // thick black frame and the hatch glass
- const fr=()=>{ctx.beginPath();ctx.moveTo(...P(-.4,.56));ctx.lineTo(...P(.4,.56));ctx.bezierCurveTo(...P(.37,.7),...P(.33,.84),...P(.315,.9));ctx.quadraticCurveTo(...P(.305,.925),...P(.27,.925));ctx.lineTo(...P(-.27,.925));ctx.quadraticCurveTo(...P(-.305,.925),...P(-.315,.9));ctx.bezierCurveTo(...P(-.33,.84),...P(-.37,.7),...P(-.4,.56));ctx.closePath()};
- fr();ctx.fillStyle='#050609';ctx.fill();
+ // hatch surround in body colour, thick black pillar lines running from the roof corners down to the wing ends
+ const fr=()=>{ctx.beginPath();ctx.moveTo(...P(-.41,.6));ctx.lineTo(...P(.41,.6));ctx.bezierCurveTo(...P(.38,.7),...P(.34,.84),...P(.315,.9));ctx.quadraticCurveTo(...P(.305,.925),...P(.27,.925));ctx.lineTo(...P(-.27,.925));ctx.quadraticCurveTo(...P(-.305,.925),...P(-.315,.9));ctx.bezierCurveTo(...P(-.34,.84),...P(-.38,.7),...P(-.41,.6));ctx.closePath()};
+ fr();ctx.fillStyle=k.vg(.6,.925,[B[1],B[0],shade(B[0],1.15)]);ctx.fill();
+ ctx.strokeStyle='#040508';ctx.lineWidth=Math.max(1.5,w*.016);ctx.lineJoin='round';fr();ctx.stroke();
+ for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.3,.9));ctx.bezierCurveTo(...P(sg*.32,.8),...P(sg*.34,.7),...P(sg*.355,.62));ctx.stroke()}
  const gl=()=>{ctx.beginPath();ctx.moveTo(...P(-.31,.6));ctx.lineTo(...P(.31,.6));ctx.bezierCurveTo(...P(.29,.7),...P(.265,.8),...P(.258,.84));ctx.quadraticCurveTo(...P(.252,.855),...P(.23,.855));ctx.lineTo(...P(-.23,.855));ctx.quadraticCurveTo(...P(-.252,.855),...P(-.258,.84));ctx.bezierCurveTo(...P(-.265,.8),...P(-.29,.7),...P(-.31,.6));ctx.closePath()};
- gl();ctx.fillStyle=k.vg(.6,.855,['#0c0e14','#1a1f2c','#2c3448','#3c465e']);ctx.fill();
+ gl();ctx.fillStyle=k.vg(.6,.855,['#0c0e14','#1a1f2c','#2c3448','#3c465e']);ctx.fill();ctx.strokeStyle='#040508';ctx.lineWidth=Math.max(1.2,w*.012);gl();ctx.stroke();
  ctx.save();gl();ctx.clip();
  ctx.globalAlpha=.14;ctx.fillStyle='#ff2e88';ctx.fillRect(X(-.3),Y(.71),w*.6,h*.05);ctx.fillStyle='#29e6ff';ctx.fillRect(X(-.3),Y(.8),w*.6,h*.02);
  ctx.globalAlpha=.18;ctx.strokeStyle='#9aa2bc';ctx.lineWidth=Math.max(.6,w*.0018);ctx.beginPath();for(let i=0;i<5;i++){const v=.66+i*.04;ctx.moveTo(X(-.28)+S(v),Y(v));ctx.lineTo(X(.28)+S(v),Y(v))}ctx.stroke();
@@ -1482,10 +1484,12 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh,v=>v<=.56?v:.56+(
  ctx.globalAlpha=.12;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(...P(-.2,.855));ctx.lineTo(...P(-.1,.855));ctx.lineTo(...P(-.2,.6));ctx.lineTo(...P(-.3,.6));ctx.fill();
  ctx.restore();ctx.globalAlpha=1;
  k.lamp(-.06,.89,.06,.905,o.brake?'#ff3a5a':'#5a0a14',o.brake?w*.08:0);
- // small wing across the base of the glass, ends turned down
- k.pth([[-.375,.585],[.375,.585],[.39,.61],[.375,.64],[-.375,.64],[-.39,.61]]);ctx.fillStyle=k.vg(.585,.64,['#06070a','#1a1c22','#2c2f38']);ctx.fill();ctx.strokeStyle='#00000090';ctx.lineWidth=lw;ctx.stroke();
- ctx.fillStyle='#ffffff38';ctx.fillRect(X(-.36)+S(.637),Y(.638),w*.72,Math.max(1,h*.005));
- for(const sg of[-1,1]){k.pth([[sg*.36,.59],[sg*.39,.61],[sg*.395,.545],[sg*.37,.54]]);ctx.fillStyle='#0c0d11';ctx.fill()}
+ // raised spoiler: body-colour blade over a dark gap, endplates down to the deck
+ k.pth([[-.4,.585],[.4,.585],[.4,.62],[-.4,.62]]);ctx.fillStyle='#030305';ctx.fill();
+ k.pth([[-.405,.618],[.405,.618],[.415,.64],[.4,.668],[-.4,.668],[-.415,.64]]);ctx.fillStyle=k.vg(.618,.668,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#000000a0';ctx.lineWidth=lw;ctx.stroke();
+ ctx.fillStyle='#ffffff55';ctx.fillRect(X(-.39)+S(.664),Y(.666),w*.78,Math.max(1,h*.006));
+ ctx.fillStyle='#ffffff22';ctx.fillRect(X(-.39)+S(.6),Y(.6),w*.78,Math.max(1,h*.006));
+ for(const sg of[-1,1]){k.pth([[sg*.395,.67],[sg*.425,.67],[sg*.43,.57],[sg*.4,.565]]);ctx.fillStyle=k.vg(.565,.67,['#08090c','#22252c']);ctx.fill()}
  // straight tail-light bars: amber over red, reverse inboard, outer tip lifting slightly
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
  for(const sg of[-1,1]){const Q=(u,v)=>P(sg*u,v),shape=()=>{ctx.beginPath();
