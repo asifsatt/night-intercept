@@ -1493,24 +1493,25 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  ctx.strokeStyle='#00000055';ctx.lineWidth=lw;k.pth([[-.43,.57],[.43,.57]],false);ctx.stroke();
  k.rr(-.34,.6,.34,.64,.02);ctx.fillStyle=k.vg(.6,.64,[B[3],B[1],B[0]]);ctx.fill();
  // small rear wing across the lower hatch glass: short black stanchions, body-colour blade with a dark trailing edge
- ctx.fillStyle='#0a0b0e';for(const u of[-.27,.24])ctx.fillRect(X(u)+S(.66),Y(.69),w*.03,h*.055);
- k.pth([[-.4,.665],[.4,.665],[.41,.69],[.39,.715],[-.39,.715],[-.41,.69]]);ctx.fillStyle=k.vg(.665,.715,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#00000066';ctx.lineWidth=lw;ctx.stroke();
- ctx.fillStyle='#ffffff55';ctx.fillRect(X(-.38)+S(.7),Y(.713),w*.76,Math.max(1,h*.006));
- ctx.fillStyle='#08090c';ctx.fillRect(X(-.39)+S(.67),Y(.67),w*.78,Math.max(1,h*.012));
+ ctx.fillStyle='#0a0b0e';for(const u of[-.2,.17])ctx.fillRect(X(u)+S(.65),Y(.675),w*.03,h*.04);
+ k.pth([[-.32,.66],[.32,.66],[.33,.678],[.315,.698],[-.315,.698],[-.33,.678]]);ctx.fillStyle=k.vg(.66,.698,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#00000066';ctx.lineWidth=lw;ctx.stroke();
+ ctx.fillStyle='#ffffff55';ctx.fillRect(X(-.31)+S(.69),Y(.696),w*.62,Math.max(1,h*.005));
+ ctx.fillStyle='#08090c';ctx.fillRect(X(-.32)+S(.66),Y(.664),w*.64,Math.max(1,h*.01));
  // tail lights: two separate rounded lenses at the outer corners, amber top band with a clear reverse block, red below; body colour between
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
- for(const sg of[-1,1]){const a=sg<0?-.48:.21,bb=sg<0?-.21:.48,v0=.39,v1=.515,shape=()=>{k.rr(a,v0,bb,v1,.06)};
-  ctx.save();{const cx=X((a+bb)/2),cy=Y((v0+v1)/2);ctx.translate(cx,cy);ctx.rotate(-sg*.15);ctx.translate(-cx,-cy+h*.02)}
+ for(const sg of[-1,1]){const U=u=>sg*u,shape=()=>{ctx.beginPath();const P=(u,v)=>[X(U(u))+S(v),Y(v)];
+   ctx.moveTo(...P(.215,.405));ctx.lineTo(...P(.4,.405));ctx.quadraticCurveTo(...P(.455,.405),...P(.478,.45));ctx.lineTo(...P(.472,.538));ctx.quadraticCurveTo(...P(.45,.538),...P(.43,.517));
+   ctx.quadraticCurveTo(...P(.415,.5),...P(.39,.5));ctx.lineTo(...P(.215,.5));ctx.quadraticCurveTo(...P(.2,.5),...P(.2,.4525));ctx.quadraticCurveTo(...P(.2,.405),...P(.215,.405));ctx.closePath()};
   shape();ctx.fillStyle='#0c0306';ctx.fill();
   ctx.save();shape();ctx.clip();
-  ctx.fillStyle=k.vg(v0,v1,[red[2],red[1],red[0]]);ctx.fillRect(X(a),Y(v1),(bb-a)*w,h*(v1-v0));
-  ctx.fillStyle=k.vg(.465,v1,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(a),Y(v1),(bb-a)*w,h*(v1-.465));
-  const ci=sg<0?-.32:.23,co=sg<0?-.23:.32;ctx.fillStyle=k.vg(.47,.505,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.505),(co-ci)*w,h*.035);
-  ctx.fillStyle='#00000040';for(let n=1;n<5;n++)ctx.fillRect(X(a),Y(v0+n*.028),(bb-a)*w,Math.max(.6,h*.004));
-  ctx.fillStyle='#ffffff55';ctx.fillRect(X(a),Y(v1-.006),(bb-a)*w,Math.max(1,h*.006));
+  ctx.fillStyle=k.vg(.405,.47,[red[2],red[1],red[0]]);ctx.fillRect(X(-.55),Y(.47),w*1.1,h*.08);
+  ctx.fillStyle=k.vg(.455,.56,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(-.55),Y(.56),w*1.1,h*.105);
+  // amber follows the upturned tip
+  ctx.beginPath();const P=(u,v)=>[X(U(u))+S(v),Y(v)];ctx.moveTo(...P(.39,.455));ctx.quadraticCurveTo(...P(.45,.455),...P(.48,.49));ctx.lineTo(...P(.49,.55));ctx.lineTo(...P(.39,.55));ctx.closePath();ctx.fillStyle='#f0a030';ctx.fill();
+  const ci=sg<0?-.29:.21,co=sg<0?-.21:.29;ctx.fillStyle=k.vg(.46,.495,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.495),(co-ci)*w,h*.035);
+  ctx.fillStyle='#00000040';for(const v of[.43,.455,.478])ctx.fillRect(X(-.55),Y(v),w*1.1,Math.max(.6,h*.004));
   ctx.restore();shape();ctx.strokeStyle='#ffffff50';ctx.lineWidth=lw;ctx.stroke();
-  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X((a+bb)/2),Y(.43),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}
-  ctx.restore()}
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(U(.37)),Y(.44),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}}
  // centre panel: plain body colour with a faint lettering strip and a hatch lock
  ctx.fillStyle='#00000045';ctx.fillRect(X(-.13),Y(.46),w*.26,Math.max(1,h*.012));ctx.fillRect(X(.02),Y(.425),w*.1,Math.max(1,h*.01));
  ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.arc(X(0),Y(.555),Math.max(1.2,w*.012),0,7);ctx.fill();
