@@ -1401,7 +1401,7 @@ function drawAv(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh,AV_VM),{X,Y,S}=k,l
  return{gx:X(-.25)+S(.82),gy:Y(.82)}}
 /* ---------- player cars (rear views). Shapes are drawn in units of car width (u: -.5..+.5) and height (v: 0 ground .. 1 roof). ---------- */
 const PCARS=[
- {id:'v8',name:'Interceptor V8',desc:'Dark grey 80s front-engined V8 grand tourer. Planted and balanced, and hits hardest when ramming.',body:['#6e727e','#33363d','#1c1e23','#08090b'],wm:1.13,hm:.55,top:1,acc:1,grip:1,ram:1.15,ord:4,lope:.2,bright:1,draw:draw928},
+ {id:'v8',name:'Interceptor V8',desc:'Dark grey 80s front-engined V8 grand tourer. Planted and balanced, and hits hardest when ramming.',body:['#6e727e','#33363d','#1c1e23','#08090b'],wm:1.1,hm:.7,top:1,acc:1,grip:1,ram:1.15,ord:4,lope:.2,bright:1,draw:draw928},
  {id:'f12',name:'Redline 12',desc:'Mid-engined flat-12 with strakes across the tail. Fastest flat out, a little loose in corners.',body:['#ff6a6a','#d0202c','#9a1018','#560810'],wm:1.22,hm:.46,top:1.04,acc:1.05,grip:.94,ram:1,ord:6,lope:.07,bright:.85,draw:drawF12},
  {id:'fb8',name:'Fastback 500',desc:'Black 60s big-block V8 fastback with gold racing stripes. Brutal acceleration and a lumpy idle; heavy steering.',body:['#6a6e80','#2c2e38','#17181e','#08080b'],wm:1.12,hm:.52,top:1.01,acc:1.1,grip:.95,ram:1.08,ord:4,lope:.34,bright:1.15,draw:drawMus},
  {id:'w12',name:'Wedge V12',desc:'White mid-engined V12 wedge with shoulder vents and a big rear wing. Screaming engine, sharp handling.',body:['#ffffff','#e6e8f0','#b4b8c8','#585c70'],wm:1.18,hm:.55,top:1.03,acc:1.07,grip:1.04,ram:.95,ord:6,lope:.06,bright:1.3,draw:drawW12},
@@ -1454,78 +1454,62 @@ function drawDamage(x,y,w,h,sh,d){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,R=rng(77)
  if(d>=10){const on=Math.random()<.15;ctx.fillStyle=on?'#ff3a5a88':'#08040688';k.rr(-.45,.39,-.18,.5,.01);ctx.fill();ctx.strokeStyle='#ffffff55';ctx.lineWidth=Math.max(.6,w*.002);ctx.beginPath();ctx.moveTo(X(-.38),Y(.39));ctx.lineTo(X(-.3),Y(.47));ctx.lineTo(X(-.24),Y(.41));ctx.stroke()}
  if(d>=13){ctx.fillStyle='#2a2c36';ctx.beginPath();ctx.moveTo(X(-.49),Y(.19));ctx.lineTo(X(-.05),Y(.27));ctx.lineTo(X(-.05),Y(.24));ctx.lineTo(X(-.48),Y(.12));ctx.closePath();ctx.fill()}
  if(d>=16){ctx.fillStyle='#00000055';k.rr(-.5,.1,.5,.6,.05);ctx.fill()}}
-// front-engined V8 GT: rounded haunches, big curved hatch glass with demister lines and a lip spoiler, ribbed full-width tail band
-function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004);
- ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.07,0,0,7);ctx.fill();
- k.tyre(-.48,-.28,.25);k.tyre(.28,.48,.25);
- // mirrors: body colour shell, dark glass
- for(const sg of[-1,1]){k.rr(sg<0?-.56:.47,.6,sg<0?-.47:.56,.69,.012);ctx.fillStyle=k.vg(.6,.69,[B[2],B[0]]);ctx.fill();ctx.fillStyle='#0a0c12';k.rr(sg<0?-.55:.48,.61,sg<0?-.49:.54,.63,.004);ctx.fill()}
- // roof and C-pillars with a soft roof highlight
- const dome=(u0,v0,top,ft,cv,kk)=>{const P=(u,v)=>[X(u)+S(v),Y(v)];ctx.beginPath();ctx.moveTo(...P(-u0,v0));
-  ctx.bezierCurveTo(...P(-u0*kk,v0+(top-v0)*cv),...P(-ft-.07,top),...P(-ft,top));ctx.lineTo(...P(ft,top));ctx.bezierCurveTo(...P(ft+.07,top),...P(u0*kk,v0+(top-v0)*cv),...P(u0,v0));ctx.closePath()};
- const trap=(u0,v0,u1,v1,r0,r1)=>{const P=(u,v)=>[X(u)+S(v),Y(v)],pts=[P(-u0,v0),P(-u1,v1),P(u1,v1),P(u0,v0)],rs=[r0*w,r1*w,r1*w,r0*w],n=4,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];ctx.beginPath();const s0=m(pts[3],pts[0]);ctx.moveTo(...s0);for(let q=0;q<n;q++){const a=pts[q],b2=pts[(q+1)%n];ctx.arcTo(a[0],a[1],b2[0],b2[1],rs[q])}ctx.closePath()};
- const gh={draw:()=>trap(.47,.55,.33,.895,.03,.06)};
- gh.draw();ctx.fillStyle=k.vg(.56,.9,[B[1],B[0],shade(B[0],1.3)]);ctx.fill();{const g=ctx.createLinearGradient(X(-.46),0,X(.46),0);g.addColorStop(0,'#00000055');g.addColorStop(.18,'#00000000');g.addColorStop(.82,'#00000000');g.addColorStop(1,'#00000066');ctx.fillStyle=g;gh.draw();ctx.fill()}
- // big wraparound hatch glass: sky reflection, demister lines, headrests and a high brake light
- const gl={draw:()=>trap(.385,.6,.28,.85,.015,.03)};
- gl.draw();ctx.fillStyle=k.vg(.6,.85,['#07080d','#121725','#2a3350','#3a4466']);ctx.fill();
- ctx.save();gl.draw();ctx.clip();
- ctx.globalAlpha=.16;ctx.fillStyle='#ff2e88';ctx.fillRect(X(-.4),Y(.7),w*.8,h*.07);ctx.fillStyle='#29e6ff';ctx.fillRect(X(-.4),Y(.8),w*.8,h*.022);
- ctx.globalAlpha=.22;ctx.strokeStyle='#9aa2bc';ctx.lineWidth=Math.max(.6,w*.0018);ctx.beginPath();for(let i=0;i<6;i++){const v=.63+i*.04;ctx.moveTo(X(-.31)+S(v),Y(v));ctx.quadraticCurveTo(X(0)+S(v),Y(v+.012),X(.31)+S(v),Y(v))}ctx.stroke();
- ctx.globalAlpha=1;ctx.fillStyle='#05060a';for(const u of[-.15,.15]){ctx.beginPath();ctx.ellipse(X(u)+S(.72),Y(.72),w*.055,h*.065,0,0,7);ctx.fill();ctx.fillRect(X(u)-w*.012+S(.66),Y(.67),w*.024,h*.04)}
- ctx.globalAlpha=.13;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(X(-.24)+S(1),Y(.96));ctx.lineTo(X(-.12)+S(1),Y(.96));ctx.lineTo(X(-.3)+S(.58),Y(.58));ctx.lineTo(X(-.42)+S(.58),Y(.58));ctx.fill();
- ctx.globalAlpha=.07;ctx.beginPath();ctx.moveTo(X(.02)+S(1),Y(.96));ctx.lineTo(X(.07)+S(1),Y(.96));ctx.lineTo(X(-.08)+S(.58),Y(.58));ctx.lineTo(X(-.13)+S(.58),Y(.58));ctx.fill();
- ctx.restore();ctx.globalAlpha=1;
- k.lamp(-.07,.828,.07,.842,o.brake?'#ff3a5a':'#5a0a14',o.brake?w*.08:0);
- // body: wide rounded tail with deep haunches
- const body=()=>{ctx.beginPath();ctx.moveTo(X(-.42),Y(.1));ctx.lineTo(X(.42),Y(.1));
-  ctx.bezierCurveTo(X(.505),Y(.1),X(.52),Y(.3),X(.505),Y(.43));ctx.bezierCurveTo(X(.495),Y(.54),X(.46)+S(.6),Y(.605),X(.4)+S(.6),Y(.605));
-  ctx.lineTo(X(-.4)+S(.6),Y(.605));ctx.bezierCurveTo(X(-.46)+S(.6),Y(.605),X(-.495),Y(.54),X(-.505),Y(.43));ctx.bezierCurveTo(X(-.52),Y(.3),X(-.505),Y(.1),X(-.42),Y(.1));ctx.closePath()};
- body();ctx.fillStyle=k.vg(.1,.605,[B[3],B[2],B[1],B[0],shade(B[0],1.3)]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
+// front-engined V8 GT, proportions measured from the owner's reference: fastback roof flowing into wide hips, thick black-framed hatch glass, small wing at its base, straight tail-light bars, single pipe each side
+function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
+ ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.06,0,0,7);ctx.fill();
+ k.tyre(-.47,-.3,.12);k.tyre(.3,.47,.12);
+ // mirrors
+ for(const sg of[-1,1]){k.rr(sg<0?-.53:.45,.7,sg<0?-.45:.53,.765,.012);ctx.fillStyle=k.vg(.7,.765,[B[2],B[0]]);ctx.fill();ctx.fillStyle='#0a0c12';k.rr(sg<0?-.52:.47,.712,sg<0?-.48:.51,.728,.004);ctx.fill()}
+ // one silhouette: wide hips curving in to the C-pillars, then the roof
+ const body=()=>{ctx.beginPath();ctx.moveTo(...P(-.42,.02));ctx.lineTo(...P(.42,.02));ctx.quadraticCurveTo(...P(.49,.025),...P(.495,.12));ctx.bezierCurveTo(...P(.505,.25),...P(.51,.4),...P(.5,.48));
+  ctx.bezierCurveTo(...P(.49,.56),...P(.465,.62),...P(.44,.67));ctx.bezierCurveTo(...P(.4,.79),...P(.36,.9),...P(.33,.945));ctx.quadraticCurveTo(...P(.31,.965),...P(.27,.965));ctx.lineTo(...P(-.27,.965));ctx.quadraticCurveTo(...P(-.31,.965),...P(-.33,.945));
+  ctx.bezierCurveTo(...P(-.36,.9),...P(-.4,.79),...P(-.44,.67));ctx.bezierCurveTo(...P(-.465,.62),...P(-.49,.56),...P(-.5,.48));ctx.bezierCurveTo(...P(-.51,.4),...P(-.505,.25),...P(-.495,.12));ctx.quadraticCurveTo(...P(-.49,.025),...P(-.42,.02));ctx.closePath()};
+ body();ctx.fillStyle=k.vg(.02,.965,[B[3],B[2],B[1],B[1],B[0],shade(B[0],1.2)]);ctx.shadowColor=col;ctx.shadowBlur=o.glow||0;ctx.fill();ctx.shadowBlur=0;
  ctx.save();body();ctx.clip();
- // haunch highlights, shoulder specular, dark sills, neon bounce from the road
- for(const u of[-.43,.43]){const g=ctx.createRadialGradient(X(u),Y(.42),0,X(u),Y(.42),w*.14);g.addColorStop(0,'#ffffff30');g.addColorStop(1,'#ffffff00');ctx.fillStyle=g;ctx.fillRect(X(u)-w*.15,Y(.6),w*.3,h*.4)}
- ctx.fillStyle='#ffffff77';ctx.fillRect(X(-.42)+S(.58),Y(.585),w*.84,Math.max(1,h*.012));
- let g=ctx.createLinearGradient(0,Y(.22),0,Y(.1));g.addColorStop(0,'#00000000');g.addColorStop(1,'#00000088');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.22),w*1.1,h*.13);
- g=ctx.createLinearGradient(0,Y(.2),0,Y(.1));g.addColorStop(0,col+'00');g.addColorStop(1,col+'40');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.2),w*1.1,h*.11);
- ctx.restore();
- body();k.edge(col,o);
- // hatch shut line and lip spoiler with a black upper edge
- ctx.strokeStyle='#00000055';ctx.lineWidth=lw;k.pth([[-.43,.57],[.43,.57]],false);ctx.stroke();
- k.rr(-.34,.6,.34,.64,.02);ctx.fillStyle=k.vg(.6,.64,[B[3],B[1],B[0]]);ctx.fill();
- // small rear wing across the lower hatch glass: short black stanchions, body-colour blade with a dark trailing edge
- ctx.fillStyle='#0a0b0e';for(const u of[-.2,.17])ctx.fillRect(X(u)+S(.65),Y(.675),w*.03,h*.04);
- k.pth([[-.32,.66],[.32,.66],[.33,.678],[.315,.698],[-.315,.698],[-.33,.678]]);ctx.fillStyle=k.vg(.66,.698,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#00000066';ctx.lineWidth=lw;ctx.stroke();
- ctx.fillStyle='#ffffff55';ctx.fillRect(X(-.31)+S(.69),Y(.696),w*.62,Math.max(1,h*.005));
- ctx.fillStyle='#08090c';ctx.fillRect(X(-.32)+S(.66),Y(.664),w*.64,Math.max(1,h*.01));
- // tail lights: two separate rounded lenses at the outer corners, amber top band with a clear reverse block, red below; body colour between
+ for(const u of[-.45,.45]){const g=ctx.createRadialGradient(X(u),Y(.45),0,X(u),Y(.45),w*.13);g.addColorStop(0,'#ffffff24');g.addColorStop(1,'#ffffff00');ctx.fillStyle=g;ctx.fillRect(X(u)-w*.15,Y(.65),w*.3,h*.45)}
+ let g=ctx.createLinearGradient(X(-.5),0,X(.5),0);g.addColorStop(0,'#00000070');g.addColorStop(.14,'#00000000');g.addColorStop(.86,'#00000000');g.addColorStop(1,'#00000070');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(1),w*1.1,h);
+ g=ctx.createLinearGradient(0,Y(.18),0,Y(.02));g.addColorStop(0,'#00000000');g.addColorStop(1,'#00000088');ctx.fillStyle=g;ctx.fillRect(X(-.55),Y(.18),w*1.1,h*.17);
+ ctx.restore();body();k.edge(col,o);
+ // thick black frame and the hatch glass
+ const fr=()=>{ctx.beginPath();ctx.moveTo(...P(-.4,.56));ctx.lineTo(...P(.4,.56));ctx.bezierCurveTo(...P(.37,.7),...P(.33,.84),...P(.315,.9));ctx.quadraticCurveTo(...P(.305,.925),...P(.27,.925));ctx.lineTo(...P(-.27,.925));ctx.quadraticCurveTo(...P(-.305,.925),...P(-.315,.9));ctx.bezierCurveTo(...P(-.33,.84),...P(-.37,.7),...P(-.4,.56));ctx.closePath()};
+ fr();ctx.fillStyle='#050609';ctx.fill();
+ const gl=()=>{ctx.beginPath();ctx.moveTo(...P(-.31,.6));ctx.lineTo(...P(.31,.6));ctx.bezierCurveTo(...P(.29,.7),...P(.265,.8),...P(.258,.84));ctx.quadraticCurveTo(...P(.252,.855),...P(.23,.855));ctx.lineTo(...P(-.23,.855));ctx.quadraticCurveTo(...P(-.252,.855),...P(-.258,.84));ctx.bezierCurveTo(...P(-.265,.8),...P(-.29,.7),...P(-.31,.6));ctx.closePath()};
+ gl();ctx.fillStyle=k.vg(.6,.855,['#0c0e14','#1a1f2c','#2c3448','#3c465e']);ctx.fill();
+ ctx.save();gl();ctx.clip();
+ ctx.globalAlpha=.14;ctx.fillStyle='#ff2e88';ctx.fillRect(X(-.3),Y(.71),w*.6,h*.05);ctx.fillStyle='#29e6ff';ctx.fillRect(X(-.3),Y(.8),w*.6,h*.02);
+ ctx.globalAlpha=.18;ctx.strokeStyle='#9aa2bc';ctx.lineWidth=Math.max(.6,w*.0018);ctx.beginPath();for(let i=0;i<5;i++){const v=.66+i*.04;ctx.moveTo(X(-.28)+S(v),Y(v));ctx.lineTo(X(.28)+S(v),Y(v))}ctx.stroke();
+ ctx.globalAlpha=.6;ctx.fillStyle='#05060a';for(const u of[-.13,.13]){ctx.beginPath();ctx.ellipse(X(u)+S(.72),Y(.72),w*.045,h*.05,0,0,7);ctx.fill()}
+ ctx.globalAlpha=.12;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(...P(-.2,.855));ctx.lineTo(...P(-.1,.855));ctx.lineTo(...P(-.2,.6));ctx.lineTo(...P(-.3,.6));ctx.fill();
+ ctx.restore();ctx.globalAlpha=1;
+ k.lamp(-.06,.89,.06,.905,o.brake?'#ff3a5a':'#5a0a14',o.brake?w*.08:0);
+ // small wing across the base of the glass, ends turned down
+ k.pth([[-.375,.585],[.375,.585],[.39,.61],[.375,.64],[-.375,.64],[-.39,.61]]);ctx.fillStyle=k.vg(.585,.64,['#06070a','#1a1c22','#2c2f38']);ctx.fill();ctx.strokeStyle='#00000090';ctx.lineWidth=lw;ctx.stroke();
+ ctx.fillStyle='#ffffff38';ctx.fillRect(X(-.36)+S(.637),Y(.638),w*.72,Math.max(1,h*.005));
+ for(const sg of[-1,1]){k.pth([[sg*.36,.59],[sg*.39,.61],[sg*.395,.545],[sg*.37,.54]]);ctx.fillStyle='#0c0d11';ctx.fill()}
+ // straight tail-light bars: amber over red, reverse inboard, outer tip lifting slightly
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
- for(const sg of[-1,1]){const U=u=>sg*u,shape=()=>{ctx.beginPath();const P=(u,v)=>[X(U(u))+S(v),Y(v)];
-   ctx.moveTo(...P(.215,.385));ctx.lineTo(...P(.4,.385));ctx.quadraticCurveTo(...P(.458,.385),...P(.48,.435));ctx.lineTo(...P(.473,.545));ctx.quadraticCurveTo(...P(.45,.545),...P(.43,.525));
-   ctx.quadraticCurveTo(...P(.415,.512),...P(.39,.512));ctx.lineTo(...P(.215,.512));ctx.quadraticCurveTo(...P(.198,.512),...P(.198,.4485));ctx.quadraticCurveTo(...P(.198,.385),...P(.215,.385));ctx.closePath()};
+ for(const sg of[-1,1]){const Q=(u,v)=>P(sg*u,v),shape=()=>{ctx.beginPath();
+   ctx.moveTo(...Q(.225,.36));ctx.lineTo(...Q(.44,.36));ctx.quadraticCurveTo(...Q(.48,.36),...Q(.487,.39));ctx.lineTo(...Q(.49,.5));ctx.quadraticCurveTo(...Q(.47,.505),...Q(.44,.495));
+   ctx.lineTo(...Q(.225,.485));ctx.quadraticCurveTo(...Q(.21,.485),...Q(.21,.4225));ctx.quadraticCurveTo(...Q(.21,.36),...Q(.225,.36));ctx.closePath()};
   shape();ctx.fillStyle='#0c0306';ctx.fill();
   ctx.save();shape();ctx.clip();
-  ctx.fillStyle=k.vg(.385,.47,[red[2],red[1],red[0]]);ctx.fillRect(X(-.55),Y(.47),w*1.1,h*.08);
-  ctx.fillStyle=k.vg(.455,.56,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(-.55),Y(.56),w*1.1,h*.105);
-  // amber follows the upturned tip
-  ctx.beginPath();const P=(u,v)=>[X(U(u))+S(v),Y(v)];ctx.moveTo(...P(.39,.455));ctx.quadraticCurveTo(...P(.45,.455),...P(.48,.49));ctx.lineTo(...P(.49,.55));ctx.lineTo(...P(.39,.55));ctx.closePath();ctx.fillStyle='#f0a030';ctx.fill();
-  const ci=sg<0?-.29:.21,co=sg<0?-.21:.29;ctx.fillStyle=k.vg(.462,.505,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.505),(co-ci)*w,h*.043);
-  ctx.fillStyle='#00000040';for(const v of[.415,.442,.47,.492])ctx.fillRect(X(-.55),Y(v),w*1.1,Math.max(.6,h*.004));
+  ctx.fillStyle=k.vg(.36,.418,[red[2],red[1],red[0]]);ctx.fillRect(X(-.55),Y(.418),w*1.1,h*.065);
+  ctx.fillStyle=k.vg(.418,.51,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(-.55),Y(.51),w*1.1,h*.095);
+  const ci=sg<0?-.315:.225,co=sg<0?-.225:.315;ctx.fillStyle=k.vg(.425,.475,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.475),(co-ci)*w,h*.05);
+  ctx.fillStyle='#00000040';for(const v of[.38,.4,.44,.46])ctx.fillRect(X(-.55),Y(v),w*1.1,Math.max(.6,h*.004));
   ctx.restore();shape();ctx.strokeStyle='#ffffff50';ctx.lineWidth=lw;ctx.stroke();
-  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(U(.37)),Y(.44),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}}
- // centre panel: plain body colour with a faint lettering strip and a hatch lock
- ctx.fillStyle='#00000045';ctx.fillRect(X(-.13),Y(.46),w*.26,Math.max(1,h*.012));ctx.fillRect(X(.02),Y(.425),w*.1,Math.max(1,h*.01));
- ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.arc(X(0),Y(.555),Math.max(1.2,w*.012),0,7);ctx.fill();
- // bumper: rubbing strip, plate recess with lamp, rear fog light, black valance, twin oval tips
- k.rr(-.49,.245,.49,.275,.01);ctx.fillStyle=k.vg(.245,.275,['#08080b','#2a2c36','#101116']);ctx.fill();
- k.rr(-.135,.115,.135,.34,.02);ctx.fillStyle=k.vg(.115,.34,[B[3],B[2],B[2]]);ctx.fill();k.plate(0,.14,.29);
- if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(0),Y(.31),w*.022,'#fff6e0');ctx.globalCompositeOperation='source-over'}
- k.lamp(.3,.14,.38,.18,o.brake?'#ff3a5a':'#7a0c1c');
- ctx.fillStyle='#0a0a0e';k.rr(-.44,.07,.44,.115,.02);ctx.fill();
- for(const u of[-.32,-.23]){ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.ellipse(X(u),Y(.095),w*.038,h*.04,0,0,7);ctx.fill();ctx.fillStyle='#050507';ctx.beginPath();ctx.ellipse(X(u),Y(.095),w*.026,h*.026,0,0,7);ctx.fill()}
- k.flames([-.32,-.23],.095,o);
- k.siren(.1,.895,o);
- return{gx:X(-.38)+S(.74),gy:Y(.74)};
+  if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.37),Y(.4),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}}
+ // badge between the lights
+ ctx.fillStyle='#d8dce6a0';for(const u of[-.04,0,.04])ctx.fillRect(X(u-.012),Y(.485),w*.024,Math.max(1,h*.016));
+ // black valance with fins, plate low in the centre, one round pipe each side
+ ctx.beginPath();ctx.moveTo(...P(-.47,.2));ctx.quadraticCurveTo(...P(0,.215),...P(.47,.2));ctx.lineTo(...P(.44,.03));ctx.lineTo(...P(-.44,.03));ctx.closePath();ctx.fillStyle=k.vg(.03,.215,['#040405','#141519','#22242a']);ctx.fill();
+ ctx.fillStyle='#2a2c34';for(const u of[-.42,-.36,.36,.42])ctx.fillRect(X(u-.035),Y(.08),w*.07,Math.max(1,h*.012));
+ k.rr(-.12,.125,.12,.255,.012);ctx.fillStyle=k.vg(.125,.255,[B[3],B[2],B[2]]);ctx.fill();k.plate(0,.135,.245);
+ if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(0),Y(.25),w*.018,'#fff6e0');ctx.globalCompositeOperation='source-over'}
+ for(const u of[-.26,.26]){const cx=X(u),cy=Y(.145),r=w*.048;ctx.fillStyle='#0c0d10';ctx.beginPath();ctx.ellipse(cx,cy,r*1.15,r*.95,0,0,7);ctx.fill();ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.ellipse(cx,cy,r*.9,r*.72,0,0,7);ctx.fill();ctx.fillStyle='#050507';ctx.beginPath();ctx.ellipse(cx,cy,r*.62,r*.46,0,0,7);ctx.fill()}
+ k.flames([-.26,.26],.145,o);
+ k.siren(.1,.965,o);
+ return{gx:X(-.36)+S(.75),gy:Y(.75)};
 }
 // mid-engined flat-12: very wide hips, louvred engine lid, small upright rear window between flying buttresses, slatted grille over the whole tail
 function drawF12(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004);
