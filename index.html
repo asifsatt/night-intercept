@@ -1484,12 +1484,13 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh,v=>v<=.56?v:.56+(
  ctx.globalAlpha=.12;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(...P(-.2,.855));ctx.lineTo(...P(-.1,.855));ctx.lineTo(...P(-.2,.6));ctx.lineTo(...P(-.3,.6));ctx.fill();
  ctx.restore();ctx.globalAlpha=1;
  k.lamp(-.06,.89,.06,.905,o.brake?'#ff3a5a':'#5a0a14',o.brake?w*.08:0);
- // raised spoiler: body-colour blade over a dark gap, endplates down to the deck
- k.pth([[-.4,.585],[.4,.585],[.4,.62],[-.4,.62]]);ctx.fillStyle='#030305';ctx.fill();
- k.pth([[-.405,.618],[.405,.618],[.415,.64],[.4,.668],[-.4,.668],[-.415,.64]]);ctx.fillStyle=k.vg(.618,.668,[B[3],B[2],B[1],B[0]]);ctx.fill();ctx.strokeStyle='#000000a0';ctx.lineWidth=lw;ctx.stroke();
- ctx.fillStyle='#ffffff55';ctx.fillRect(X(-.39)+S(.664),Y(.666),w*.78,Math.max(1,h*.006));
- ctx.fillStyle='#ffffff22';ctx.fillRect(X(-.39)+S(.6),Y(.6),w*.78,Math.max(1,h*.006));
- for(const sg of[-1,1]){k.pth([[sg*.395,.67],[sg*.425,.67],[sg*.43,.57],[sg*.4,.565]]);ctx.fillStyle=k.vg(.565,.67,['#08090c','#22252c']);ctx.fill()}
+ // prominent spoiler: thick body-colour blade over a dark gap, ends curving down onto the deck
+ k.pth([[-.39,.585],[.39,.585],[.39,.645],[-.39,.645]]);ctx.fillStyle='#030305';ctx.fill();
+ const sp=()=>{ctx.beginPath();ctx.moveTo(...P(-.32,.7));ctx.lineTo(...P(.32,.7));ctx.bezierCurveTo(...P(.41,.7),...P(.45,.66),...P(.46,.575));ctx.lineTo(...P(.425,.57));
+  ctx.bezierCurveTo(...P(.415,.625),...P(.39,.648),...P(.32,.65));ctx.lineTo(...P(-.32,.65));ctx.bezierCurveTo(...P(-.39,.648),...P(-.415,.625),...P(-.425,.57));ctx.lineTo(...P(-.46,.575));ctx.bezierCurveTo(...P(-.45,.66),...P(-.41,.7),...P(-.32,.7));ctx.closePath()};
+ sp();ctx.fillStyle=k.vg(.57,.7,[B[2],B[1],B[0],shade(B[0],1.35)]);ctx.fill();ctx.strokeStyle='#000000c0';ctx.lineWidth=Math.max(1,w*.006);ctx.stroke();
+ ctx.strokeStyle='#ffffff80';ctx.lineWidth=Math.max(1,h*.008);ctx.beginPath();ctx.moveTo(...P(-.33,.693));ctx.lineTo(...P(.33,.693));ctx.stroke();
+ ctx.strokeStyle='#ffffff40';for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(...P(sg*.33,.693));ctx.bezierCurveTo(...P(sg*.405,.693),...P(sg*.44,.655),...P(sg*.45,.585));ctx.stroke()}
  // straight tail-light bars: amber over red, reverse inboard, outer tip lifting slightly
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
  for(const sg of[-1,1]){const Q=(u,v)=>P(sg*u,v),shape=()=>{ctx.beginPath();
