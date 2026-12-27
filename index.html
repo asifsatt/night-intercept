@@ -1500,16 +1500,16 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Mat
  // tail lights: two separate rounded lenses at the outer corners, amber top band with a clear reverse block, red below; body colour between
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
  for(const sg of[-1,1]){const U=u=>sg*u,shape=()=>{ctx.beginPath();const P=(u,v)=>[X(U(u))+S(v),Y(v)];
-   ctx.moveTo(...P(.215,.405));ctx.lineTo(...P(.4,.405));ctx.quadraticCurveTo(...P(.455,.405),...P(.478,.45));ctx.lineTo(...P(.472,.538));ctx.quadraticCurveTo(...P(.45,.538),...P(.43,.517));
-   ctx.quadraticCurveTo(...P(.415,.5),...P(.39,.5));ctx.lineTo(...P(.215,.5));ctx.quadraticCurveTo(...P(.2,.5),...P(.2,.4525));ctx.quadraticCurveTo(...P(.2,.405),...P(.215,.405));ctx.closePath()};
+   ctx.moveTo(...P(.215,.385));ctx.lineTo(...P(.4,.385));ctx.quadraticCurveTo(...P(.458,.385),...P(.48,.435));ctx.lineTo(...P(.473,.545));ctx.quadraticCurveTo(...P(.45,.545),...P(.43,.525));
+   ctx.quadraticCurveTo(...P(.415,.512),...P(.39,.512));ctx.lineTo(...P(.215,.512));ctx.quadraticCurveTo(...P(.198,.512),...P(.198,.4485));ctx.quadraticCurveTo(...P(.198,.385),...P(.215,.385));ctx.closePath()};
   shape();ctx.fillStyle='#0c0306';ctx.fill();
   ctx.save();shape();ctx.clip();
-  ctx.fillStyle=k.vg(.405,.47,[red[2],red[1],red[0]]);ctx.fillRect(X(-.55),Y(.47),w*1.1,h*.08);
+  ctx.fillStyle=k.vg(.385,.47,[red[2],red[1],red[0]]);ctx.fillRect(X(-.55),Y(.47),w*1.1,h*.08);
   ctx.fillStyle=k.vg(.455,.56,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(-.55),Y(.56),w*1.1,h*.105);
   // amber follows the upturned tip
   ctx.beginPath();const P=(u,v)=>[X(U(u))+S(v),Y(v)];ctx.moveTo(...P(.39,.455));ctx.quadraticCurveTo(...P(.45,.455),...P(.48,.49));ctx.lineTo(...P(.49,.55));ctx.lineTo(...P(.39,.55));ctx.closePath();ctx.fillStyle='#f0a030';ctx.fill();
-  const ci=sg<0?-.29:.21,co=sg<0?-.21:.29;ctx.fillStyle=k.vg(.46,.495,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.495),(co-ci)*w,h*.035);
-  ctx.fillStyle='#00000040';for(const v of[.43,.455,.478])ctx.fillRect(X(-.55),Y(v),w*1.1,Math.max(.6,h*.004));
+  const ci=sg<0?-.29:.21,co=sg<0?-.21:.29;ctx.fillStyle=k.vg(.462,.505,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.505),(co-ci)*w,h*.043);
+  ctx.fillStyle='#00000040';for(const v of[.415,.442,.47,.492])ctx.fillRect(X(-.55),Y(v),w*1.1,Math.max(.6,h*.004));
   ctx.restore();shape();ctx.strokeStyle='#ffffff50';ctx.lineWidth=lw;ctx.stroke();
   if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(U(.37)),Y(.44),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}}
  // centre panel: plain body colour with a faint lettering strip and a hatch lock
