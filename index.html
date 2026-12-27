@@ -1494,13 +1494,13 @@ function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh,v=>v<=.56?v:.56+(
  // straight tail-light bars: amber over red, reverse inboard, outer tip lifting slightly
  const red=o.brake?['#ff8090','#ff3a5a','#d0142e']:['#f04050','#c01828','#7a0814'];
  for(const sg of[-1,1]){const Q=(u,v)=>P(sg*u,v),shape=()=>{ctx.beginPath();
-   ctx.moveTo(...Q(.26,.36));ctx.lineTo(...Q(.4,.36));ctx.quadraticCurveTo(...Q(.465,.36),...Q(.49,.405));ctx.lineTo(...Q(.495,.535));ctx.quadraticCurveTo(...Q(.475,.54),...Q(.455,.515));
-   ctx.quadraticCurveTo(...Q(.43,.487),...Q(.39,.486));ctx.lineTo(...Q(.26,.485));ctx.quadraticCurveTo(...Q(.245,.485),...Q(.245,.4225));ctx.quadraticCurveTo(...Q(.245,.36),...Q(.26,.36));ctx.closePath()};
+   ctx.moveTo(...Q(.24,.36));ctx.lineTo(...Q(.4,.36));ctx.quadraticCurveTo(...Q(.465,.36),...Q(.49,.405));ctx.lineTo(...Q(.495,.535));ctx.quadraticCurveTo(...Q(.475,.54),...Q(.455,.515));
+   ctx.quadraticCurveTo(...Q(.43,.487),...Q(.39,.486));ctx.lineTo(...Q(.24,.485));ctx.quadraticCurveTo(...Q(.225,.485),...Q(.225,.4225));ctx.quadraticCurveTo(...Q(.225,.36),...Q(.24,.36));ctx.closePath()};
   shape();ctx.fillStyle='#0c0306';ctx.fill();
   ctx.save();shape();ctx.clip();
   ctx.fillStyle=k.vg(.36,.418,[red[2],red[1],red[0]]);ctx.fillRect(X(-.55),Y(.418),w*1.1,h*.065);
   ctx.fillStyle=k.vg(.418,.545,['#c06a10','#f0a030','#ffc860']);ctx.fillRect(X(-.55),Y(.545),w*1.1,h*.13);ctx.beginPath();ctx.moveTo(...Q(.4,.418));ctx.quadraticCurveTo(...Q(.46,.418),...Q(.495,.46));ctx.lineTo(...Q(.5,.36));ctx.lineTo(...Q(.4,.36));ctx.closePath();ctx.fillStyle=k.vg(.36,.46,[red[2],red[1],red[0]]);ctx.fill();
-  const ci=sg<0?-.34:.26,co=sg<0?-.26:.34;ctx.fillStyle=k.vg(.425,.475,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.475),(co-ci)*w,h*.05);
+  const ci=sg<0?-.325:.24,co=sg<0?-.24:.325;ctx.fillStyle=k.vg(.425,.475,['#b8bcc8','#f4f4fa']);ctx.fillRect(X(ci),Y(.475),(co-ci)*w,h*.05);
   ctx.fillStyle='#00000040';for(const v of[.38,.4,.44,.46])ctx.fillRect(X(-.55),Y(v),w*1.1,Math.max(.6,h*.004));
   ctx.restore();shape();ctx.strokeStyle='#ffffff50';ctx.lineWidth=lw;ctx.stroke();
   if(w>40){ctx.globalCompositeOperation='lighter';glowDot(X(sg*.37),Y(.4),w*(o.brake?.22:.09),'#ff2050');ctx.globalCompositeOperation='source-over'}}
