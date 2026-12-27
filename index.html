@@ -1455,7 +1455,7 @@ function drawDamage(x,y,w,h,sh,d){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,R=rng(77)
  if(d>=13){ctx.fillStyle='#2a2c36';ctx.beginPath();ctx.moveTo(X(-.49),Y(.19));ctx.lineTo(X(-.05),Y(.27));ctx.lineTo(X(-.05),Y(.24));ctx.lineTo(X(-.48),Y(.12));ctx.closePath();ctx.fill()}
  if(d>=16){ctx.fillStyle='#00000055';k.rr(-.5,.1,.5,.6,.05);ctx.fill()}}
 // front-engined V8 GT, proportions measured from the owner's reference: fastback roof flowing into wide hips, thick black-framed hatch glass, small wing at its base, straight tail-light bars, single pipe each side
-function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
+function draw928(x,y,w,h,sh,col,o,B){const k=carKit(x,y,w,h,sh,v=>v<=.56?v:.56+(v-.56)*.78),{X,Y,S}=k,lw=Math.max(1,w*.004),P=(u,v)=>[X(u)+S(v),Y(v)];
  ctx.fillStyle='rgba(0,0,0,.7)';ctx.beginPath();ctx.ellipse(x,y,w*.6,h*.06,0,0,7);ctx.fill();
  k.tyre(-.47,-.3,.12);k.tyre(.3,.47,.12);
  // mirrors
